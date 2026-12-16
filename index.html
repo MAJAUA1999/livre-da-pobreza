@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique. Descubra também oportunidades de emprego, publicidade e ferramentas recomendadas.">
+<meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique. Descubra oportunidades de emprego, bolsas, estágios, notícias e serviços digitais.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/">
 <title>Livre da Pobreza — Aprenda, Empreenda e Evolua</title>
@@ -52,9 +52,9 @@ header{
  font-weight:800;
  letter-spacing:.5px;
 }
-nav{display:flex;gap:18px;flex-wrap:wrap}
+nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{
- font-size:14px;
+ font-size:13px;
  font-weight:600;
  color:#ddd;
 }
@@ -168,7 +168,50 @@ nav a:hover{color:var(--verde)}
 }
 .ler:hover{text-decoration:underline}
 
-/* SECÇÃO PARA EMPRESAS */
+/* SECÇÃO DE OPORTUNIDADES */
+.oportunidades-destaque{
+ background:linear-gradient(135deg,#10291b,#151515);
+ border:1px solid #245438;
+ border-radius:13px;
+ padding:30px;
+}
+.oportunidades-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:22px 0;
+}
+.oportunidade-card{
+ background:#151515;
+ border:1px solid var(--borda);
+ border-radius:10px;
+ padding:20px;
+ text-align:center;
+ transition:.2s;
+}
+.oportunidade-card:hover{
+ border-color:var(--verde);
+ transform:translateY(-3px);
+}
+.oportunidade-card .emoji{
+ font-size:30px;
+ margin-bottom:8px;
+}
+.oportunidade-card h3{
+ font-size:17px;
+ color:var(--verde);
+}
+.oportunidade-card p{
+ color:var(--cinza);
+ font-size:13px;
+ margin-top:5px;
+}
+.oportunidades-botao{
+ text-align:center;
+ margin-top:22px;
+}
+
+/* SECÇÃO PARA EMPRESAS E SERVIÇOS */
 .empresas-grid{
  display:grid;
  grid-template-columns:repeat(2,1fr);
@@ -218,7 +261,6 @@ nav a:hover{color:var(--verde)}
  text-align:center;
  margin-top:18px;
 }
-
 .destaque{
  background:linear-gradient(135deg,#151515,#202020);
  border:1px solid var(--borda);
@@ -244,11 +286,11 @@ footer p{
 .rodape-links{
  display:flex;
  justify-content:center;
- gap:18px;
+ gap:15px;
  flex-wrap:wrap;
  margin:15px 0;
 }
-.rodape-links a{font-size:14px;color:#ddd}
+.rodape-links a{font-size:13px;color:#ddd}
 .rodape-links a:hover{color:var(--verde)}
 a:focus-visible{
  outline:2px solid var(--verde);
@@ -257,20 +299,23 @@ a:focus-visible{
 @media(max-width:800px){
  .categorias{grid-template-columns:repeat(2,1fr)}
  .artigos{grid-template-columns:repeat(2,1fr)}
+ .oportunidades-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
  .topo{flex-direction:column;padding:12px}
- nav{justify-content:center;gap:12px}
- nav a{font-size:13px}
+ nav{justify-content:center;gap:11px}
+ nav a{font-size:12px}
  .hero{padding:55px 18px}
  .hero p{font-size:15px}
  .container{padding:35px 15px}
  .artigos{grid-template-columns:1fr}
  .categorias{grid-template-columns:repeat(2,1fr)}
  .empresas-grid{grid-template-columns:1fr}
+ .oportunidades-grid{grid-template-columns:repeat(2,1fr)}
  .empresa-card{padding:23px}
  .categoria{padding:15px 8px}
  .titulo h2{font-size:24px}
+ .oportunidades-destaque{padding:20px 14px}
 }
 </style>
 </head>
@@ -284,7 +329,9 @@ a:focus-visible{
    <a href="index.html">Início</a>
    <a href="#categorias">Categorias</a>
    <a href="#artigos">Artigos</a>
+   <a href="oportunidades.html">Oportunidades</a>
    <a href="#empresas">Para empresas</a>
+   <a href="servicos.html">Serviços</a>
    <a href="afiliados.html">Afiliados</a>
    <a href="sobre.html">Sobre Nós</a>
    <a href="contacto.html">Contacto</a>
@@ -325,6 +372,60 @@ a:focus-visible{
    <div class="emoji">💰</div>
    <h3>Educação financeira</h3>
   </a>
+ </div>
+</section>
+
+<!-- OPORTUNIDADES -->
+<section class="container" id="oportunidades">
+ <div class="oportunidades-destaque">
+  <div class="titulo">
+   <h2>Descubra novas oportunidades</h2>
+   <p>Procure oportunidades que podem ajudar a construir o seu futuro.</p>
+  </div>
+
+  <div class="oportunidades-grid">
+
+   <a class="oportunidade-card" href="oportunidades.html">
+    <div class="emoji">💼</div>
+    <h3>Empregos</h3>
+    <p>Descubra oportunidades de trabalho.</p>
+   </a>
+
+   <a class="oportunidade-card" href="oportunidades.html">
+    <div class="emoji">🎓</div>
+    <h3>Bolsas de estudo</h3>
+    <p>Explore oportunidades de educação.</p>
+   </a>
+
+   <a class="oportunidade-card" href="oportunidades.html">
+    <div class="emoji">📚</div>
+    <h3>Estágios</h3>
+    <p>Conheça oportunidades de experiência.</p>
+   </a>
+
+   <a class="oportunidade-card" href="oportunidades.html">
+    <div class="emoji">🏆</div>
+    <h3>Concursos</h3>
+    <p>Descubra programas e seleções.</p>
+   </a>
+
+   <a class="oportunidade-card" href="oportunidades.html">
+    <div class="emoji">📖</div>
+    <h3>Formação</h3>
+    <p>Desenvolva novas competências.</p>
+   </a>
+
+   <a class="oportunidade-card" href="oportunidades.html">
+    <div class="emoji">🌍</div>
+    <h3>Trabalho remoto</h3>
+    <p>Explore possibilidades de trabalho online.</p>
+   </a>
+
+  </div>
+
+  <div class="oportunidades-botao">
+   <a class="botao" href="oportunidades.html">Ver todas as oportunidades</a>
+  </div>
  </div>
 </section>
 
@@ -399,6 +500,7 @@ a:focus-visible{
  </div>
 </section>
 
+<!-- EMPRESAS -->
 <section class="container" id="empresas">
  <div class="titulo">
   <h2>Soluções para empresas</h2>
@@ -426,6 +528,33 @@ a:focus-visible{
  <p class="empresas-nota">Todos os pedidos estão sujeitos a análise e aprovação. O envio de um formulário não garante publicação.</p>
 </section>
 
+<!-- SERVIÇOS DIGITAIS -->
+<section class="container" id="servicos">
+ <div class="titulo">
+  <h2>Serviços Digitais</h2>
+  <p>Conheça as soluções digitais que estamos a preparar para pessoas e pequenos negócios.</p>
+ </div>
+
+ <div class="empresas-grid">
+
+  <div class="empresa-card">
+   <div class="empresa-emoji">💻</div>
+   <h3>Criação de páginas web</h3>
+   <p>Conheça as nossas propostas em preparação para apresentação de projetos, negócios e serviços na Internet.</p>
+   <a class="empresa-botao" href="servicos.html">Conhecer os serviços</a>
+  </div>
+
+  <div class="empresa-card">
+   <div class="empresa-emoji">🎨</div>
+   <h3>Conteúdos e soluções digitais</h3>
+   <p>Explore as áreas de conteúdos, design, divulgação e apoio digital que estamos a preparar.</p>
+   <a class="empresa-botao" href="servicos.html">Ver detalhes</a>
+  </div>
+
+ </div>
+ <p class="empresas-nota">Os serviços estão em preparação. A disponibilidade e as condições serão confirmadas antes de qualquer contratação.</p>
+</section>
+
 <section class="container" id="sobre">
  <div class="destaque">
   <h2>O conhecimento abre portas.</h2>
@@ -442,6 +571,8 @@ a:focus-visible{
 
  <div class="rodape-links">
   <a href="index.html">Início</a>
+  <a href="oportunidades.html">Oportunidades</a>
+  <a href="servicos.html">Serviços Digitais</a>
   <a href="sobre.html">Sobre Nós</a>
   <a href="contacto.html">Contacto</a>
   <a href="anuncie.html">Anuncie</a>
@@ -455,5 +586,5 @@ a:focus-visible{
 </footer>
 
 </body>
- </html>
- 
+                                </html>
+                                
