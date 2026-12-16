@@ -8,381 +8,572 @@
 
 <title>Ferramentas Digitais Úteis para Iniciantes em Moçambique | Livre da Pobreza</title>
 
-<meta name="description" content="Conheça ferramentas digitais úteis para iniciantes em Moçambique. Aprenda a utilizar Canva, ChatGPT, Google Drive, CapCut e outras ferramentas para estudar e trabalhar.">
+<meta name="description" content="Conheça ferramentas digitais úteis para estudar, trabalhar, organizar negócios, criar conteúdos e encontrar oportunidades em Moçambique.">
 
+<meta name="keywords" content="ferramentas digitais, tecnologia em Moçambique, inteligência artificial, trabalho online, ferramentas gratuitas, empreendedorismo digital">
+
+<meta name="author" content="Equipa Livre da Pobreza">
 <meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-ferramentas-digitais.html">
 
 <style>
-:root{
- --verde:#087b45;
- --escuro:#064b32;
- --fundo:#f4f7f5;
- --branco:#ffffff;
- --texto:#24332b;
- --cinza:#64736a;
+:root {
+  --verde: #087b45;
+  --verde-escuro: #064b32;
+  --fundo: #f4f7f5;
+  --texto: #26332c;
+  --branco: #ffffff;
 }
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
+
+* {
+  box-sizing: border-box;
 }
-html{scroll-behavior:smooth}
-body{
- font-family:Arial,Helvetica,sans-serif;
- background:var(--fundo);
- color:var(--texto);
- line-height:1.8;
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.7;
 }
-a{
- color:var(--verde);
- text-decoration:none;
+
+header {
+  background: var(--verde);
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
 }
-header{
- background:white;
- box-shadow:0 2px 12px #00000010;
- position:sticky;
- top:0;
- z-index:10;
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
 }
-.topo{
- max-width:1050px;
- margin:auto;
- padding:15px 20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
+
+header p {
+  margin: 5px 0 0;
+  font-size: 14px;
 }
-.logo{
- font-size:20px;
- font-weight:800;
- color:var(--verde);
+
+nav {
+  background: var(--verde-escuro);
+  padding: 12px 10px;
+  text-align: center;
 }
-nav{
- display:flex;
- gap:18px;
- flex-wrap:wrap;
+
+nav a {
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  margin: 4px 8px;
+  font-size: 14px;
 }
-nav a{
- color:var(--texto);
- font-size:14px;
- font-weight:600;
+
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 15px;
 }
-nav a:hover{color:var(--verde)}
-.container{
- max-width:850px;
- margin:35px auto;
- padding:0 20px;
+
+article {
+  background: var(--branco);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
-.artigo{
- background:white;
- padding:35px;
- border-radius:12px;
- box-shadow:0 4px 18px #00000008;
+
+h2, h3 {
+  color: var(--verde-escuro);
+  line-height: 1.4;
 }
-.categoria{
- display:inline-block;
- background:#e5f3e9;
- color:var(--verde);
- padding:5px 12px;
- border-radius:20px;
- font-size:12px;
- font-weight:800;
- margin-bottom:15px;
+
+h1.titulo-artigo {
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--verde-escuro);
 }
-h1{
- font-size:34px;
- line-height:1.3;
- color:var(--escuro);
- margin-bottom:15px;
+
+.meta {
+  color: #65736a;
+  font-size: 13px;
+  border-bottom: 1px solid #e5ebe6;
+  padding-bottom: 15px;
 }
-.info{
- font-size:13px;
- color:var(--cinza);
- margin-bottom:25px;
+
+.destaque {
+  background: #e8f5ed;
+  border-left: 4px solid var(--verde);
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 5px;
 }
-.introducao{
- font-size:18px;
- font-weight:500;
- margin-bottom:25px;
+
+article ul, article ol {
+  padding-left: 24px;
 }
-h2{
- color:var(--escuro);
- font-size:23px;
- margin:30px 0 12px;
+
+article li {
+  margin-bottom: 8px;
 }
-h3{
- color:var(--verde);
- font-size:18px;
- margin:18px 0 8px;
+
+.fontes {
+  background: #f1f6f2;
+  padding: 18px;
+  border-radius: 8px;
+  margin-top: 25px;
 }
-p{margin-bottom:15px}
-ul,ol{
- padding-left:25px;
- margin-bottom:18px;
+
+.voltar {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--verde);
+  font-weight: bold;
+  text-decoration: none;
 }
-li{margin-bottom:8px}
-.dica{
- background:#e9f5ed;
- border-left:4px solid var(--verde);
- padding:16px;
- border-radius:6px;
- margin:20px 0;
+
+footer {
+  background: var(--verde-escuro);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+  font-size: 14px;
 }
-.ferramenta{
- border:1px solid #e5ebe7;
- padding:18px;
- border-radius:9px;
- margin:18px 0;
+
+footer a {
+  color: white;
+  text-decoration: none;
+  margin: 5px 8px;
+  display: inline-block;
 }
-.ferramenta h3{margin-top:0}
-.botao{
- display:inline-block;
- background:var(--verde);
- color:white;
- padding:9px 16px;
- border-radius:6px;
- font-weight:700;
- font-size:14px;
- margin-top:5px;
-}
-.botao:hover{background:var(--escuro)}
-.nota{
- font-size:13px;
- color:var(--cinza);
-}
-.voltar{
- display:inline-block;
- margin-top:25px;
- font-weight:700;
-}
-footer{
- background:#073d2a;
- color:white;
- padding:30px 20px;
- text-align:center;
- margin-top:40px;
-}
-footer p{
- font-size:13px;
- color:#d5e8dc;
- margin-top:8px;
-}
-@media(max-width:600px){
- .topo{flex-direction:column}
- nav{justify-content:center;gap:12px}
- nav a{font-size:13px}
- .container{padding:0 12px;margin:20px auto}
- .artigo{padding:22px 17px}
- h1{font-size:27px}
- h2{font-size:21px}
- .introducao{font-size:16px}
+
+@media (max-width: 600px) {
+  article {
+    padding: 18px;
+  }
+
+  h1.titulo-artigo {
+    font-size: 25px;
+  }
 }
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ferramentas Digitais Úteis para Iniciantes em Moçambique",
+  "description": "Conheça ferramentas digitais que podem ajudar a estudar, trabalhar, organizar negócios e criar oportunidades.",
+  "author": {
+    "@type": "Organization",
+    "name": "Equipa Livre da Pobreza"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Livre da Pobreza"
+  },
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "mainEntityOfPage": "https://majaua1999.github.io/livre-da-pobreza/artigo-ferramentas-digitais.html"
+}
+</script>
 </head>
 
 <body>
 
 <header>
- <div class="topo">
-  <a href="index.html" class="logo">LIVRE DA POBREZA</a>
-  <nav>
-   <a href="index.html">Início</a>
-   <a href="index.html#artigos">Artigos</a>
-   <a href="sobre.html">Sobre Nós</a>
-   <a href="contacto.html">Contacto</a>
-  </nav>
- </div>
+  <h1>Livre da Pobreza</h1>
+  <p>A informação que inspira oportunidades.</p>
 </header>
 
-<main class="container">
-<article class="artigo">
+<nav>
+  <a href="index.html">Início</a>
+  <a href="sobre.html">Sobre Nós</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
 
-<span class="categoria">FERRAMENTAS DIGITAIS</span>
+<main>
+<article>
 
-<h1>Ferramentas Digitais Úteis para Iniciantes em Moçambique</h1>
+<h1 class="titulo-artigo">Ferramentas Digitais Úteis para Iniciantes em Moçambique</h1>
 
-<p class="info">Livre da Pobreza | Educação digital | 2026</p>
-
-<p class="introducao">
-A tecnologia pode ajudar qualquer pessoa a aprender novas competências, organizar o trabalho, criar conteúdos e desenvolver pequenos negócios. Mesmo utilizando apenas um telemóvel, é possível começar a aproveitar várias ferramentas digitais.
+<p class="meta">
+  Tecnologia e Oportunidades Digitais | Guia prático
 </p>
 
 <p>
-Neste artigo, vamos conhecer algumas ferramentas úteis para iniciantes, explicar para que servem e mostrar como podem ser utilizadas no dia a dia.
+A tecnologia está a transformar a forma como as pessoas estudam, trabalham, comunicam e desenvolvem pequenos negócios. Atualmente, existem ferramentas digitais que permitem realizar várias tarefas através de um telemóvel ou computador.
 </p>
 
-<h2>1. Canva — criar cartazes, convites e publicações</h2>
+<p>
+Em Moçambique, estas ferramentas podem ajudar estudantes, empreendedores, trabalhadores independentes e pessoas que procuram novas oportunidades de rendimento.
+</p>
 
-<div class="ferramenta">
-<h3>🎨 O que é o Canva?</h3>
 <p>
-O <strong>Canva</strong> é uma ferramenta de design que permite criar cartazes, logótipos simples, apresentações, convites, currículos e publicações para redes sociais.
+Não é necessário dominar todas as tecnologias de uma só vez. O melhor caminho é começar com ferramentas simples, aprender a utilizá-las e escolher aquelas que resolvem problemas concretos.
 </p>
-<p>
-É útil para pessoas que pretendem divulgar produtos, promover pequenos negócios ou prestar serviços de criação de designs.
-</p>
-<a class="botao" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Visitar Canva</a>
+
+<div class="destaque">
+<strong>Objetivo deste guia:</strong> apresentar ferramentas digitais acessíveis, explicar para que servem e mostrar como começar a utilizá-las de forma responsável.
 </div>
 
-<h2>2. ChatGPT — aprender e desenvolver ideias</h2>
-
-<div class="ferramenta">
-<h3>🤖 O que é o ChatGPT?</h3>
-<p>
-O ChatGPT é uma ferramenta de inteligência artificial que pode ajudar a explicar assuntos, organizar ideias, escrever rascunhos, preparar planos e aprender novas competências.
-</p>
-<p>
-Um pequeno empreendedor pode utilizá-lo para pensar em nomes para um negócio, preparar descrições de produtos ou organizar uma lista de tarefas.
-</p>
-<p>
-É importante verificar informações relevantes e não partilhar palavras-passe ou dados pessoais confidenciais.
-</p>
-<a class="botao" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Visitar ChatGPT</a>
-</div>
-
-<h2>3. Google Drive — guardar documentos na internet</h2>
-
-<div class="ferramenta">
-<h3>☁️ O que é o Google Drive?</h3>
-<p>
-O Google Drive permite guardar ficheiros online, como documentos, fotografias, folhas de cálculo e outros materiais.
-</p>
-<p>
-Pode ser utilizado para manter documentos organizados e aceder a eles a partir de diferentes dispositivos.
-</p>
-<p>
-A conta gratuita tem espaço limitado. É importante proteger a conta com uma palavra-passe segura.
-</p>
-<a class="botao" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Visitar Google Drive</a>
-</div>
-
-<h2>4. CapCut — editar vídeos pelo telemóvel</h2>
-
-<div class="ferramenta">
-<h3>🎬 O que é o CapCut?</h3>
-<p>
-O CapCut é uma ferramenta de edição de vídeos que pode ajudar a cortar gravações, adicionar textos, organizar imagens e preparar vídeos para redes sociais.
-</p>
-<p>
-Pode ser útil para pequenos comerciantes, criadores de conteúdos e pessoas que pretendem divulgar os seus serviços.
-</p>
-<p>
-Algumas funcionalidades podem exigir pagamento ou estar sujeitas a limitações.
-</p>
-<a class="botao" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">Visitar CapCut</a>
-</div>
-
-<h2>5. Google Docs — escrever documentos</h2>
-
-<div class="ferramenta">
-<h3>📝 O que é o Google Docs?</h3>
-<p>
-O Google Docs permite criar e editar documentos de texto, como currículos, cartas, relatórios e trabalhos escolares.
-</p>
-<p>
-Também facilita a colaboração com outras pessoas e o acesso aos documentos através da internet.
-</p>
-<a class="botao" href="https://docs.google.com/" target="_blank" rel="noopener noreferrer">Visitar Google Docs</a>
-</div>
-
-<h2>6. WhatsApp Business — organizar um pequeno negócio</h2>
-
-<div class="ferramenta">
-<h3>📱 O que é o WhatsApp Business?</h3>
-<p>
-O WhatsApp Business é uma aplicação destinada a empresas e pequenos negócios. Permite apresentar produtos, criar um perfil comercial e organizar conversas com clientes.
-</p>
-<p>
-Pode ajudar quem vende roupa, alimentos, acessórios, serviços ou outros produtos.
-</p>
-<a class="botao" href="https://www.whatsapp.com/business/" target="_blank" rel="noopener noreferrer">Visitar WhatsApp Business</a>
-</div>
-
-<h2>7. Como começar a utilizar estas ferramentas?</h2>
+<h2>1. O que são ferramentas digitais?</h2>
 
 <p>
-Não precisa aprender tudo de uma vez. O melhor caminho é escolher uma ferramenta de acordo com o seu objetivo.
+Ferramentas digitais são aplicações, plataformas e serviços tecnológicos que ajudam a executar tarefas através da internet ou de dispositivos eletrónicos.
 </p>
 
-<ol>
-<li>Escolha uma ferramenta que resolva uma necessidade real.</li>
-<li>Visite o site oficial ou instale a aplicação pela loja oficial do seu telemóvel.</li>
-<li>Crie uma conta, se for necessário.</li>
-<li>Explore as funcionalidades gratuitas.</li>
-<li>Pratique com pequenos projetos.</li>
-<li>Utilize o conhecimento adquirido para melhorar os seus estudos ou serviços.</li>
-</ol>
-
-<div class="dica">
-<strong>Dica:</strong> Se está a começar e utiliza apenas um telemóvel, experimente primeiro o Canva, o ChatGPT e o Google Docs. Aprenda as funções básicas antes de pagar por qualquer serviço.
-</div>
-
-<h2>8. É possível ganhar dinheiro utilizando ferramentas digitais?</h2>
-
-<p>
-Sim, estas ferramentas podem ajudar a desenvolver competências que podem ser utilizadas para prestar serviços. Por exemplo:
-</p>
+<p>Podem ser utilizadas para:</p>
 
 <ul>
-<li>Criar cartazes e publicações para pequenos negócios.</li>
-<li>Editar vídeos curtos para comerciantes.</li>
-<li>Preparar currículos e documentos.</li>
-<li>Organizar catálogos de produtos.</li>
-<li>Ajudar empresas a melhorar a apresentação dos seus conteúdos.</li>
+  <li>Criar documentos e apresentações.</li>
+  <li>Desenhar cartazes e materiais publicitários.</li>
+  <li>Comunicar com clientes e colegas.</li>
+  <li>Organizar tarefas e controlar despesas.</li>
+  <li>Aprender novas competências.</li>
+  <li>Pesquisar informações.</li>
+  <li>Produzir conteúdos para a internet.</li>
+  <li>Desenvolver atividades comerciais.</li>
+</ul>
+
+<h2>2. Ferramentas de inteligência artificial</h2>
+
+<p>
+A inteligência artificial pode ajudar a escrever textos, organizar ideias, explicar assuntos, preparar planos e realizar outras tarefas. Contudo, os resultados precisam de ser verificados antes de serem utilizados.
+</p>
+
+<h3>ChatGPT</h3>
+
+<p>
+O <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> pode ajudar a compreender assuntos, preparar textos, estudar, criar ideias para pequenos negócios e organizar tarefas.
+</p>
+
+<p>Um iniciante pode utilizá-lo para:</p>
+
+<ul>
+  <li>Preparar um plano simples de negócio.</li>
+  <li>Melhorar a escrita de uma carta ou currículo.</li>
+  <li>Explicar conceitos difíceis em linguagem simples.</li>
+  <li>Preparar ideias para publicações nas redes sociais.</li>
+  <li>Organizar um plano de aprendizagem.</li>
 </ul>
 
 <p>
-No entanto, ter acesso a estas ferramentas não significa ganhar dinheiro automaticamente. É necessário aprender, praticar, encontrar clientes e prestar um serviço de qualidade.
+É importante fornecer instruções claras e verificar informações importantes, especialmente quando envolvem dinheiro, legislação, saúde ou decisões profissionais.
 </p>
 
-<h2>9. Cuidados importantes ao utilizar ferramentas digitais</h2>
+<h3>Google Gemini</h3>
+
+<p>
+O <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a> é um assistente de inteligência artificial que pode ajudar na pesquisa, explicação de assuntos, escrita e organização de ideias.
+</p>
+
+<p>
+Pode ser utilizado como apoio aos estudos e ao trabalho. Tal como acontece com outras ferramentas de IA, nem todas as respostas estão necessariamente corretas.
+</p>
+
+<h3>Microsoft Copilot</h3>
+
+<p>
+O <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Copilot</a> é um assistente digital que pode apoiar a pesquisa, a escrita, a aprendizagem e a organização de tarefas.
+</p>
+
+<p>
+Pode ajudar a preparar rascunhos de documentos, resumir informações e desenvolver ideias. Antes de utilizar qualquer resultado, confirme os dados e adapte o conteúdo à sua necessidade.
+</p>
+
+<h2>3. Ferramentas para criar cartazes e conteúdos</h2>
+
+<h3>Canva</h3>
+
+<p>
+O <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a> permite criar cartazes, convites, apresentações, publicações para redes sociais e outros materiais gráficos.
+</p>
+
+<p>É útil para:</p>
 
 <ul>
-<li>Utilize sites e aplicações oficiais.</li>
-<li>Não partilhe palavras-passe com desconhecidos.</li>
-<li>Tenha cuidado com aplicações que prometem dinheiro fácil.</li>
-<li>Verifique os preços antes de ativar uma assinatura.</li>
-<li>Proteja os seus documentos e informações pessoais.</li>
-<li>Não utilize conteúdos de outras pessoas sem respeitar os direitos de autor.</li>
+  <li>Preparar publicidade para pequenos negócios.</li>
+  <li>Criar cartazes para divulgar produtos.</li>
+  <li>Produzir apresentações escolares.</li>
+  <li>Desenvolver imagens para páginas nas redes sociais.</li>
+  <li>Organizar materiais visuais para projetos.</li>
 </ul>
+
+<p>
+A plataforma disponibiliza recursos gratuitos e opções pagas. Verifique as condições antes de utilizar elementos específicos.
+</p>
+
+<h3>CapCut</h3>
+
+<p>
+O <a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a> é uma ferramenta de edição de vídeo que pode ser utilizada para preparar vídeos curtos, adicionar legendas, cortar gravações e organizar conteúdos.
+</p>
+
+<p>
+Pode ser útil para apresentar produtos, divulgar serviços e produzir vídeos educativos. Algumas funcionalidades podem depender da versão, região ou plano utilizado.
+</p>
+
+<h2>4. Ferramentas para documentos e produtividade</h2>
+
+<h3>Google Docs</h3>
+
+<p>
+O <a href="https://docs.google.com/" target="_blank" rel="noopener noreferrer">Google Docs</a> permite criar e editar documentos de texto. Pode ser utilizado para preparar currículos, cartas, relatórios e trabalhos escolares.
+</p>
+
+<h3>Google Sheets</h3>
+
+<p>
+O <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Google Sheets</a> ajuda a organizar informações em tabelas e realizar cálculos.
+</p>
+
+<p>Um pequeno empreendedor pode utilizá-lo para:</p>
+
+<ul>
+  <li>Registar vendas diárias.</li>
+  <li>Controlar despesas.</li>
+  <li>Organizar listas de produtos.</li>
+  <li>Acompanhar pagamentos.</li>
+  <li>Calcular custos e margens.</li>
+</ul>
+
+<h3>Google Drive</h3>
+
+<p>
+O <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive</a> permite guardar e organizar ficheiros online. Pode ajudar a manter documentos, fotografias e materiais de trabalho organizados.
+</p>
+
+<p>
+A capacidade de armazenamento e algumas funcionalidades dependem do plano disponível. Proteja a sua conta e evite partilhar documentos privados com pessoas desconhecidas.
+</p>
+
+<h2>5. Ferramentas de comunicação e divulgação</h2>
+
+<h3>WhatsApp Business</h3>
+
+<p>
+O <a href="https://www.whatsapp.com/business/" target="_blank" rel="noopener noreferrer">WhatsApp Business</a> foi desenvolvido para facilitar a comunicação entre empresas e clientes.
+</p>
+
+<p>Entre as suas utilizações estão:</p>
+
+<ul>
+  <li>Apresentar informações sobre o negócio.</li>
+  <li>Organizar um catálogo de produtos.</li>
+  <li>Responder a perguntas dos clientes.</li>
+  <li>Enviar informações sobre encomendas.</li>
+  <li>Organizar conversas com clientes.</li>
+</ul>
+
+<h3>Facebook</h3>
+
+<p>
+O <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a> pode ser utilizado para divulgar produtos, apresentar serviços, criar uma página para o negócio e comunicar com potenciais clientes.
+</p>
+
+<p>
+Publique informações verdadeiras, fotografias adequadas e preços claros. Evite mensagens enganosas e respeite as regras da plataforma.
+</p>
+
+<h3>Instagram</h3>
+
+<p>
+O <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a> permite apresentar produtos, serviços e trabalhos através de fotografias, vídeos e publicações.
+</p>
+
+<p>
+Pode ser especialmente útil para atividades que beneficiam de uma boa apresentação visual, como roupa, alimentação, artesanato e decoração.
+</p>
+
+<h2>6. Ferramentas para aprender e desenvolver competências</h2>
+
+<h3>YouTube</h3>
+
+<p>
+O <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a> disponibiliza vídeos educativos sobre informática, empreendedorismo, línguas, marketing, programação e muitas outras áreas.
+</p>
+
+<p>
+Procure canais com explicações claras e compare diferentes fontes. Nem todos os vídeos apresentam informações corretas ou atualizadas.
+</p>
+
+<h3>Google Skillshop</h3>
+
+<p>
+O <a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Skillshop</a> oferece formação sobre diferentes produtos e serviços digitais da Google.
+</p>
+
+<p>
+É uma opção para quem pretende desenvolver conhecimentos relacionados com publicidade digital, análise de dados e outras ferramentas.
+</p>
+
+<h3>Coursera</h3>
+
+<p>
+O <a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Coursera</a> disponibiliza cursos e programas de aprendizagem de diferentes instituições. Algumas opções podem ser estudadas gratuitamente, enquanto certificados e outros recursos podem exigir pagamento.
+</p>
+
+<h2>7. Como escolher as ferramentas certas</h2>
+
+<p>
+Não é necessário instalar dezenas de aplicações. Escolha ferramentas que resolvam necessidades concretas e que funcionem bem no seu dispositivo e ligação à internet.
+</p>
+
+<ul>
+  <li>Verifique se existe uma versão gratuita.</li>
+  <li>Confirme se a aplicação funciona no seu telemóvel.</li>
+  <li>Analise o consumo de dados móveis.</li>
+  <li>Verifique o espaço de armazenamento necessário.</li>
+  <li>Leia as condições de utilização.</li>
+  <li>Evite aplicações de origem desconhecida.</li>
+  <li>Não partilhe palavras-passe ou códigos de confirmação.</li>
+</ul>
+
+<div class="destaque">
+<strong>Dica:</strong> comece com duas ou três ferramentas. Aprenda a utilizá-las bem antes de procurar outras aplicações.
+</div>
+
+<h2>8. Como utilizar ferramentas digitais para criar oportunidades</h2>
+
+<p>
+As ferramentas digitais podem ajudar a desenvolver atividades profissionais e comerciais. No entanto, utilizar uma aplicação não significa ganhar dinheiro automaticamente. É necessário oferecer um produto ou serviço útil e encontrar pessoas interessadas.
+</p>
+
+<p>Algumas possibilidades incluem:</p>
+
+<ul>
+  <li><strong>Design:</strong> criar cartazes e materiais publicitários para pequenos negócios.</li>
+  <li><strong>Edição de vídeo:</strong> preparar vídeos curtos para comerciantes e criadores de conteúdo.</li>
+  <li><strong>Assistência digital:</strong> ajudar na organização de documentos e tarefas administrativas.</li>
+  <li><strong>Marketing digital:</strong> apoiar pequenos negócios na divulgação dos seus produtos.</li>
+  <li><strong>Produção de conteúdo:</strong> desenvolver artigos, textos e materiais informativos.</li>
+  <li><strong>Formação:</strong> partilhar conhecimentos que domina através de aulas ou explicações.</li>
+</ul>
+
+<p>
+Antes de oferecer um serviço, desenvolva as suas competências, prepare exemplos do seu trabalho e explique claramente o que pode entregar ao cliente.
+</p>
+
+<h2>9. Cuidados de segurança ao utilizar ferramentas digitais</h2>
+
+<p>
+A utilização da internet também envolve riscos. Proteger os seus dados e os seus dispositivos é essencial.
+</p>
+
+<ul>
+  <li>Utilize palavras-passe fortes e diferentes para contas importantes.</li>
+  <li>Ative a verificação em duas etapas sempre que possível.</li>
+  <li>Não partilhe códigos recebidos por SMS ou aplicações.</li>
+  <li>Desconfie de propostas que prometem dinheiro fácil e garantido.</li>
+  <li>Instale aplicações apenas através de fontes oficiais.</li>
+  <li>Verifique a informação antes de a divulgar.</li>
+  <li>Evite enviar documentos pessoais a desconhecidos.</li>
+  <li>Faça cópias de segurança dos ficheiros importantes.</li>
+</ul>
+
+<p>
+Tenha também atenção às informações introduzidas em ferramentas de inteligência artificial. Evite fornecer dados bancários, palavras-passe, documentos confidenciais ou informações pessoais de terceiros.
+</p>
+
+<h2>10. Plano de aprendizagem para sete dias</h2>
+
+<p>
+Se está a começar, pode seguir este plano simples para desenvolver competências digitais gradualmente.
+</p>
+
+<table>
+<thead>
+<tr>
+  <th>Dia</th>
+  <th>Atividade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Dia 1</td>
+  <td>Aprender a utilizar uma ferramenta de inteligência artificial.</td>
+</tr>
+<tr>
+  <td>Dia 2</td>
+  <td>Criar um documento no Google Docs.</td>
+</tr>
+<tr>
+  <td>Dia 3</td>
+  <td>Aprender a organizar dados no Google Sheets.</td>
+</tr>
+<tr>
+  <td>Dia 4</td>
+  <td>Criar um cartaz simples no Canva.</td>
+</tr>
+<tr>
+  <td>Dia 5</td>
+  <td>Experimentar editar um vídeo curto no CapCut.</td>
+</tr>
+<tr>
+  <td>Dia 6</td>
+  <td>Aprender a utilizar o WhatsApp Business.</td>
+</tr>
+<tr>
+  <td>Dia 7</td>
+  <td>Preparar um pequeno projeto utilizando as ferramentas aprendidas.</td>
+</tr>
+</tbody>
+</table>
 
 <h2>Conclusão</h2>
 
 <p>
-As ferramentas digitais podem abrir portas para a aprendizagem, o empreendedorismo e novas oportunidades de trabalho. Em Moçambique, mesmo quem começa com poucos recursos pode desenvolver competências utilizando um telemóvel e uma ligação à internet.
+As ferramentas digitais podem facilitar o estudo, o trabalho, a comunicação e a gestão de pequenos negócios em Moçambique. Muitas estão disponíveis através de versões gratuitas, permitindo que os iniciantes experimentem diferentes possibilidades sem fazer grandes investimentos.
 </p>
 
 <p>
-O mais importante é começar com uma ferramenta, aprender a utilizá-la e praticar regularmente. Pequenos passos podem ajudar a construir novas possibilidades para o futuro.
+O mais importante é aprender continuamente, escolher ferramentas adequadas às suas necessidades e utilizar a tecnologia de forma responsável.
 </p>
 
-<div class="dica">
-<strong>Continue a aprender:</strong>
+<p>
+Comece com uma ferramenta, pratique regularmente e transforme o conhecimento adquirido em soluções úteis para a sua comunidade.
+</p>
+
+<div class="fontes">
+<h3>Fontes e ferramentas oficiais</h3>
+<p>
+Consulte os seguintes serviços para conhecer melhor as plataformas apresentadas neste artigo:
+</p>
 <ul>
-<li><a href="artigo-ganhar-dinheiro.html">Como começar a ganhar dinheiro pela internet em Moçambique</a></li>
-<li><a href="artigo-inteligencia-artificial.html">Como utilizar a Inteligência Artificial para criar oportunidades de rendimento</a></li>
-<li><a href="artigo-pequeno-negocio.html">Como começar um pequeno negócio em Moçambique com pouco dinheiro</a></li>
+<li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a></li>
+<li><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a></li>
+<li><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a></li>
+<li><a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a></li>
+<li><a href="https://workspace.google.com/" target="_blank" rel="noopener noreferrer">Google Workspace</a></li>
+<li><a href="https://www.whatsapp.com/business/" target="_blank" rel="noopener noreferrer">WhatsApp Business</a></li>
+<li><a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Skillshop</a></li>
+<li><a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Coursera</a></li>
 </ul>
 </div>
 
-<a href="index.html" class="voltar">← Voltar à página inicial</a>
+<p class="meta">
+Publicado por: Equipa Livre da Pobreza<br>
+Categoria: Tecnologia e Oportunidades Digitais<br>
+Última atualização: 16 de dezembro de 2026
+</p>
+
+<a class="voltar" href="index.html">← Voltar à página inicial</a>
 
 </article>
 </main>
 
 <footer>
-<h3>LIVRE DA POBREZA</h3>
-<p>Aprenda, empreenda e construa novas oportunidades.</p>
-<p>
-<a href="index.html" style="color:white">Início</a> |
-<a href="sobre.html" style="color:white">Sobre Nós</a> |
-<a href="contacto.html" style="color:white">Contacto</a> |
-<a href="privacidade.html" style="color:white">Privacidade</a>
-</p>
-<p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
+  <strong>Livre da Pobreza</strong>
+  <p>A informação que inspira oportunidades.</p>
+  <p>
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="privacidade.html">Privacidade</a>
+  </p>
+  <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
+  <p>Conteúdo educativo. As oportunidades dependem das competências e condições de cada pessoa.</p>
 </footer>
 
 </body>
