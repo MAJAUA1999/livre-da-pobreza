@@ -2,10 +2,10 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
- <meta name="google-site-verification" content="E0zy-1tWcPBb6DkG3gAwwwHcjN7pPNwc5btkP-rAHic" />
- <meta charset="UTF-8">
+<meta name="google-site-verification" content="E0zy-1tWcPBb6DkG3gAwwwHcjN7pPNwc5btkP-rAHic">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087b45">
+<meta name="theme-color" content="#080808">
 <meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/">
@@ -13,12 +13,13 @@
 
 <style>
 :root{
- --verde:#087b45;
- --escuro:#064b32;
- --fundo:#f4f7f5;
- --branco:#ffffff;
- --texto:#24332b;
- --cinza:#64736a;
+ --fundo:#080808;
+ --cartao:#151515;
+ --cartao2:#1d1d1d;
+ --verde:#39c875;
+ --texto:#f5f5f5;
+ --cinza:#b0b0b0;
+ --borda:#292929;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -30,16 +31,16 @@ body{
 }
 a{text-decoration:none;color:inherit}
 header{
- background:var(--branco);
+ background:#050505;
  position:sticky;
  top:0;
  z-index:10;
- box-shadow:0 2px 12px #00000012;
+ border-bottom:1px solid var(--borda);
 }
 .topo{
  max-width:1150px;
  margin:auto;
- padding:14px 20px;
+ padding:15px 20px;
  display:flex;
  justify-content:space-between;
  align-items:center;
@@ -49,15 +50,21 @@ header{
  color:var(--verde);
  font-size:21px;
  font-weight:800;
+ letter-spacing:.5px;
 }
 nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{font-size:14px;font-weight:600}
+nav a{
+ font-size:14px;
+ font-weight:600;
+ color:#ddd;
+}
 nav a:hover{color:var(--verde)}
 .hero{
- background:linear-gradient(135deg,var(--escuro),var(--verde));
+ background:linear-gradient(135deg,#000,#151515,#092b1b);
  color:white;
  padding:75px 20px;
  text-align:center;
+ border-bottom:1px solid var(--borda);
 }
 .hero-conteudo{max-width:800px;margin:auto}
 .hero h1{
@@ -69,16 +76,17 @@ nav a:hover{color:var(--verde)}
  font-size:17px;
  max-width:650px;
  margin:0 auto 25px;
- color:#e6f5eb;
+ color:#c5c5c5;
 }
 .botao{
  display:inline-block;
- background:white;
- color:var(--escuro);
+ background:var(--verde);
+ color:#06150c;
  padding:12px 24px;
  border-radius:7px;
- font-weight:700;
+ font-weight:800;
 }
+.botao:hover{background:#58df91}
 .container{
  max-width:1150px;
  margin:auto;
@@ -88,7 +96,7 @@ nav a:hover{color:var(--verde)}
  text-align:center;
  margin-bottom:28px;
 }
-.titulo h2{font-size:28px;color:var(--escuro)}
+.titulo h2{font-size:28px;color:white}
 .titulo p{color:var(--cinza);margin-top:5px}
 .categorias{
  display:grid;
@@ -96,11 +104,16 @@ nav a:hover{color:var(--verde)}
  gap:15px;
 }
 .categoria{
- background:white;
+ background:var(--cartao);
+ border:1px solid var(--borda);
  padding:20px;
  border-radius:10px;
  text-align:center;
- box-shadow:0 3px 12px #00000008;
+ transition:.2s;
+}
+.categoria:hover{
+ border-color:var(--verde);
+ transform:translateY(-3px);
 }
 .categoria .emoji{font-size:30px}
 .categoria h3{font-size:16px;margin-top:8px}
@@ -110,30 +123,44 @@ nav a:hover{color:var(--verde)}
  gap:20px;
 }
 .artigo{
- background:white;
+ background:var(--cartao);
+ border:1px solid var(--borda);
  border-radius:12px;
  overflow:hidden;
- box-shadow:0 4px 15px #0000000b;
  display:flex;
  flex-direction:column;
+ transition:.2s;
+}
+.artigo:hover{
+ border-color:#287b4a;
+ transform:translateY(-3px);
 }
 .imagem{
- min-height:135px;
+ min-height:115px;
  display:flex;
  justify-content:center;
  align-items:center;
- background:#e5f3e9;
- font-size:54px;
+ background:#202020;
+ font-size:48px;
 }
-.conteudo{padding:20px;flex:1;display:flex;flex-direction:column}
+.conteudo{
+ padding:20px;
+ flex:1;
+ display:flex;
+ flex-direction:column;
+}
 .etiqueta{
  color:var(--verde);
  font-size:12px;
  font-weight:800;
  text-transform:uppercase;
 }
-.artigo h3{font-size:19px;margin:8px 0}
-.artigo p{font-size:14px;color:var(--cinza);margin-bottom:15px}
+.artigo h3{font-size:18px;margin:8px 0;color:white}
+.artigo p{
+ font-size:14px;
+ color:var(--cinza);
+ margin-bottom:15px;
+}
 .ler{
  color:var(--verde);
  font-weight:800;
@@ -141,20 +168,27 @@ nav a:hover{color:var(--verde)}
 }
 .ler:hover{text-decoration:underline}
 .destaque{
- background:#e5f3e9;
+ background:linear-gradient(135deg,#151515,#202020);
+ border:1px solid var(--borda);
  border-radius:12px;
  padding:35px 20px;
  text-align:center;
 }
-.destaque h2{color:var(--escuro);margin-bottom:8px}
+.destaque h2{color:var(--verde);margin-bottom:8px}
 .destaque p{color:var(--cinza)}
 footer{
- background:#073d2a;
+ background:#030303;
+ border-top:1px solid var(--borda);
  color:white;
  padding:35px 20px;
  text-align:center;
 }
-footer p{font-size:13px;color:#d5e8dc;margin:8px 0}
+footer h2{color:var(--verde)}
+footer p{
+ font-size:13px;
+ color:#aaa;
+ margin:8px 0;
+}
 .rodape-links{
  display:flex;
  justify-content:center;
@@ -162,7 +196,12 @@ footer p{font-size:13px;color:#d5e8dc;margin:8px 0}
  flex-wrap:wrap;
  margin:15px 0;
 }
-.rodape-links a{font-size:14px}
+.rodape-links a{font-size:14px;color:#ddd}
+.rodape-links a:hover{color:var(--verde)}
+a:focus-visible{
+ outline:2px solid var(--verde);
+ outline-offset:4px;
+}
 @media(max-width:800px){
  .categorias{grid-template-columns:repeat(2,1fr)}
  .artigos{grid-template-columns:repeat(2,1fr)}
@@ -186,7 +225,7 @@ footer p{font-size:13px;color:#d5e8dc;margin:8px 0}
 <header>
  <div class="topo">
   <a class="logo" href="index.html">LIVRE DA POBREZA</a>
-  <nav>
+  <nav aria-label="Navegação principal">
    <a href="index.html">Início</a>
    <a href="#categorias">Categorias</a>
    <a href="#artigos">Artigos</a>
@@ -199,10 +238,7 @@ footer p{font-size:13px;color:#d5e8dc;margin:8px 0}
 <section class="hero">
  <div class="hero-conteudo">
   <h1>Aprenda hoje. Construa o seu futuro amanhã.</h1>
-  <p>
-   Descubra conhecimentos, ferramentas e oportunidades para melhorar
-   a sua vida financeira, desenvolver ideias e construir o seu próprio caminho.
-  </p>
+  <p>Descubra conhecimentos, ferramentas e oportunidades para melhorar a sua vida financeira, desenvolver ideias e construir o seu próprio caminho.</p>
   <a class="botao" href="#artigos">Explorar artigos</a>
  </div>
 </section>
@@ -216,25 +252,22 @@ footer p{font-size:13px;color:#d5e8dc;margin:8px 0}
  </div>
 
  <div class="categorias">
-  <div class="categoria">
+  <a class="categoria" href="artigo-ganhar-dinheiro.html">
    <div class="emoji">💻</div>
    <h3>Ganhar dinheiro online</h3>
-  </div>
-
-  <div class="categoria">
+  </a>
+  <a class="categoria" href="artigo-inteligencia-artificial.html">
    <div class="emoji">🤖</div>
    <h3>Inteligência Artificial</h3>
-  </div>
-
-  <div class="categoria">
+  </a>
+  <a class="categoria" href="artigo-pequeno-negocio.html">
    <div class="emoji">📈</div>
    <h3>Empreendedorismo</h3>
-  </div>
-
-  <div class="categoria">
+  </a>
+  <a class="categoria" href="artigo-educacao-financeira.html">
    <div class="emoji">💰</div>
    <h3>Educação financeira</h3>
-  </div>
+  </a>
  </div>
 </section>
 
@@ -312,10 +345,8 @@ footer p{font-size:13px;color:#d5e8dc;margin:8px 0}
 <section class="container" id="sobre">
  <div class="destaque">
   <h2>O conhecimento abre portas.</h2>
-  <p>
-   O nosso objetivo é partilhar informação útil e acessível
-   para ajudar pessoas a aprender, empreender e descobrir novas oportunidades.
-  </p>
+  <p>O nosso objetivo é partilhar informação útil e acessível para ajudar pessoas a aprender, empreender e descobrir novas oportunidades.</p>
+  <a class="ler" href="sobre.html">Conheça o nosso projeto →</a>
  </div>
 </section>
 
