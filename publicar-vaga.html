@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>Publicar Vaga de Emprego em Moçambique | Livre da Pobreza</title>
+
+<meta name="description" content="Empresas podem solicitar a publicação de vagas de emprego, estágios e oportunidades profissionais no portal Livre da Pobreza.">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/publicar-vaga.html">
+
+<style>
+:root{
+--fundo:#080808;
+--cartao:#151515;
+--verde:#39c875;
+--texto:#f5f5f5;
+--cinza:#b0b0b0;
+--borda:#292929;
+}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--fundo);
+color:var(--texto);
+line-height:1.7;
+}
+header{
+background:#030303;
+padding:18px 20px;
+border-bottom:1px solid var(--borda);
+}
+.topo{
+max-width:1100px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+.logo{
+color:var(--verde);
+font-size:21px;
+font-weight:bold;
+text-decoration:none;
+}
+nav{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+nav a{
+color:#ddd;
+text-decoration:none;
+font-size:14px;
+}
+nav a:hover{color:var(--verde)}
+.hero{
+max-width:1100px;
+margin:35px auto;
+padding:50px 25px;
+text-align:center;
+background:linear-gradient(135deg,#10251a,#080808 75%);
+border:1px solid var(--borda);
+border-radius:14px;
+}
+.hero h1{
+font-size:35px;
+line-height:1.3;
+margin-bottom:15px;
+}
+.hero p{
+max-width:720px;
+margin:0 auto 25px;
+color:#ccc;
+font-size:17px;
+}
+.botao{
+display:inline-block;
+background:var(--verde);
+color:#06150b;
+padding:13px 23px;
+border-radius:7px;
+font-weight:bold;
+text-decoration:none;
+}
+.container{
+max-width:950px;
+margin:35px auto;
+padding:0 20px;
+}
+.titulo{
+text-align:center;
+margin-bottom:25px;
+}
+.titulo h2{
+color:var(--verde);
+font-size:26px;
+margin-bottom:8px;
+}
+.titulo p{color:var(--cinza)}
+.grelha{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+.cartao{
+background:var(--cartao);
+padding:23px;
+border:1px solid var(--borda);
+border-radius:10px;
+}
+.cartao h3{
+color:var(--verde);
+margin-bottom:10px;
+}
+.cartao p{color:#ccc}
+.cartao ul{
+padding-left:20px;
+color:#ccc;
+margin-top:10px;
+}
+.cartao li{margin-bottom:7px}
+.info{
+background:#10251a;
+border-left:4px solid var(--verde);
+padding:18px;
+border-radius:6px;
+margin:25px 0;
+}
+.aviso{
+background:#2b2112;
+border-left:4px solid #e5a43b;
+padding:18px;
+border-radius:6px;
+margin:20px 0;
+color:#f7e6c6;
+}
+.formulario{
+max-width:750px;
+margin:30px auto;
+background:var(--cartao);
+padding:28px;
+border:1px solid var(--borda);
+border-radius:12px;
+}
+.formulario h2{
+color:var(--verde);
+margin-bottom:8px;
+}
+.formulario>p{
+color:var(--cinza);
+margin-bottom:20px;
+}
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 6px;
+}
+input,select,textarea{
+width:100%;
+padding:13px;
+background:#080808;
+color:white;
+border:1px solid #444;
+border-radius:6px;
+font-size:15px;
+}
+input:focus,select:focus,textarea:focus{
+outline:2px solid var(--verde);
+border-color:var(--verde);
+}
+textarea{
+min-height:130px;
+resize:vertical;
+}
+button{
+width:100%;
+margin-top:20px;
+padding:14px;
+background:var(--verde);
+color:#06150b;
+font-size:16px;
+font-weight:bold;
+border:0;
+border-radius:7px;
+cursor:pointer;
+}
+button:hover{background:#58dc8c}
+.checkbox{
+display:flex;
+align-items:flex-start;
+gap:9px;
+margin-top:18px;
+font-size:14px;
+}
+.checkbox input{
+width:auto;
+margin-top:5px;
+}
+.checkbox label{
+margin:0;
+font-weight:normal;
+}
+.pequeno{
+font-size:13px;
+color:#aaa;
+margin-top:15px;
+}
+.contacto{
+text-align:center;
+padding:25px;
+background:#101010;
+border:1px solid var(--borda);
+border-radius:10px;
+margin:30px 0;
+}
+.contacto h2{
+color:var(--verde);
+margin-bottom:10px;
+}
+.contacto a{
+color:var(--verde);
+text-decoration:none;
+}
+footer{
+text-align:center;
+padding:28px 15px;
+border-top:1px solid var(--borda);
+color:#999;
+font-size:13px;
+}
+footer a{
+color:var(--verde);
+text-decoration:none;
+margin:0 7px;
+}
+a:focus-visible{
+outline:2px solid var(--verde);
+outline-offset:4px;
+}
+@media(max-width:650px){
+.hero{
+margin:15px;
+padding:35px 18px;
+}
+.hero h1{font-size:27px}
+.hero p{font-size:15px}
+.grelha{grid-template-columns:1fr}
+.formulario{padding:20px}
+nav{gap:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="topo">
+<a class="logo" href="index.html">LIVRE DA POBREZA</a>
+
+<nav>
+<a href="index.html">Início</a>
+<a href="anuncie.html">Anuncie</a>
+<a href="sobre.html">Sobre Nós</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<h1>Publique oportunidades de emprego</h1>
+
+<p>
+A sua empresa está a contratar? Divulgue vagas de emprego, estágios e oportunidades profissionais através do Livre da Pobreza.
+</p>
+
+<a class="botao" href="#formulario">Publicar uma vaga</a>
+</section>
+
+<section class="container">
+
+<div class="titulo">
+<h2>Que oportunidades pode divulgar?</h2>
+<p>Recebemos pedidos de diferentes tipos de oportunidades profissionais.</p>
+</div>
+
+<div class="grelha">
+
+<div class="cartao">
+<h3>Vagas de emprego</h3>
+<p>
+Divulgação de oportunidades de trabalho em empresas, organizações e instituições.
+</p>
+<ul>
+<li>Emprego a tempo inteiro.</li>
+<li>Emprego a tempo parcial.</li>
+<li>Trabalho temporário.</li>
+</ul>
+</div>
+
+<div class="cartao">
+<h3>Estágios profissionais</h3>
+<p>
+Divulgação de oportunidades para estudantes, recém-formados e candidatos que pretendem adquirir experiência.
+</p>
+</div>
+
+<div class="cartao">
+<h3>Formação e bolsas</h3>
+<p>
+Divulgação de cursos, programas de formação, bolsas e iniciativas de desenvolvimento profissional.
+</p>
+</div>
+
+<div class="cartao">
+<h3>Oportunidades remotas</h3>
+<p>
+Divulgação de oportunidades legítimas de trabalho remoto e prestação de serviços.
+</p>
+</div>
+
+</div>
+
+<div class="info">
+<strong>Como funciona?</strong>
+<ol style="padding-left:22px;margin-top:10px">
+<li>A empresa preenche o formulário.</li>
+<li>A equipa analisa as informações.</li>
+<li>A empresa recebe uma resposta sobre as condições de publicação.</li>
+<li>Após aprovação e cumprimento das condições acordadas, a oportunidade poderá ser publicada.</li>
+</ol>
+</div>
+
+<div class="aviso">
+<strong>Segurança dos candidatos:</strong>
+Não publicamos oportunidades que solicitem pagamentos suspeitos aos candidatos, apresentem informações enganosas ou não permitam identificar minimamente a entidade responsável.
+</div>
+
+</section>
+
+<section class="container" id="formulario">
+
+<div class="formulario">
+
+<h2>Formulário de publicação de vaga</h2>
+
+<p>
+Preencha os dados da empresa e da oportunidade que pretende divulgar.
+</p>
+
+<form action="https://formsubmit.co/pauloluisantoniom@gmail.com" method="POST">
+
+<input type="hidden" name="_subject" value="Novo pedido de publicação de vaga - Livre da Pobreza">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_template" value="table">
+
+<label for="empresa">Nome da empresa ou organização *</label>
+<input type="text" id="empresa" name="Empresa" required maxlength="150" placeholder="Nome da entidade">
+
+<label for="responsavel">Nome do responsável *</label>
+<input type="text" id="responsavel" name="Responsável" required maxlength="120" placeholder="Nome completo">
+
+<label for="email">E-mail de contacto *</label>
+<input type="email" id="email" name="Email" required placeholder="empresa@email.com">
+
+<label for="telefone">Telefone ou WhatsApp *</label>
+<input type="tel" id="telefone" name="Telefone ou WhatsApp" required maxlength="30" placeholder="+258">
+
+<label for="titulo">Título da vaga *</label>
+<input type="text" id="titulo" name="Título da vaga" required maxlength="150" placeholder="Ex.: Assistente Administrativo">
+
+<label for="tipo">Tipo de oportunidade *</label>
+<select id="tipo" name="Tipo de oportunidade" required>
+<option value="">Selecione</option>
+<option>Emprego a tempo inteiro</option>
+<option>Emprego a tempo parcial</option>
+<option>Trabalho temporário</option>
+<option>Estágio profissional</option>
+<option>Trabalho remoto</option>
+<option>Formação ou bolsa</option>
+<option>Outra oportunidade</option>
+</select>
+
+<label for="local">Local de trabalho *</label>
+<input type="text" id="local" name="Local de trabalho" required maxlength="150" placeholder="Ex.: Maputo, Moçambique ou remoto">
+
+<label for="prazo">Prazo de candidatura</label>
+<input type="date" id="prazo" name="Prazo de candidatura">
+
+<label for="salario">Salário ou remuneração (opcional)</label>
+<input type="text" id="salario" name="Salário ou remuneração" maxlength="100" placeholder="Ex.: A combinar">
+
+<label for="requisitos">Requisitos dos candidatos *</label>
+<textarea id="requisitos" name="Requisitos" required maxlength="2000" placeholder="Indique as qualificações, experiência e competências necessárias."></textarea>
+
+<label for="descricao">Descrição completa da oportunidade *</label>
+<textarea id="descricao" name="Descrição da oportunidade" required maxlength="4000" placeholder="Explique as funções, responsabilidades e condições de trabalho."></textarea>
+
+<label for="candidatura">Como os candidatos devem candidatar-se? *</label>
+<textarea id="candidatura" name="Instruções de candidatura" required maxlength="1500" placeholder="Indique o e-mail, site ou outro meio oficial de candidatura."></textarea>
+
+<div class="checkbox">
+<input type="checkbox" id="confirmacao" name="Confirmação" value="Confirmo que tenho autorização para divulgar esta oportunidade e que os dados são verdadeiros." required>
+<label for="confirmacao">
+Confirmo que tenho autorização para divulgar esta oportunidade e que as informações fornecidas são verdadeiras.
+</label>
+</div>
+
+<button type="submit">Enviar pedido de publicação</button>
+
+<p class="pequeno">
+O envio do formulário não garante publicação automática. A oportunidade será analisada antes de ser divulgada. As condições comerciais serão comunicadas separadamente.
+</p>
+
+</form>
+
+</div>
+
+<div class="contacto">
+<h2>Contacto comercial</h2>
+<p>Para dúvidas e propostas de colaboração:</p>
+<p>
+<a href="mailto:pauloluisantoniom@gmail.com">pauloluisantoniom@gmail.com</a>
+</p>
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
+
+<p style="margin-top:12px">
+<a href="index.html">Início</a> |
+<a href="anuncie.html">Anuncie</a> |
+<a href="sobre.html">Sobre Nós</a> |
+<a href="contacto.html">Contacto</a> |
+<a href="privacidade.html">Privacidade</a>
+</p>
+
+</footer>
+
+</body>
+  </html>
