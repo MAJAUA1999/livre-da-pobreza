@@ -1,1 +1,454 @@
 
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087b45">
+
+<title>Livre da Pobreza | Aprenda, Cresça e Ganhe</title>
+
+<meta name="description" content="Descubra oportunidades de ganhar dinheiro online, inteligência artificial, empreendedorismo, negócios e educação financeira.">
+<meta name="keywords" content="ganhar dinheiro online, inteligência artificial, negócios, empreendedorismo, educação financeira">
+<meta name="author" content="Livre da Pobreza">
+<meta name="robots" content="index, follow">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --verde: #087b45;
+  --escuro: #064b32;
+  --fundo: #f4f7f5;
+  --texto: #202820;
+  --branco: #ffffff;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--branco);
+  box-shadow: 0 2px 10px #00000012;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topo {
+  max-width: 1150px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--verde);
+}
+
+.logo span {
+  color: var(--texto);
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--verde);
+}
+
+.hero {
+  background: linear-gradient(120deg, #064b32, #0c9858);
+  color: white;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  max-width: 800px;
+  margin: 0 auto 15px;
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 17px;
+  color: #e4f5eb;
+}
+
+.botao {
+  display: inline-block;
+  background: white;
+  color: var(--escuro);
+  padding: 12px 24px;
+  margin-top: 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.titulo {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: #65736a;
+  margin-bottom: 25px;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 45px;
+}
+
+.categoria {
+  background: white;
+  padding: 22px 12px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px #00000008;
+  text-decoration: none;
+  color: var(--texto);
+  font-weight: bold;
+  border-bottom: 3px solid var(--verde);
+}
+
+.categoria:hover {
+  transform: translateY(-3px);
+}
+
+.artigos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.artigo {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.artigo-imagem {
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: #e1f1e7;
+}
+
+.artigo-conteudo {
+  padding: 20px;
+}
+
+.etiqueta {
+  color: var(--verde);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.artigo h3 {
+  font-size: 19px;
+  margin: 8px 0;
+  line-height: 1.35;
+}
+
+.artigo p {
+  color: #66716a;
+  font-size: 14px;
+}
+
+.ler {
+  display: inline-block;
+  color: var(--verde);
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.destaque {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  margin-top: 45px;
+  border-left: 5px solid var(--verde);
+}
+
+.destaque h2 {
+  margin-bottom: 10px;
+}
+
+.newsletter {
+  background: #e3f2e8;
+  padding: 35px 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 45px;
+}
+
+.newsletter p {
+  margin-top: 8px;
+}
+
+footer {
+  background: #10251b;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+footer a {
+  color: #a9e4c1;
+  text-decoration: none;
+  margin: 5px 8px;
+  display: inline-block;
+}
+
+footer p {
+  font-size: 13px;
+  color: #c3d1c8;
+  margin-top: 15px;
+}
+
+@media (max-width: 750px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  .categorias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .artigos {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 55px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topo">
+    <div class="logo">LIVRE <span>DA POBREZA</span></div>
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#artigos">Artigos</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <h1>Aprenda hoje. Construa o seu futuro amanhã.</h1>
+
+  <p>
+    Descubra oportunidades digitais, inteligência artificial,
+    negócios e conhecimentos que podem ajudar a transformar
+    a sua vida financeira.
+  </p>
+
+  <a class="botao" href="#artigos">Explorar conteúdos</a>
+</section>
+
+<section class="container" id="categorias">
+
+  <h2 class="titulo">Explore os nossos temas</h2>
+  <p class="subtitulo">
+    Conhecimento e oportunidades para crescer.
+  </p>
+
+  <div class="categorias">
+    <a class="categoria" href="#artigos">💻 Ganhar dinheiro online</a>
+    <a class="categoria" href="#artigos">🤖 Inteligência Artificial</a>
+    <a class="categoria" href="#artigos">📈 Empreendedorismo</a>
+    <a class="categoria" href="#artigos">💰 Educação financeira</a>
+  </div>
+
+</section>
+
+<section class="container" id="artigos">
+
+  <h2 class="titulo">Últimos conteúdos</h2>
+  <p class="subtitulo">
+    Aprenda novas habilidades e descubra possibilidades.
+  </p>
+
+  <div class="artigos">
+
+    <article class="artigo">
+      <div class="artigo-imagem">💻</div>
+      <div class="artigo-conteudo">
+        <span class="etiqueta">Rendimento online</span>
+        <h3>Como começar a ganhar dinheiro pela internet</h3>
+        <p>
+          Conheça diferentes formas de trabalhar online,
+          desenvolver competências e procurar oportunidades.
+        </p>
+        <a class="ler" href="#sobre">Ler mais →</a>
+      </div>
+    </article>
+
+    <article class="artigo">
+      <div class="artigo-imagem">🤖</div>
+      <div class="artigo-conteudo">
+        <span class="etiqueta">Inteligência Artificial</span>
+        <h3>Como utilizar a IA para criar oportunidades</h3>
+        <p>
+          Descubra como ferramentas de inteligência artificial
+          podem ajudar na criação de conteúdos e serviços.
+        </p>
+        <a class="ler" href="#sobre">Ler mais →</a>
+      </div>
+    </article>
+
+    <article class="artigo">
+      <div class="artigo-imagem">📊</div>
+      <div class="artigo-conteudo">
+        <span class="etiqueta">Negócios</span>
+        <h3>Como começar um pequeno negócio com pouco dinheiro</h3>
+        <p>
+          Ideias para organizar recursos, conhecer clientes
+          e desenvolver um negócio de forma responsável.
+        </p>
+        <a class="ler" href="#sobre">Ler mais →</a>
+      </div>
+    </article>
+
+    <article class="artigo">
+      <div class="artigo-imagem">📱</div>
+      <div class="artigo-conteudo">
+        <span class="etiqueta">Tecnologia</span>
+        <h3>Ferramentas digitais úteis para iniciantes</h3>
+        <p>
+          Conheça ferramentas que facilitam o trabalho,
+          a aprendizagem e a produtividade.
+        </p>
+        <a class="ler" href="#sobre">Ler mais →</a>
+      </div>
+    </article>
+
+    <article class="artigo">
+      <div class="artigo-imagem">💵</div>
+      <div class="artigo-conteudo">
+        <span class="etiqueta">Finanças</span>
+        <h3>Como organizar melhor o seu dinheiro</h3>
+        <p>
+          Aprenda princípios básicos para controlar despesas,
+          criar objetivos e planear as suas finanças.
+        </p>
+        <a class="ler" href="#sobre">Ler mais →</a>
+      </div>
+    </article>
+
+    <article class="artigo">
+      <div class="artigo-imagem">🌍</div>
+      <div class="artigo-conteudo">
+        <span class="etiqueta">Oportunidades</span>
+        <h3>Como encontrar oportunidades de trabalho remoto</h3>
+        <p>
+          Saiba onde procurar vagas e como preparar
+          um perfil profissional para trabalhar à distância.
+        </p>
+        <a class="ler" href="#sobre">Ler mais →</a>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="destaque" id="sobre">
+    <h2>O conhecimento abre portas.</h2>
+    <p>
+      O Livre da Pobreza é uma plataforma de informação e
+      aprendizagem dedicada a oportunidades digitais,
+      empreendedorismo, tecnologia e educação financeira.
+      A nossa missão é partilhar conhecimento útil e acessível.
+    </p>
+  </div>
+
+  <div class="newsletter">
+    <h2>O seu futuro começa com conhecimento.</h2>
+    <p>
+      Acompanhe os nossos conteúdos e descubra novas formas
+      de aprender, trabalhar e desenvolver ideias.
+    </p>
+  </div>
+
+</section>
+
+</main>
+
+<footer id="contacto">
+  <h2>Livre da Pobreza</h2>
+  <p>A informação que inspira oportunidades.</p>
+
+  <div>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre nós</a>
+    <a href="mailto:contacto@livredapobreza.com">Contacto</a>
+  </div>
+
+  <p>
+    © 2026 Livre da Pobreza. Todos os direitos reservados.
+  </p>
+
+  <p>
+    Informação educativa. Os resultados financeiros
+    dependem de cada pessoa e das suas circunstâncias.
+  </p>
+</footer>
+
+</body>
+        </html>
