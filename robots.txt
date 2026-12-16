@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://majaua1999.github.io/livre-da-pobreza/sitemap.xml
