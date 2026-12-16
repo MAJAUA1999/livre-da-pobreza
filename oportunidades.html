@@ -6,13 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 
-<title>Oportunidades de Emprego, Bolsas e Estágios | Livre da Pobreza</title>
+<title>Oportunidades de Emprego, Bolsas e Estágios em Moçambique | Livre da Pobreza</title>
 
-<meta name="description" content="Descubra oportunidades de emprego, bolsas de estudo, estágios, concursos e formação em Moçambique e África.">
+<meta name="description" content="Encontre fontes de emprego, bolsas de estudo, estágios, formação profissional e oportunidades de empreendedorismo em Moçambique. Saiba onde procurar e como candidatar-se.">
 
+<meta name="keywords" content="emprego em Moçambique, bolsas de estudo, estágios, oportunidades, formação profissional, concursos, trabalho remoto">
+
+<meta name="author" content="Livre da Pobreza">
 <meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/oportunidades.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oportunidades de Emprego, Bolsas e Estágios | Livre da Pobreza">
+<meta property="og:description" content="Descubra onde procurar emprego, bolsas, estágios e formação em Moçambique.">
+<meta property="og:url" content="https://majaua1999.github.io/livre-da-pobreza/oportunidades.html">
 
 <style>
 :root {
@@ -22,6 +30,7 @@
   --texto: #f5f5f5;
   --suave: #b0b0b0;
   --verde: #39c875;
+  --verde-escuro: #168a45;
   --borda: #292929;
 }
 
@@ -29,18 +38,26 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.75;
+}
+
+a {
+  color: var(--verde);
 }
 
 header {
   background: #030303;
   border-bottom: 1px solid var(--borda);
-  padding: 17px 15px;
+  padding: 15px;
 }
 
 .topo {
@@ -49,6 +66,7 @@ header {
 }
 
 .logo {
+  display: inline-block;
   color: var(--verde);
   font-size: 23px;
   font-weight: bold;
@@ -58,7 +76,7 @@ header {
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 15px;
   margin-top: 12px;
 }
 
@@ -82,11 +100,11 @@ main {
   background: linear-gradient(135deg, #123c27, #101010 75%);
   border: 1px solid #245438;
   border-radius: 14px;
-  padding: 32px 23px;
-  margin-bottom: 25px;
+  padding: 35px 25px;
+  margin-bottom: 28px;
 }
 
-.hero .etiqueta {
+.etiqueta {
   display: inline-block;
   background: #183d29;
   color: #a1efbb;
@@ -96,14 +114,14 @@ main {
 }
 
 .hero h1 {
-  font-size: 32px;
+  font-size: 34px;
   line-height: 1.3;
-  margin: 12px 0;
+  margin: 13px 0;
 }
 
 .hero p {
+  max-width: 720px;
   color: #d0d0d0;
-  max-width: 700px;
 }
 
 .botao {
@@ -114,73 +132,112 @@ main {
   border-radius: 7px;
   text-decoration: none;
   font-weight: bold;
-  margin-top: 10px;
+  margin: 8px 5px 5px 0;
+}
+
+.botao:hover {
+  background: #8be6ac;
+}
+
+.botao-secundario {
+  display: inline-block;
+  background: var(--secundario);
+  color: var(--verde);
+  border: 1px solid var(--borda);
+  padding: 10px 15px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+section {
+  margin-top: 32px;
 }
 
 h2 {
-  font-size: 23px;
-  margin: 30px 0 12px;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: 18px;
+  color: var(--verde);
 }
 
 p {
   color: var(--suave);
 }
 
-.categorias {
+.grade {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 12px;
-  margin: 18px 0 28px;
-}
-
-.categoria {
-  background: var(--cartao);
-  border: 1px solid var(--borda);
-  border-radius: 10px;
-  padding: 17px 12px;
-  text-align: center;
-}
-
-.categoria strong {
-  display: block;
-  color: var(--verde);
-  font-size: 15px;
-}
-
-.categoria span {
-  display: block;
-  font-size: 12px;
-  color: var(--suave);
-  margin-top: 5px;
-}
-
-.filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
   margin: 18px 0;
 }
 
-.filtros a {
-  background: var(--secundario);
-  color: var(--texto);
+.cartao {
+  background: var(--cartao);
   border: 1px solid var(--borda);
-  border-radius: 20px;
-  padding: 7px 13px;
-  font-size: 13px;
-  text-decoration: none;
+  border-radius: 11px;
+  padding: 19px;
 }
 
-.filtros a:hover {
-  border-color: var(--verde);
+.cartao p {
+  margin-bottom: 0;
+}
+
+.cartao h3 {
+  margin-top: 0;
+}
+
+.numero {
   color: var(--verde);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.lista {
+  padding-left: 22px;
+  color: var(--suave);
+}
+
+.lista li {
+  margin: 9px 0;
+}
+
+.fonte {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 11px;
+  padding: 19px;
+  margin: 13px 0;
+}
+
+.fonte h3 {
+  margin-top: 0;
+}
+
+.fonte p {
+  margin-bottom: 8px;
+}
+
+.fonte a {
+  display: inline-block;
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 8px;
+}
+
+.fonte a:hover {
+  text-decoration: underline;
 }
 
 .vazio {
   background: var(--cartao);
   border: 1px dashed #42634e;
   border-radius: 13px;
-  padding: 28px 18px;
+  padding: 25px 18px;
   text-align: center;
   margin: 20px 0;
 }
@@ -190,7 +247,6 @@ p {
 }
 
 .vazio h3 {
-  color: var(--verde);
   margin-bottom: 8px;
 }
 
@@ -202,25 +258,28 @@ p {
 .info {
   background: #151d17;
   border-left: 4px solid var(--verde);
-  padding: 16px;
   border-radius: 7px;
+  padding: 18px;
   margin: 25px 0;
 }
 
 .info p {
-  margin-bottom: 0;
+  margin-bottom: 5px;
 }
 
-.seguranca {
+.alerta {
   background: #241d12;
   border: 1px solid #574523;
-  color: #ead9ad;
   border-radius: 10px;
-  padding: 17px;
-  margin-top: 25px;
+  padding: 18px;
+  margin: 25px 0;
 }
 
-.seguranca p {
+.alerta strong {
+  color: #f1d08d;
+}
+
+.alerta p {
   color: #d8c9a6;
 }
 
@@ -228,13 +287,21 @@ p {
   background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: 10px;
-  padding: 18px;
+  padding: 17px;
   margin: 12px 0;
 }
 
 .passo h3 {
-  color: var(--verde);
   margin-top: 0;
+}
+
+.faq {
+  border-bottom: 1px solid var(--borda);
+  padding: 12px 0;
+}
+
+.faq h3 {
+  margin-bottom: 5px;
 }
 
 footer {
@@ -244,11 +311,18 @@ footer {
   text-align: center;
 }
 
-footer a {
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 13px 0;
+}
+
+.footer-links a {
   color: var(--verde);
-  text-decoration: none;
-  margin: 0 6px;
   font-size: 13px;
+  text-decoration: none;
 }
 
 footer p {
@@ -256,16 +330,32 @@ footer p {
 }
 
 @media (max-width: 600px) {
-  .hero h1 {
-    font-size: 25px;
+  main {
+    padding: 18px 12px 35px;
   }
 
-  main {
-    padding-top: 18px;
+  .hero {
+    padding: 25px 17px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
   }
 
   h2 {
     font-size: 21px;
+  }
+
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    gap: 11px;
+  }
+
+  nav a {
+    font-size: 13px;
   }
 }
 </style>
@@ -277,7 +367,7 @@ footer p {
   <div class="topo">
     <a class="logo" href="index.html">Livre da Pobreza</a>
 
-    <nav>
+    <nav aria-label="Menu principal">
       <a href="index.html">Início</a>
       <a href="oportunidades.html">Oportunidades</a>
       <a href="anuncie.html">Anuncie</a>
@@ -291,182 +381,395 @@ footer p {
 
 <main>
 
-  <section class="hero">
-    <span class="etiqueta">Emprego, educação e desenvolvimento</span>
+<section class="hero">
+  <span class="etiqueta">Emprego, educação e desenvolvimento</span>
 
-    <h1>Encontre novas oportunidades para o seu futuro</h1>
+  <h1>Encontre oportunidades para construir o seu futuro</h1>
+
+  <p>
+    Descubra onde procurar emprego, bolsas de estudo, estágios,
+    concursos, formação profissional e oportunidades de
+    empreendedorismo em Moçambique e noutros países.
+  </p>
+
+  <a class="botao" href="#fontes">Encontrar oportunidades</a>
+  <a class="botao-secundario" href="#preparar">Preparar candidatura</a>
+</section>
+
+<section id="categorias">
+  <h2>Explore por categoria</h2>
+
+  <p>
+    Existem diferentes caminhos para desenvolver competências,
+    conseguir emprego ou iniciar uma atividade profissional.
+  </p>
+
+  <div class="grade">
+
+    <div class="cartao">
+      <div class="numero">01</div>
+      <h3>Emprego</h3>
+      <p>Procure vagas de trabalho em empresas, organizações e instituições.</p>
+    </div>
+
+    <div class="cartao">
+      <div class="numero">02</div>
+      <h3>Bolsas de estudo</h3>
+      <p>Conheça oportunidades de formação académica em Moçambique e no estrangeiro.</p>
+    </div>
+
+    <div class="cartao">
+      <div class="numero">03</div>
+      <h3>Estágios</h3>
+      <p>Procure experiências profissionais para desenvolver competências.</p>
+    </div>
+
+    <div class="cartao">
+      <div class="numero">04</div>
+      <h3>Formação profissional</h3>
+      <p>Descubra cursos técnicos e programas de capacitação.</p>
+    </div>
+
+    <div class="cartao">
+      <div class="numero">05</div>
+      <h3>Concursos</h3>
+      <p>Acompanhe concursos públicos e processos de seleção.</p>
+    </div>
+
+    <div class="cartao">
+      <div class="numero">06</div>
+      <h3>Empreendedorismo</h3>
+      <p>Explore formação, financiamento e apoio para pequenos negócios.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="ultimas">
+  <h2>Últimas oportunidades</h2>
+
+  <p>
+    Esta área será utilizada para divulgar anúncios verificados,
+    com indicação da entidade responsável, requisitos, prazo
+    e ligação para candidatura.
+  </p>
+
+  <div class="vazio">
+    <div class="simbolo">🔎</div>
+    <h3>Área de oportunidades em atualização</h3>
 
     <p>
-      Descubra oportunidades de emprego, bolsas de estudo,
-      estágios, concursos e programas de formação em Moçambique
-      e noutros países africanos.
+      Ainda não estamos a apresentar uma lista própria de vagas
+      verificadas. Enquanto isso, pode consultar diretamente
+      as plataformas oficiais indicadas nesta página.
     </p>
 
-    <a class="botao" href="#categorias">
-      Explorar oportunidades
+    <a class="botao" href="#fontes">Consultar fontes oficiais</a>
+  </div>
+</section>
+
+<section id="fontes">
+  <h2>Onde encontrar oportunidades em Moçambique</h2>
+
+  <p>
+    Comece por consultar estas plataformas e instituições.
+    Leia os anúncios originais para confirmar os requisitos,
+    os documentos necessários e os prazos.
+  </p>
+
+  <div class="fonte">
+    <h3>1. Portal da Juventude de Moçambique</h3>
+    <p>
+      Plataforma do Ministério da Juventude e Desporto com
+      informações sobre emprego, estágios, bolsas, programas
+      de formação e iniciativas para jovens.
+    </p>
+    <a href="https://juventude.mjd.gov.mz/oportunidades"
+       target="_blank" rel="noopener noreferrer">
+      Visitar Portal da Juventude →
     </a>
-  </section>
+  </div>
 
-  <section id="categorias">
-    <h2>Explore por categoria</h2>
-
+  <div class="fonte">
+    <h3>2. Portal de Emprego — INEP</h3>
     <p>
-      Escolha a área de oportunidade que procura.
+      Consulte a plataforma de emprego associada ao Instituto
+      Nacional de Emprego para procurar vagas e obter informações
+      para candidatos.
     </p>
+    <a href="https://www.nepmz.com/"
+       target="_blank" rel="noopener noreferrer">
+      Visitar Portal de Emprego →
+    </a>
+  </div>
 
-    <div class="categorias">
-
-      <div class="categoria">
-        <strong>Emprego</strong>
-        <span>Vagas de trabalho</span>
-      </div>
-
-      <div class="categoria">
-        <strong>Bolsas</strong>
-        <span>Estudos e formação</span>
-      </div>
-
-      <div class="categoria">
-        <strong>Estágios</strong>
-        <span>Experiência profissional</span>
-      </div>
-
-      <div class="categoria">
-        <strong>Concursos</strong>
-        <span>Inscrições e seleções</span>
-      </div>
-
-      <div class="categoria">
-        <strong>Formação</strong>
-        <span>Cursos e capacitação</span>
-      </div>
-
-      <div class="categoria">
-        <strong>Trabalho remoto</strong>
-        <span>Oportunidades online</span>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="ultimas">
-    <h2>Últimas oportunidades</h2>
-
+  <div class="fonte">
+    <h3>3. Acredita Emprega</h3>
     <p>
-      Aqui serão apresentadas as oportunidades mais recentes,
-      organizadas pela data de publicação.
+      Consulte informações sobre formação profissional e
+      iniciativas de capacitação dirigidas a jovens,
+      incluindo requisitos e processos de candidatura.
     </p>
+    <a href="https://acreditaemprega.mjd.gov.mz/"
+       target="_blank" rel="noopener noreferrer">
+      Visitar Acredita Emprega →
+    </a>
+  </div>
 
-    <div class="filtros">
-      <a href="#ultimas">Todas</a>
-      <a href="#categorias">Emprego</a>
-      <a href="#categorias">Bolsas</a>
-      <a href="#categorias">Estágios</a>
-      <a href="#categorias">Concursos</a>
-      <a href="#categorias">Formação</a>
-    </div>
+  <div class="fonte">
+    <h3>4. ANEP — Programa MozJobs</h3>
+    <p>
+      Consulte informações sobre formação, competências
+      profissionais e iniciativas ligadas à melhoria
+      do acesso ao emprego.
+    </p>
+    <a href="https://beta.anep.gov.mz/projects/mozjobs"
+       target="_blank" rel="noopener noreferrer">
+      Consultar Programa MozJobs →
+    </a>
+  </div>
+</section>
 
-    <div class="vazio">
-      <div class="simbolo">🔎</div>
+<section id="bolsas">
+  <h2>Como procurar bolsas de estudo</h2>
 
-      <h3>Novas oportunidades em preparação</h3>
+  <p>
+    As bolsas podem ser oferecidas por governos, universidades,
+    fundações e organizações internacionais. Antes de concorrer,
+    procure saber:
+  </p>
 
-      <p>
-        Estamos a organizar esta área para apresentar oportunidades
-        verificadas. Volte a visitar esta página para consultar
-        novas publicações.
-      </p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Como aproveitar uma oportunidade</h2>
-
-    <div class="passo">
-      <h3>1. Leia os requisitos</h3>
-      <p>
-        Verifique se cumpre as condições indicadas pela empresa
-        ou instituição responsável.
-      </p>
-    </div>
-
-    <div class="passo">
-      <h3>2. Confirme a informação</h3>
-      <p>
-        Consulte sempre o anúncio original e os canais oficiais
-        antes de enviar documentos ou dados pessoais.
-      </p>
-    </div>
-
-    <div class="passo">
-      <h3>3. Candidate-se dentro do prazo</h3>
-      <p>
-        Prepare os documentos necessários e siga as instruções
-        oficiais de candidatura.
-      </p>
-    </div>
-  </section>
+  <ul class="lista">
+    <li>Quais são os níveis de ensino abrangidos.</li>
+    <li>Se existem requisitos de nacionalidade ou idade.</li>
+    <li>Quais são as notas ou qualificações exigidas.</li>
+    <li>Se a bolsa cobre propinas, alojamento ou transporte.</li>
+    <li>Qual é o prazo oficial de candidatura.</li>
+    <li>Quais documentos devem ser apresentados.</li>
+  </ul>
 
   <div class="info">
-    <strong>Empresas e instituições:</strong>
+    <strong>Conselho:</strong>
     <p>
-      Pretende divulgar uma oportunidade de emprego ou estágio?
-      Pode enviar o seu pedido através da nossa página de publicação
-      de vagas.
+      Consulte sempre o site da universidade ou da instituição
+      que oferece a bolsa. Não confie apenas numa publicação
+      partilhada nas redes sociais.
     </p>
+  </div>
+</section>
 
-    <a class="botao" href="publicar-vaga.html">
-      Publicar uma vaga
-    </a>
+<section id="preparar">
+  <h2>Como preparar uma boa candidatura</h2>
+
+  <div class="passo">
+    <h3>1. Prepare o seu currículo</h3>
+    <p>
+      Apresente os seus dados de contacto, formação, experiência,
+      competências e conhecimentos relevantes. Mantenha as
+      informações verdadeiras e atualizadas.
+    </p>
   </div>
 
-  <section>
-    <h2>Quer acompanhar as novidades?</h2>
-
+  <div class="passo">
+    <h3>2. Organize os documentos</h3>
     <p>
-      Visite regularmente o Livre da Pobreza para descobrir
-      novas oportunidades, informações e conteúdos úteis.
+      Prepare os documentos solicitados no anúncio, como
+      certificados, carta de candidatura e identificação.
+      Envie apenas o que for necessário.
     </p>
+  </div>
 
-    <a class="botao" href="index.html">
-      Voltar à página inicial
-    </a>
-  </section>
+  <div class="passo">
+    <h3>3. Leia cuidadosamente os requisitos</h3>
+    <p>
+      Verifique a formação exigida, a experiência,
+      a localização, as responsabilidades e as condições
+      da oportunidade.
+    </p>
+  </div>
 
-  <div class="seguranca">
-    <strong>Atenção às falsas oportunidades</strong>
+  <div class="passo">
+    <h3>4. Respeite o prazo</h3>
+    <p>
+      Não deixe a candidatura para o último dia. Confirme
+      o endereço de envio e guarde uma cópia dos documentos.
+    </p>
+  </div>
+
+  <div class="passo">
+    <h3>5. Acompanhe a candidatura</h3>
+    <p>
+      Consulte regularmente o seu email e os canais oficiais
+      para acompanhar eventuais comunicações da entidade.
+    </p>
+  </div>
+</section>
+
+<section id="sem-experiencia">
+  <h2>Como encontrar oportunidades sem experiência</h2>
+
+  <p>
+    Não ter experiência profissional não significa que não
+    possa começar. Existem caminhos para desenvolver
+    competências e preparar-se para o mercado de trabalho.
+  </p>
+
+  <ul class="lista">
+    <li>Procure estágios e programas de formação.</li>
+    <li>Aprenda competências técnicas valorizadas no mercado.</li>
+    <li>Participe em atividades comunitárias e voluntariado.</li>
+    <li>Prepare um currículo simples e organizado.</li>
+    <li>Construa pequenos projetos para demonstrar o que sabe fazer.</li>
+    <li>Candidate-se a oportunidades compatíveis com o seu perfil.</li>
+  </ul>
+</section>
+
+<section id="seguranca">
+  <h2>Como identificar falsas oportunidades</h2>
+
+  <div class="alerta">
+    <strong>Proteja o seu dinheiro e os seus documentos.</strong>
+
     <p>
       Tenha cuidado com anúncios que prometem emprego garantido
-      mediante pagamento. Confirme sempre a identidade da entidade
-      responsável e nunca envie dinheiro sem verificar a legitimidade
-      do processo.
+      em troca de pagamentos, entrevistas mediante taxas suspeitas
+      ou rendimentos elevados sem explicação.
+    </p>
+
+    <ul class="lista">
+      <li>Confirme se a empresa ou instituição existe.</li>
+      <li>Verifique se o anúncio aparece num canal oficial.</li>
+      <li>Desconfie de pedidos de dinheiro para garantir uma vaga.</li>
+      <li>Não partilhe palavras-passe ou códigos de confirmação.</li>
+      <li>Não envie documentos pessoais a contactos desconhecidos.</li>
+      <li>Confirme o endereço de email e os contactos da entidade.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="empresas">
+  <h2>Empresas e instituições: publique uma oportunidade</h2>
+
+  <p>
+    Se representa uma empresa ou instituição e pretende divulgar
+    uma vaga de emprego, estágio ou oportunidade de formação,
+    pode enviar um pedido à nossa equipa.
+  </p>
+
+  <p>
+    As informações submetidas poderão ser analisadas antes
+    de qualquer publicação. O envio do pedido não garante
+    publicação automática.
+  </p>
+
+  <a class="botao" href="publicar-vaga.html">Enviar pedido de publicação</a>
+  <a class="botao-secundario" href="anuncie.html">Conhecer publicidade</a>
+</section>
+
+<section id="perguntas">
+  <h2>Perguntas frequentes</h2>
+
+  <div class="faq">
+    <h3>Onde posso encontrar emprego em Moçambique?</h3>
+    <p>
+      Pode consultar o Portal de Emprego do INEP, o Portal
+      da Juventude, os sites das empresas e os canais oficiais
+      de recrutamento.
     </p>
   </div>
+
+  <div class="faq">
+    <h3>Como posso conseguir uma bolsa de estudo?</h3>
+    <p>
+      Procure editais publicados por universidades, governos
+      e instituições de bolsas. Verifique sempre os critérios
+      e os prazos da candidatura.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>Posso candidatar-me sem experiência?</h3>
+    <p>
+      Sim, quando a oportunidade aceita candidatos sem experiência.
+      Procure estágios, programas para recém-formados e formação
+      profissional.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>O Livre da Pobreza garante emprego?</h3>
+    <p>
+      Não. O site partilha informação e orientações.
+      A seleção dos candidatos é da responsabilidade das
+      empresas e instituições que anunciam as oportunidades.
+    </p>
+  </div>
+
+  <div class="faq">
+    <h3>As oportunidades são atualizadas automaticamente?</h3>
+    <p>
+      Esta página ainda não dispõe de um sistema automático
+      de publicação. Consulte as fontes oficiais para verificar
+      as oportunidades e os prazos mais recentes.
+    </p>
+  </div>
+</section>
+
+<div class="info">
+  <strong>Continue a aprender com o Livre da Pobreza.</strong>
+  <p>
+    Consulte os nossos conteúdos sobre trabalho remoto,
+    pequenos negócios, educação financeira e ferramentas digitais.
+  </p>
+
+  <a class="botao" href="artigo-trabalho-remoto.html">Trabalho remoto</a>
+  <a class="botao-secundario" href="artigo-pequeno-negocio.html">Pequenos negócios</a>
+</div>
+
+<section>
+  <h2>Explore mais conteúdos</h2>
+
+  <div class="grade">
+    <div class="cartao">
+      <h3>Ganhar dinheiro online</h3>
+      <p>Conheça possibilidades de rendimento através da internet.</p>
+      <a href="artigo-ganhar-dinheiro.html">Ler artigo →</a>
+    </div>
+
+    <div class="cartao">
+      <h3>Inteligência artificial</h3>
+      <p>Descubra como utilizar ferramentas de IA.</p>
+      <a href="artigo-inteligencia-artificial.html">Ler artigo →</a>
+    </div>
+
+    <div class="cartao">
+      <h3>Educação financeira</h3>
+      <p>Aprenda a organizar melhor o seu dinheiro.</p>
+      <a href="artigo-educacao-financeira.html">Ler artigo →</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
 <footer>
+  <strong style="color:#39c875;">Livre da Pobreza</strong>
 
-  <p>
-    <a href="index.html">Início</a> |
-    <a href="sobre.html">Sobre nós</a> |
-    <a href="contacto.html">Contacto</a> |
-    <a href="privacidade.html">Privacidade</a> |
-    <a href="anuncie.html">Anuncie</a> |
-    <a href="afiliados.html">Afiliados</a> |
+  <p>A informação que pode abrir novas oportunidades.</p>
+
+  <div class="footer-links">
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre nós</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="privacidade.html">Privacidade</a>
+    <a href="afiliados.html">Afiliados</a>
     <a href="servicos.html">Serviços</a>
-  </p>
+    <a href="anuncie.html">Anuncie</a>
+  </div>
 
-  <p>
-    © 2026 Livre da Pobreza. Todos os direitos reservados.
-  </p>
-
-  <p>
-    A informação que pode abrir novas oportunidades.
-  </p>
-
+  <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
 </footer>
 
 </body>
-  </html>
-  
+      </html>
+      
