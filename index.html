@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique.">
+<meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique. Descubra também oportunidades de emprego e publicidade.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/">
 <title>Livre da Pobreza — Aprenda, Empreenda e Evolua</title>
@@ -167,6 +167,58 @@ nav a:hover{color:var(--verde)}
  margin-top:auto;
 }
 .ler:hover{text-decoration:underline}
+
+/* SECÇÃO PARA EMPRESAS */
+.empresas-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+}
+.empresa-card{
+ background:var(--cartao);
+ border:1px solid var(--borda);
+ border-radius:12px;
+ padding:28px;
+ transition:.2s;
+ display:flex;
+ flex-direction:column;
+}
+.empresa-card:hover{
+ border-color:var(--verde);
+ transform:translateY(-3px);
+}
+.empresa-emoji{
+ font-size:38px;
+ margin-bottom:12px;
+}
+.empresa-card h3{
+ font-size:21px;
+ color:white;
+ margin-bottom:10px;
+}
+.empresa-card p{
+ color:var(--cinza);
+ font-size:14px;
+ margin-bottom:20px;
+}
+.empresa-botao{
+ display:inline-block;
+ background:var(--verde);
+ color:#06150c;
+ padding:11px 19px;
+ border-radius:7px;
+ font-weight:800;
+ text-align:center;
+ margin-top:auto;
+}
+.empresa-botao:hover{background:#58df91}
+.empresas-nota{
+ color:var(--cinza);
+ font-size:13px;
+ text-align:center;
+ margin-top:18px;
+}
+
 .destaque{
  background:linear-gradient(135deg,#151515,#202020);
  border:1px solid var(--borda);
@@ -214,6 +266,9 @@ a:focus-visible{
  .hero p{font-size:15px}
  .container{padding:35px 15px}
  .artigos{grid-template-columns:1fr}
+ .categorias{grid-template-columns:repeat(2,1fr)}
+ .empresas-grid{grid-template-columns:1fr}
+ .empresa-card{padding:23px}
  .categoria{padding:15px 8px}
  .titulo h2{font-size:24px}
 }
@@ -229,6 +284,7 @@ a:focus-visible{
    <a href="index.html">Início</a>
    <a href="#categorias">Categorias</a>
    <a href="#artigos">Artigos</a>
+   <a href="#empresas">Para empresas</a>
    <a href="sobre.html">Sobre Nós</a>
    <a href="contacto.html">Contacto</a>
   </nav>
@@ -342,6 +398,34 @@ a:focus-visible{
  </div>
 </section>
 
+<!-- NOVA SECÇÃO COMERCIAL -->
+<section class="container" id="empresas">
+ <div class="titulo">
+  <h2>Soluções para empresas</h2>
+  <p>Divulgue a sua empresa, os seus serviços ou as suas oportunidades no Livre da Pobreza.</p>
+ </div>
+
+ <div class="empresas-grid">
+
+  <div class="empresa-card">
+   <div class="empresa-emoji">📢</div>
+   <h3>Anuncie no nosso site</h3>
+   <p>Promova produtos, serviços, marcas e negócios junto dos leitores do Livre da Pobreza. Envie o seu pedido de publicidade para análise.</p>
+   <a class="empresa-botao" href="anuncie.html">Solicitar publicidade</a>
+  </div>
+
+  <div class="empresa-card">
+   <div class="empresa-emoji">💼</div>
+   <h3>Publique uma vaga</h3>
+   <p>Divulgue oportunidades de emprego, estágios, formação e trabalho remoto. Envie os detalhes da oportunidade para avaliação.</p>
+   <a class="empresa-botao" href="publicar-vaga.html">Solicitar publicação de vaga</a>
+  </div>
+
+ </div>
+
+ <p class="empresas-nota">Todos os pedidos estão sujeitos a análise e aprovação. O envio de um formulário não garante publicação.</p>
+</section>
+
 <section class="container" id="sobre">
  <div class="destaque">
   <h2>O conhecimento abre portas.</h2>
@@ -360,6 +444,8 @@ a:focus-visible{
   <a href="index.html">Início</a>
   <a href="sobre.html">Sobre Nós</a>
   <a href="contacto.html">Contacto</a>
+  <a href="anuncie.html">Anuncie</a>
+  <a href="publicar-vaga.html">Publicar Vaga</a>
   <a href="privacidade.html">Política de Privacidade</a>
  </div>
 
@@ -368,4 +454,5 @@ a:focus-visible{
 </footer>
 
 </body>
-</html>
+ </html>
+ 
