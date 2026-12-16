@@ -4,260 +4,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087b45">
-
-<title>Como utilizar a Inteligência Artificial para ganhar dinheiro em Moçambique | Livre da Pobreza</title>
-
+<meta name="theme-color" content="#080808">
 <meta name="description" content="Aprenda como utilizar ferramentas de inteligência artificial para criar serviços, trabalhar online e desenvolver oportunidades de rendimento em Moçambique.">
 <meta name="keywords" content="inteligência artificial, ganhar dinheiro em Moçambique, IA, ChatGPT, trabalho online, negócios digitais">
 <meta name="author" content="Livre da Pobreza">
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-inteligencia-artificial.html">
+<title>Como utilizar a Inteligência Artificial para ganhar dinheiro em Moçambique | Livre da Pobreza</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root{
+--fundo:#080808;
+--cartao:#151515;
+--verde:#39c875;
+--texto:#f5f5f5;
+--cinza:#b0b0b0;
+--borda:#292929;
 }
-
-:root {
-  --verde: #087b45;
-  --escuro: #064b32;
-  --fundo: #f4f7f5;
-  --texto: #202820;
-  --branco: #ffffff;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:var(--fundo);
+color:var(--texto);
+line-height:1.8;
 }
-
-html {
-  scroll-behavior: smooth;
+a{color:var(--verde)}
+header{
+background:#030303;
+border-bottom:1px solid var(--borda);
+position:sticky;
+top:0;
+z-index:100;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--fundo);
-  color: var(--texto);
-  line-height: 1.8;
+.topo{
+max-width:1100px;
+margin:auto;
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
 }
-
-header {
-  background: white;
-  box-shadow: 0 2px 10px #00000012;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+.logo{
+font-size:21px;
+font-weight:bold;
+color:var(--verde);
+text-decoration:none;
 }
-
-.topo {
-  max-width: 1100px;
-  margin: auto;
-  padding: 15px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
+.logo span{color:white}
+nav{display:flex;flex-wrap:wrap;gap:15px}
+nav a{
+text-decoration:none;
+color:#ddd;
+font-size:14px;
+font-weight:bold;
 }
-
-.logo {
-  font-size: 21px;
-  font-weight: bold;
-  color: var(--verde);
+nav a:hover{color:var(--verde)}
+.cabecalho-artigo{
+background:linear-gradient(120deg,#000,#151515,#092b1b);
+color:white;
+padding:65px 20px;
+text-align:center;
+border-bottom:1px solid var(--borda);
 }
-
-.logo span {
-  color: var(--texto);
+.cabecalho-artigo .categoria{
+display:inline-block;
+background:#ffffff15;
+border:1px solid #ffffff25;
+padding:5px 14px;
+border-radius:20px;
+font-size:13px;
+margin-bottom:15px;
+color:var(--verde);
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+.cabecalho-artigo h1{
+max-width:850px;
+margin:auto;
+font-size:clamp(28px,5vw,42px);
+line-height:1.25;
 }
-
-nav a {
-  text-decoration: none;
-  color: var(--texto);
-  font-size: 14px;
-  font-weight: bold;
+.cabecalho-artigo p{
+margin-top:15px;
+color:#c5c5c5;
+font-size:15px;
 }
-
-nav a:hover {
-  color: var(--verde);
+.container{
+max-width:850px;
+margin:35px auto;
+padding:0 20px;
 }
-
-.cabecalho-artigo {
-  background: linear-gradient(120deg, #064b32, #0c9858);
-  color: white;
-  padding: 65px 20px;
-  text-align: center;
+.artigo{
+background:var(--cartao);
+padding:35px;
+border:1px solid var(--borda);
+border-radius:12px;
 }
-
-.cabecalho-artigo .categoria {
-  display: inline-block;
-  background: #ffffff20;
-  padding: 5px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  margin-bottom: 15px;
+.artigo h2{
+color:var(--verde);
+font-size:24px;
+line-height:1.35;
+margin:30px 0 12px;
 }
-
-.cabecalho-artigo h1 {
-  max-width: 850px;
-  margin: auto;
-  font-size: clamp(28px, 5vw, 42px);
-  line-height: 1.25;
+.artigo h3{
+font-size:19px;
+margin:20px 0 8px;
+color:#e9f8ef;
 }
-
-.cabecalho-artigo p {
-  margin-top: 15px;
-  color: #e2f4e9;
-  font-size: 15px;
+.artigo p{margin-bottom:15px}
+.artigo ul,.artigo ol{
+padding-left:25px;
+margin-bottom:18px;
 }
-
-.container {
-  max-width: 850px;
-  margin: 35px auto;
-  padding: 0 20px;
+.artigo li{margin-bottom:8px}
+.artigo a{
+color:var(--verde);
+font-weight:bold;
+text-decoration:none;
 }
-
-.artigo {
-  background: white;
-  padding: 35px;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px #00000008;
+.artigo a:hover{text-decoration:underline}
+.nota{
+background:#10251a;
+color:#e2f5e9;
+border-left:4px solid var(--verde);
+padding:18px;
+margin:22px 0;
+border-radius:5px;
 }
-
-.artigo h2 {
-  color: var(--escuro);
-  font-size: 24px;
-  line-height: 1.35;
-  margin: 30px 0 12px;
+.aviso{
+background:#2b2112;
+color:#f7e6c6;
+border-left:4px solid #e6a323;
+padding:18px;
+margin:22px 0;
+border-radius:5px;
 }
-
-.artigo h3 {
-  font-size: 19px;
-  margin: 20px 0 8px;
-  color: var(--verde);
+.autor{
+border-top:1px solid var(--borda);
+margin-top:35px;
+padding-top:20px;
+color:#aaa;
+font-size:14px;
 }
-
-.artigo p {
-  margin-bottom: 15px;
+.voltar{
+display:inline-block;
+margin:25px 0;
+color:var(--verde);
+text-decoration:none;
+font-weight:bold;
 }
-
-.artigo ul,
-.artigo ol {
-  padding-left: 25px;
-  margin-bottom: 18px;
+footer{
+background:#030303;
+border-top:1px solid var(--borda);
+color:white;
+text-align:center;
+padding:35px 20px;
+margin-top:45px;
 }
-
-.artigo li {
-  margin-bottom: 8px;
+footer h2{color:var(--verde)}
+footer a{
+color:var(--verde);
+text-decoration:none;
+margin:5px 8px;
+display:inline-block;
 }
-
-.nota {
-  background: #e8f5ed;
-  border-left: 4px solid var(--verde);
-  padding: 18px;
-  margin: 22px 0;
-  border-radius: 5px;
+footer p{
+color:#aaa;
+font-size:13px;
+margin-top:12px;
 }
-
-.aviso {
-  background: #fff6e5;
-  border-left: 4px solid #e6a323;
-  padding: 18px;
-  margin: 22px 0;
-  border-radius: 5px;
+a:focus-visible{
+outline:2px solid var(--verde);
+outline-offset:4px;
 }
-
-.botao {
-  display: inline-block;
-  background: var(--verde);
-  color: white;
-  text-decoration: none;
-  padding: 11px 20px;
-  border-radius: 6px;
-  font-weight: bold;
-  margin-top: 10px;
+@media(max-width:750px){
+.topo{
+flex-direction:column;
+align-items:flex-start;
+padding:10px 15px;
 }
-
-.botao:hover {
-  background: var(--escuro);
-}
-
-.autor {
-  border-top: 1px solid #e5e5e5;
-  margin-top: 35px;
-  padding-top: 20px;
-  color: #65736a;
-  font-size: 14px;
-}
-
-.voltar {
-  display: inline-block;
-  margin: 25px 0;
-  color: var(--verde);
-  text-decoration: none;
-  font-weight: bold;
-}
-
-footer {
-  background: #10251b;
-  color: white;
-  text-align: center;
-  padding: 35px 20px;
-  margin-top: 45px;
-}
-
-footer a {
-  color: #a9e4c1;
-  text-decoration: none;
-  margin: 5px 8px;
-  display: inline-block;
-}
-
-footer p {
-  color: #c3d1c8;
-  font-size: 13px;
-  margin-top: 12px;
-}
-
-@media(max-width: 750px) {
-  .topo {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 10px 15px;
-  }
-
-  .logo {
-    font-size: 19px;
-  }
-
-  nav {
-    gap: 10px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  .cabecalho-artigo {
-    padding: 45px 18px;
-  }
-
-  .container {
-    margin: 20px auto;
-    padding: 0 12px;
-  }
-
-  .artigo {
-    padding: 22px 17px;
-  }
-
-  .artigo h2 {
-    font-size: 21px;
-  }
+.logo{font-size:19px}
+nav{gap:10px}
+nav a{font-size:12px}
+.cabecalho-artigo{padding:45px 18px}
+.container{margin:20px auto;padding:0 12px}
+.artigo{padding:22px 17px}
+.artigo h2{font-size:21px}
 }
 </style>
 </head>
@@ -265,37 +197,27 @@ footer p {
 <body>
 
 <header>
-  <div class="topo">
-
-    <div class="logo">
-      LIVRE <span>DA POBREZA</span>
-    </div>
-
-    <nav aria-label="Navegação principal">
-      <a href="index.html">Início</a>
-      <a href="index.html#categorias">Categorias</a>
-      <a href="index.html#artigos">Artigos</a>
-      <a href="sobre.html">Sobre Nós</a>
-      <a href="contacto.html">Contacto</a>
-    </nav>
-
-  </div>
+<div class="topo">
+<a class="logo" href="index.html">LIVRE <span>DA POBREZA</span></a>
+<nav aria-label="Navegação principal">
+<a href="index.html">Início</a>
+<a href="index.html#categorias">Categorias</a>
+<a href="index.html#artigos">Artigos</a>
+<a href="sobre.html">Sobre Nós</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+</div>
 </header>
 
 <main>
 
 <section class="cabecalho-artigo">
-
-  <span class="categoria">INTELIGÊNCIA ARTIFICIAL</span>
-
-  <h1>Como utilizar a Inteligência Artificial para criar oportunidades de rendimento em Moçambique</h1>
-
-  <p>Publicado em 16 de dezembro de 2026 | Tempo de leitura: 8 minutos</p>
-
+<span class="categoria">INTELIGÊNCIA ARTIFICIAL</span>
+<h1>Como utilizar a Inteligência Artificial para criar oportunidades de rendimento em Moçambique</h1>
+<p>Publicado em 16 de dezembro de 2026 | Tempo de leitura: 8 minutos</p>
 </section>
 
 <div class="container">
-
 <article class="artigo">
 
 <p>
@@ -323,33 +245,27 @@ Algumas ferramentas conseguem ajudar a escrever textos, traduzir documentos, org
 <h2>2. Ferramentas de IA que pode começar a utilizar</h2>
 
 <h3>ChatGPT</h3>
-
 <p>
 O ChatGPT pode ajudar a escrever textos, organizar ideias, preparar currículos, criar conteúdos para redes sociais, estudar e desenvolver planos para pequenos negócios.
 </p>
-
 <p>
 Pode começar a experimentar a ferramenta através do site oficial:
 <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>.
 </p>
 
 <h3>Canva</h3>
-
 <p>
 O Canva permite criar cartazes, convites, publicações para redes sociais, apresentações e outros materiais gráficos. Algumas funcionalidades utilizam inteligência artificial para facilitar o processo de criação.
 </p>
-
 <p>
 Conheça a ferramenta:
 <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a>.
 </p>
 
 <h3>Google Gemini</h3>
-
 <p>
 O Gemini é uma ferramenta de inteligência artificial da Google que pode ajudar a pesquisar ideias, resumir informações, estudar e desenvolver conteúdos.
 </p>
-
 <p>
 Aceda através de:
 <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a>.
@@ -358,47 +274,38 @@ Aceda através de:
 <h2>3. Cinco formas de procurar rendimento utilizando IA</h2>
 
 <h3>1. Criar conteúdos para empresas</h3>
-
 <p>
 Muitas pequenas empresas precisam de publicações para Facebook, Instagram e WhatsApp. Pode utilizar ferramentas de IA para ajudar a preparar textos publicitários, ideias de campanhas e calendários de publicações.
 </p>
-
 <p>
 Depois, pode oferecer esse serviço a lojas, restaurantes, salões de beleza e outros negócios da sua região.
 </p>
 
 <h3>2. Criar cartazes e materiais publicitários</h3>
-
 <p>
 Com ferramentas como o Canva, pode aprender a produzir cartazes para eventos, promoções, pequenos negócios e campanhas.
 </p>
-
 <p>
 O importante é desenvolver capacidade de design, compreender o que o cliente pretende e entregar materiais de boa qualidade.
 </p>
 
 <h3>3. Trabalhar com escrita e revisão de textos</h3>
-
 <p>
 A inteligência artificial pode ajudar na preparação de rascunhos, correção de erros e organização de textos.
 </p>
-
 <p>
 Pode procurar clientes que necessitem de descrições de produtos, textos publicitários, apresentações ou revisão de documentos. Deve sempre verificar a informação e respeitar as instruções do cliente.
 </p>
 
 <h3>4. Criar conteúdos para páginas e canais digitais</h3>
-
 <p>
 Pode desenvolver ideias para vídeos, roteiros, artigos e publicações educativas. A IA pode ajudar no planeamento, mas a originalidade e a qualidade do conteúdo continuam a ser importantes.
 </p>
 
 <h3>5. Apoiar pequenos negócios na organização</h3>
-
 <p>
 Pode utilizar ferramentas digitais para ajudar empreendedores a preparar listas de produtos, organizar informações, criar mensagens para clientes e elaborar documentos simples.
 </p>
-
 <p>
 Este tipo de serviço exige atenção aos detalhes e responsabilidade no tratamento das informações dos clientes.
 </p>
@@ -410,12 +317,12 @@ Não é obrigatório possuir um computador caro para começar a aprender. Um tel
 </p>
 
 <ol>
-  <li>Escolha uma ferramenta de IA e aprenda as suas funções básicas.</li>
-  <li>Escolha um serviço que consiga prestar, como criação de cartazes ou textos.</li>
-  <li>Pratique e produza alguns exemplos do seu trabalho.</li>
-  <li>Crie um pequeno portefólio com os seus melhores exemplos.</li>
-  <li>Apresente os seus serviços a potenciais clientes.</li>
-  <li>Melhore a qualidade do trabalho com base nas opiniões recebidas.</li>
+<li>Escolha uma ferramenta de IA e aprenda as suas funções básicas.</li>
+<li>Escolha um serviço que consiga prestar, como criação de cartazes ou textos.</li>
+<li>Pratique e produza alguns exemplos do seu trabalho.</li>
+<li>Crie um pequeno portefólio com os seus melhores exemplos.</li>
+<li>Apresente os seus serviços a potenciais clientes.</li>
+<li>Melhore a qualidade do trabalho com base nas opiniões recebidas.</li>
 </ol>
 
 <div class="nota">
@@ -429,11 +336,11 @@ Depois de desenvolver algumas competências, pode procurar pessoas e empresas qu
 </p>
 
 <ul>
-  <li>Pequenas lojas e comerciantes locais.</li>
-  <li>Restaurantes e estabelecimentos comerciais.</li>
-  <li>Empreendedores que vendem produtos nas redes sociais.</li>
-  <li>Plataformas de trabalho independente.</li>
-  <li>Grupos profissionais e comunidades online.</li>
+<li>Pequenas lojas e comerciantes locais.</li>
+<li>Restaurantes e estabelecimentos comerciais.</li>
+<li>Empreendedores que vendem produtos nas redes sociais.</li>
+<li>Plataformas de trabalho independente.</li>
+<li>Grupos profissionais e comunidades online.</li>
 </ul>
 
 <p>
@@ -505,30 +412,22 @@ O conhecimento é uma ferramenta importante para construir oportunidades. Aprend
 </article>
 
 <a class="voltar" href="index.html">← Voltar à página inicial</a>
-
 </div>
 
 </main>
 
 <footer>
-
 <h2>Livre da Pobreza</h2>
-
 <p>A informação que inspira oportunidades.</p>
-
 <div>
 <a href="index.html">Início</a>
 <a href="sobre.html">Sobre Nós</a>
 <a href="contacto.html">Contacto</a>
 <a href="privacidade.html">Política de Privacidade</a>
 </div>
-
 <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
-
 <p>Conteúdo educativo. Os resultados dependem da experiência, dedicação e circunstâncias de cada pessoa.</p>
-
 </footer>
 
 </body>
-  </html>
-  
+</html>
