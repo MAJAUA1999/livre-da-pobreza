@@ -4,25 +4,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
 <title>Contacto e Publicidade | Livre da Pobreza</title>
+
 <meta name="description" content="Entre em contacto com o Livre da Pobreza para dúvidas, sugestões, parcerias e publicidade.">
+
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f4f7f5;color:#26332b;line-height:1.7;margin:0}
-header{background:white;padding:18px 20px;border-bottom:1px solid #eee}
-header a{color:#087b45;text-decoration:none;font-weight:bold;font-size:21px}
-main{max-width:800px;margin:30px auto;padding:28px;background:white;border-radius:10px}
-h1,h2{color:#087b45}
-p{margin:12px 0}
-.cartao{background:#e9f5ed;padding:20px;border-radius:8px;margin:20px 0}
-label{display:block;font-weight:bold;margin-top:15px}
-input,textarea,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:6px;font:inherit}
-button{background:#087b45;color:white;padding:13px 22px;border:0;border-radius:6px;font-weight:bold;margin-top:18px;cursor:pointer}
-button:hover{background:#065f37}
-footer{text-align:center;padding:25px;font-size:13px}
-@media(max-width:600px){main{margin:12px;padding:20px}}
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#080808;
+    color:#f5f5f5;
+    line-height:1.7;
+    margin:0;
+}
+
+header{
+    background:#030303;
+    padding:16px 20px;
+    border-bottom:1px solid #292929;
+}
+
+header a{
+    color:#39c875;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:21px;
+}
+
+main{
+    max-width:800px;
+    margin:30px auto;
+    padding:28px;
+    background:#151515;
+    border:1px solid #292929;
+    border-radius:10px;
+}
+
+h1,h2{
+    color:#39c875;
+}
+
+h1{
+    font-size:29px;
+    line-height:1.3;
+    margin-top:0;
+}
+
+h2{
+    font-size:21px;
+    margin-top:28px;
+}
+
+p{
+    margin:12px 0;
+    color:#e0e0e0;
+}
+
+.cartao{
+    background:#10291b;
+    border:1px solid #205b39;
+    padding:20px;
+    border-radius:8px;
+    margin:20px 0;
+}
+
+.cartao h2{
+    margin-top:0;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    color:#f5f5f5;
+    margin-top:15px;
+}
+
+input,textarea,select{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    background:#202020;
+    color:#ffffff;
+    border:1px solid #444;
+    border-radius:6px;
+    font:inherit;
+}
+
+input:focus,textarea:focus,select:focus{
+    outline:2px solid #39c875;
+    border-color:#39c875;
+}
+
+input::placeholder,textarea::placeholder{
+    color:#aaaaaa;
+}
+
+select option{
+    background:#202020;
+    color:#ffffff;
+}
+
+button{
+    background:#168a45;
+    color:white;
+    padding:13px 22px;
+    border:0;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:15px;
+    margin-top:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#39c875;
+    color:#030303;
+}
+
+#resultado{
+    color:#39c875;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.voltar{
+    color:#39c875;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.voltar:hover{
+    text-decoration:underline;
+}
+
+footer{
+    text-align:center;
+    padding:25px 15px;
+    font-size:13px;
+    color:#b0b0b0;
+    background:#030303;
+    border-top:1px solid #292929;
+}
+
+@media(max-width:600px){
+    header{
+        padding:14px 16px;
+    }
+
+    main{
+        margin:12px;
+        padding:20px;
+        border-radius:8px;
+    }
+
+    h1{
+        font-size:25px;
+    }
+
+    h2{
+        font-size:19px;
+    }
+
+    button{
+        width:100%;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -30,19 +188,27 @@ footer{text-align:center;padding:25px;font-size:13px}
 </header>
 
 <main>
+
 <h1>Entre em Contacto</h1>
 
 <p>Estamos disponíveis para receber dúvidas, sugestões, opiniões e propostas de colaboração.</p>
 
 <div class="cartao">
+
 <h2>Parcerias e publicidade</h2>
+
 <p>Tem uma empresa, negócio ou marca e gostaria de divulgar os seus produtos ou serviços no Livre da Pobreza?</p>
+
 <p>Entre em contacto connosco para apresentar a sua proposta de publicidade ou parceria.</p>
+
+<p><strong>E-mail:</strong> pauloluisantoniom@gmail.com</p>
+
 </div>
 
 <h2>Envie-nos uma mensagem</h2>
 
 <form id="formContacto">
+
 <label for="nome">Nome</label>
 <input id="nome" name="nome" required placeholder="O seu nome">
 
@@ -50,6 +216,7 @@ footer{text-align:center;padding:25px;font-size:13px}
 <input id="email" name="email" type="email" required placeholder="seu@email.com">
 
 <label for="assunto">Assunto</label>
+
 <select id="assunto" name="assunto" required>
 <option value="">Escolha uma opção</option>
 <option>Dúvidas e sugestões</option>
@@ -59,17 +226,23 @@ footer{text-align:center;padding:25px;font-size:13px}
 </select>
 
 <label for="mensagem">Mensagem</label>
+
 <textarea id="mensagem" name="mensagem" rows="6" required placeholder="Escreva a sua mensagem..."></textarea>
 
 <button type="submit">Enviar mensagem</button>
+
 </form>
 
-<p id="resultado" role="status"></p>
+<p id="resultado" role="status" aria-live="polite"></p>
 
 <h2>Informação importante</h2>
+
 <p>O formulário prepara uma mensagem no seu programa de e-mail. O envio depende da disponibilidade de uma aplicação de e-mail configurada no dispositivo.</p>
 
-<p><a href="index.html" style="color:#087b45;font-weight:bold;text-decoration:none">← Voltar à página inicial</a></p>
+<p>
+<a href="index.html" class="voltar">← Voltar à página inicial</a>
+</p>
+
 </main>
 
 <footer>
@@ -78,23 +251,31 @@ footer{text-align:center;padding:25px;font-size:13px}
 
 <script>
 document.getElementById("formContacto").addEventListener("submit",function(e){
-e.preventDefault();
 
-const nome=document.getElementById("nome").value.trim();
-const email=document.getElementById("email").value.trim();
-const assunto=document.getElementById("assunto").value;
-const mensagem=document.getElementById("mensagem").value.trim();
+    e.preventDefault();
 
-const destino="pauloluisantoniom@gmail.com";
+    const nome=document.getElementById("nome").value.trim();
+    const email=document.getElementById("email").value.trim();
+    const assunto=document.getElementById("assunto").value;
+    const mensagem=document.getElementById("mensagem").value.trim();
 
-if(destino==="SEU_EMAIL_AQUI"){
-document.getElementById("resultado").textContent="O formulário ainda precisa de um endereço de e-mail de contacto configurado pelo administrador.";
-return;
-}
+    const destino="pauloluisantoniom@gmail.com";
 
-const corpo="Nome: "+nome+"\nE-mail: "+email+"\nAssunto: "+assunto+"\n\nMensagem:\n"+mensagem;
+    const corpo=
+        "Nome: "+nome+
+        "\nE-mail: "+email+
+        "\nAssunto: "+assunto+
+        "\n\nMensagem:\n"+mensagem;
 
-window.location.href="mailto:"+destino+"?subject="+encodeURIComponent(assunto)+"&body="+encodeURIComponent(corpo);
+    const link="mailto:"+destino+
+        "?subject="+encodeURIComponent(assunto)+
+        "&body="+encodeURIComponent(corpo);
+
+    document.getElementById("resultado").textContent=
+        "A preparar a sua mensagem de e-mail...";
+
+    window.location.href=link;
+
 });
 </script>
 
