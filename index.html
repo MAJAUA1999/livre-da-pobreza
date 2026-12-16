@@ -9,9 +9,11 @@
 <title>Livre da Pobreza | Aprenda, Cresça e Ganhe</title>
 
 <meta name="description" content="Descubra oportunidades de ganhar dinheiro online, inteligência artificial, empreendedorismo, negócios e educação financeira.">
-<meta name="keywords" content="ganhar dinheiro online, inteligência artificial, negócios, empreendedorismo, educação financeira">
+<meta name="keywords" content="ganhar dinheiro online, inteligência artificial, negócios, empreendedorismo, educação financeira, Moçambique">
 <meta name="author" content="Livre da Pobreza">
 <meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/">
 
 <style>
 * {
@@ -26,6 +28,10 @@
   --fundo: #f4f7f5;
   --texto: #202820;
   --branco: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -57,6 +63,7 @@ header {
   font-size: 23px;
   font-weight: bold;
   color: var(--verde);
+  white-space: nowrap;
 }
 
 .logo span {
@@ -112,6 +119,10 @@ nav a:hover {
   font-weight: bold;
 }
 
+.botao:hover {
+  background: #e4f5eb;
+}
+
 .container {
   max-width: 1150px;
   margin: auto;
@@ -145,6 +156,7 @@ nav a:hover {
   color: var(--texto);
   font-weight: bold;
   border-bottom: 3px solid var(--verde);
+  transition: transform 0.2s;
 }
 
 .categoria:hover {
@@ -203,6 +215,10 @@ nav a:hover {
   margin-top: 12px;
 }
 
+.ler:hover {
+  text-decoration: underline;
+}
+
 .destaque {
   background: white;
   border-radius: 12px;
@@ -242,6 +258,10 @@ footer a {
   display: inline-block;
 }
 
+footer a:hover {
+  text-decoration: underline;
+}
+
 footer p {
   font-size: 13px;
   color: #c3d1c8;
@@ -250,12 +270,22 @@ footer p {
 
 @media (max-width: 750px) {
   .topo {
+    padding: 10px 15px;
+    gap: 8px;
     flex-direction: column;
     align-items: flex-start;
   }
 
+  .logo {
+    font-size: 20px;
+  }
+
   nav {
-    gap: 12px;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
   }
 
   .categorias {
@@ -269,6 +299,33 @@ footer p {
   .hero {
     padding: 55px 18px;
   }
+
+  .container {
+    padding: 28px 15px;
+  }
+
+  .artigo-imagem {
+    height: 110px;
+    font-size: 38px;
+  }
+
+  .artigo-conteudo {
+    padding: 15px;
+  }
+
+  .destaque {
+    padding: 22px;
+  }
+}
+
+@media (min-width: 751px) and (max-width: 950px) {
+  .artigos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .categorias {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>
 </head>
@@ -277,21 +334,26 @@ footer p {
 
 <header>
   <div class="topo">
-    <div class="logo">LIVRE <span>DA POBREZA</span></div>
 
-<nav>
-  <a href="index.html">Início</a>
-  <a href="#categorias">Categorias</a>
-  <a href="#artigos">Artigos</a>
-  <a href="sobre.html">Sobre Nós</a>
-  <a href="contacto.html">Contacto</a>
-</nav>
+    <div class="logo">
+      LIVRE <span>DA POBREZA</span>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#artigos">Artigos</a>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
   </div>
 </header>
 
 <main>
 
 <section class="hero" id="inicio">
+
   <h1>Aprenda hoje. Construa o seu futuro amanhã.</h1>
 
   <p>
@@ -301,20 +363,35 @@ footer p {
   </p>
 
   <a class="botao" href="#artigos">Explorar conteúdos</a>
+
 </section>
 
 <section class="container" id="categorias">
 
   <h2 class="titulo">Explore os nossos temas</h2>
+
   <p class="subtitulo">
     Conhecimento e oportunidades para crescer.
   </p>
 
   <div class="categorias">
-    <a class="categoria" href="#artigos">💻 Ganhar dinheiro online</a>
-    <a class="categoria" href="#artigos">🤖 Inteligência Artificial</a>
-    <a class="categoria" href="#artigos">📈 Empreendedorismo</a>
-    <a class="categoria" href="#artigos">💰 Educação financeira</a>
+
+    <a class="categoria" href="#artigos">
+      💻 Ganhar dinheiro online
+    </a>
+
+    <a class="categoria" href="#artigos">
+      🤖 Inteligência Artificial
+    </a>
+
+    <a class="categoria" href="#artigos">
+      📈 Empreendedorismo
+    </a>
+
+    <a class="categoria" href="#artigos">
+      💰 Educação financeira
+    </a>
+
   </div>
 
 </section>
@@ -322,6 +399,7 @@ footer p {
 <section class="container" id="artigos">
 
   <h2 class="titulo">Últimos conteúdos</h2>
+
   <p class="subtitulo">
     Aprenda novas habilidades e descubra possibilidades.
   </p>
@@ -329,101 +407,157 @@ footer p {
   <div class="artigos">
 
     <article class="artigo">
+
       <div class="artigo-imagem">💻</div>
+
       <div class="artigo-conteudo">
+
         <span class="etiqueta">Rendimento online</span>
+
         <h3>Como começar a ganhar dinheiro pela internet</h3>
+
         <p>
           Conheça diferentes formas de trabalhar online,
           desenvolver competências e procurar oportunidades.
         </p>
-        <a class="ler" href="#sobre">Ler mais →</a>
+
+        <a class="ler" href="artigo-ganhar-dinheiro.html">
+          Ler artigo →
+        </a>
+
       </div>
+
     </article>
 
     <article class="artigo">
+
       <div class="artigo-imagem">🤖</div>
+
       <div class="artigo-conteudo">
+
         <span class="etiqueta">Inteligência Artificial</span>
+
         <h3>Como utilizar a IA para criar oportunidades</h3>
+
         <p>
           Descubra como ferramentas de inteligência artificial
           podem ajudar na criação de conteúdos e serviços.
         </p>
-        <a class="ler" href="#sobre">Ler mais →</a>
+
+        <a class="ler" href="#sobre">Em breve →</a>
+
       </div>
+
     </article>
 
     <article class="artigo">
+
       <div class="artigo-imagem">📊</div>
+
       <div class="artigo-conteudo">
+
         <span class="etiqueta">Negócios</span>
+
         <h3>Como começar um pequeno negócio com pouco dinheiro</h3>
+
         <p>
           Ideias para organizar recursos, conhecer clientes
           e desenvolver um negócio de forma responsável.
         </p>
-        <a class="ler" href="#sobre">Ler mais →</a>
+
+        <a class="ler" href="#sobre">Em breve →</a>
+
       </div>
+
     </article>
 
     <article class="artigo">
+
       <div class="artigo-imagem">📱</div>
+
       <div class="artigo-conteudo">
+
         <span class="etiqueta">Tecnologia</span>
+
         <h3>Ferramentas digitais úteis para iniciantes</h3>
+
         <p>
           Conheça ferramentas que facilitam o trabalho,
           a aprendizagem e a produtividade.
         </p>
-        <a class="ler" href="#sobre">Ler mais →</a>
+
+        <a class="ler" href="#sobre">Em breve →</a>
+
       </div>
+
     </article>
 
     <article class="artigo">
+
       <div class="artigo-imagem">💵</div>
+
       <div class="artigo-conteudo">
+
         <span class="etiqueta">Finanças</span>
+
         <h3>Como organizar melhor o seu dinheiro</h3>
+
         <p>
           Aprenda princípios básicos para controlar despesas,
           criar objetivos e planear as suas finanças.
         </p>
-        <a class="ler" href="#sobre">Ler mais →</a>
+
+        <a class="ler" href="#sobre">Em breve →</a>
+
       </div>
+
     </article>
 
     <article class="artigo">
+
       <div class="artigo-imagem">🌍</div>
+
       <div class="artigo-conteudo">
+
         <span class="etiqueta">Oportunidades</span>
+
         <h3>Como encontrar oportunidades de trabalho remoto</h3>
+
         <p>
           Saiba onde procurar vagas e como preparar
           um perfil profissional para trabalhar à distância.
         </p>
-       <a class="ler" href="artigo-ganhar-dinheiro.html">Ler artigo →</a> 
+
+        <a class="ler" href="#sobre">Em breve →</a>
+
       </div>
+
     </article>
 
   </div>
 
   <div class="destaque" id="sobre">
+
     <h2>O conhecimento abre portas.</h2>
+
     <p>
       O Livre da Pobreza é uma plataforma de informação e
       aprendizagem dedicada a oportunidades digitais,
       empreendedorismo, tecnologia e educação financeira.
       A nossa missão é partilhar conhecimento útil e acessível.
     </p>
+
   </div>
 
   <div class="newsletter">
+
     <h2>O seu futuro começa com conhecimento.</h2>
+
     <p>
       Acompanhe os nossos conteúdos e descubra novas formas
       de aprender, trabalhar e desenvolver ideias.
     </p>
+
   </div>
 
 </section>
@@ -431,15 +565,17 @@ footer p {
 </main>
 
 <footer id="contacto">
+
   <h2>Livre da Pobreza</h2>
+
   <p>A informação que inspira oportunidades.</p>
 
-<div>
-  <a href="index.html">Início</a>
-  <a href="sobre.html">Sobre Nós</a>
-  <a href="contacto.html">Contacto</a>
-  <a href="privacidade.html">Política de Privacidade</a>
-</div>
+  <div>
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="privacidade.html">Política de Privacidade</a>
+  </div>
 
   <p>
     © 2026 Livre da Pobreza. Todos os direitos reservados.
@@ -449,7 +585,8 @@ footer p {
     Informação educativa. Os resultados financeiros
     dependem de cada pessoa e das suas circunstâncias.
   </p>
+
 </footer>
 
 </body>
-        </html>
+</html>
