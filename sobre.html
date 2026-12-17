@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -8,7 +7,11 @@
 
 <title>Sobre Nós | Livre da Pobreza</title>
 
-<meta name="description" content="Conheça o Livre da Pobreza, uma plataforma dedicada à educação digital, oportunidades, tecnologia e empreendedorismo.">
+<meta name="description" content="Conheça o Livre da Pobreza, uma plataforma de informação, educação digital, empreendedorismo, tecnologia e oportunidades de desenvolvimento pessoal e profissional.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/sobre.html">
 
 <style>
 *{
@@ -20,53 +23,123 @@ html{
 }
 
 body{
-    font-family:Arial,sans-serif;
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
     background:#080808;
     color:#f5f5f5;
     line-height:1.8;
-    margin:0;
+}
+
+a{
+    color:#39c875;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
 }
 
 header{
     background:#030303;
-    padding:16px 20px;
+    border-bottom:1px solid #292929;
+    padding:17px 20px;
+}
+
+.header-inner{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:#39c875;
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:.4px;
+}
+
+nav{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#e0e0e0;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#39c875;
+}
+
+.hero{
+    padding:65px 20px;
+    text-align:center;
+    background:linear-gradient(145deg,#10291b,#080808 70%);
     border-bottom:1px solid #292929;
 }
 
-header a{
+.hero-content{
+    max-width:850px;
+    margin:auto;
+}
+
+.etiqueta{
+    display:inline-block;
+    padding:6px 13px;
+    border:1px solid #276b43;
+    border-radius:30px;
     color:#39c875;
-    text-decoration:none;
+    font-size:12px;
     font-weight:bold;
-    font-size:21px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    color:#ffffff;
+    font-size:38px;
+    line-height:1.25;
+    margin:20px 0 12px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:0 auto;
+    color:#c9c9c9;
+    font-size:17px;
 }
 
 main{
-    max-width:850px;
-    margin:30px auto;
-    padding:30px;
+    max-width:1050px;
+    margin:35px auto;
+    padding:0 20px;
+}
+
+.secao{
     background:#151515;
     border:1px solid #292929;
-    border-radius:10px;
-}
-
-h1,h2{
-    color:#39c875;
-}
-
-h1{
-    line-height:1.3;
-    font-size:30px;
-    margin-top:0;
+    border-radius:12px;
+    padding:28px;
+    margin-bottom:22px;
 }
 
 h2{
-    font-size:22px;
-    margin-top:30px;
+    color:#39c875;
+    font-size:23px;
+    line-height:1.4;
+    margin:0 0 15px;
 }
 
 p{
-    margin:15px 0;
-    color:#e0e0e0;
+    color:#d0d0d0;
+    margin:12px 0;
 }
 
 strong{
@@ -75,61 +148,182 @@ strong{
 
 .destaque{
     background:#10291b;
-    padding:20px;
     border-left:4px solid #39c875;
-    border-radius:5px;
-    margin:25px 0;
+    border-radius:8px;
+    padding:22px;
+    margin:22px 0;
 }
 
 .destaque p{
     margin-bottom:0;
 }
 
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+.item{
+    background:#101010;
+    border:1px solid #292929;
+    border-radius:9px;
+    padding:20px;
+}
+
+.item h3{
+    color:#39c875;
+    font-size:17px;
+    margin:0 0 8px;
+}
+
+.item p{
+    margin:0;
+    font-size:14px;
+}
+
+ul{
+    padding-left:22px;
+}
+
 li{
-    margin:10px 0;
-    color:#e0e0e0;
+    color:#d0d0d0;
+    margin:9px 0;
 }
 
 li::marker{
     color:#39c875;
 }
 
-.voltar{
-    color:#39c875;
+.aviso{
+    background:#211b10;
+    border-left:4px solid #c69b42;
+    border-radius:8px;
+    padding:20px;
+    margin-top:18px;
+}
+
+.aviso p{
+    margin:0;
+}
+
+.contacto-box{
+    text-align:center;
+    background:#10291b;
+    border:1px solid #276b43;
+    border-radius:12px;
+    padding:30px 20px;
+}
+
+.contacto-box h2{
+    margin-bottom:10px;
+}
+
+.botao{
+    display:inline-block;
+    background:#168a45;
+    color:#ffffff;
+    padding:12px 22px;
+    border-radius:7px;
     font-weight:bold;
+    margin-top:12px;
+}
+
+.botao:hover{
+    background:#39c875;
+    color:#030303;
     text-decoration:none;
 }
 
-.voltar:hover{
-    text-decoration:underline;
+.links-internos{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 22px;
+    margin-top:18px;
+}
+
+.links-internos a{
+    font-weight:bold;
+    font-size:14px;
 }
 
 footer{
-    text-align:center;
-    padding:25px 15px;
-    font-size:13px;
-    color:#b0b0b0;
     background:#030303;
     border-top:1px solid #292929;
+    padding:28px 18px;
+    text-align:center;
+    color:#a9a9a9;
+    font-size:13px;
 }
 
-@media(max-width:600px){
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px 20px;
+    margin-bottom:15px;
+}
+
+.footer-links a{
+    color:#c9c9c9;
+}
+
+footer p{
+    color:#999;
+    font-size:12px;
+    margin:5px 0;
+}
+
+@media(max-width:650px){
     header{
         padding:14px 16px;
     }
 
-    main{
-        margin:12px;
-        padding:20px;
-        border-radius:8px;
+    .header-inner{
+        align-items:flex-start;
+        flex-direction:column;
     }
 
-    h1{
-        font-size:25px;
+    nav{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:13px;
+    }
+
+    .hero{
+        padding:45px 18px;
+    }
+
+    .hero h1{
+        font-size:29px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    main{
+        margin:20px auto;
+        padding:0 12px;
+    }
+
+    .secao{
+        padding:21px 17px;
+        margin-bottom:15px;
     }
 
     h2{
-        font-size:20px;
+        font-size:21px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .contacto-box{
+        padding:25px 16px;
     }
 }
 </style>
@@ -138,65 +332,339 @@ footer{
 <body>
 
 <header>
-<a href="index.html">LIVRE DA POBREZA</a>
+    <div class="header-inner">
+
+        <a class="logo" href="index.html">
+            LIVRE DA POBREZA
+        </a>
+
+        <nav aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="oportunidades.html">Oportunidades</a>
+            <a href="servicos.html">Serviços</a>
+            <a href="afiliados.html">Afiliados</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+    </div>
 </header>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="etiqueta">Conhecimento e oportunidades</span>
+
+        <h1>Sobre o Livre da Pobreza</h1>
+
+        <p>
+            Informação, aprendizagem e ferramentas digitais
+            para ajudar pessoas a descobrir oportunidades,
+            desenvolver competências e construir um futuro
+            com mais possibilidades.
+        </p>
+
+    </div>
+</section>
 
 <main>
 
-<h1>Sobre Nós</h1>
+    <section class="secao">
 
-<p><strong>Bem-vindo ao Livre da Pobreza!</strong></p>
+        <h2>Quem somos</h2>
 
-<p>O Livre da Pobreza é uma plataforma digital dedicada à partilha de conhecimento, informação e oportunidades nas áreas de tecnologia, empreendedorismo, trabalho online e educação financeira.</p>
+        <p>
+            O <strong>Livre da Pobreza</strong> é uma plataforma
+            digital dedicada à partilha de informação,
+            conhecimento e recursos nas áreas de
+            empreendedorismo, tecnologia, educação financeira,
+            trabalho online e desenvolvimento profissional.
+        </p>
 
-<h2>A nossa missão</h2>
+        <p>
+            Criámos este espaço para aproximar os leitores de
+            conteúdos práticos e explicativos que possam ajudar
+            a compreender melhor o mundo digital, explorar ideias
+            de negócio e conhecer diferentes caminhos de
+            aprendizagem e crescimento.
+        </p>
 
-<p>A nossa missão é tornar o conhecimento mais acessível, ajudando pessoas a descobrir novas competências, compreender oportunidades e desenvolver ideias que possam contribuir para o seu crescimento pessoal e profissional.</p>
+        <p>
+            Acreditamos que o acesso ao conhecimento é uma
+            ferramenta importante para tomar decisões mais
+            conscientes e identificar novas possibilidades.
+        </p>
 
-<div class="destaque">
-<strong>A nossa visão:</strong>
-<p>Um futuro em que mais pessoas tenham acesso à informação, às ferramentas digitais e aos conhecimentos necessários para construir melhores oportunidades.</p>
-</div>
+    </section>
 
-<h2>O que publicamos?</h2>
+    <section class="secao">
 
-<ul>
-<li>Guias para começar a trabalhar pela internet.</li>
-<li>Ferramentas de inteligência artificial.</li>
-<li>Empreendedorismo e pequenos negócios.</li>
-<li>Educação e organização financeira.</li>
-<li>Tecnologia e competências digitais.</li>
-<li>Oportunidades de aprendizagem e desenvolvimento.</li>
-</ul>
+        <h2>A nossa missão</h2>
 
-<h2>Os nossos valores</h2>
+        <p>
+            A nossa missão é tornar a informação e o conhecimento
+            mais acessíveis, através de conteúdos claros,
+            relevantes e úteis para pessoas que desejam aprender,
+            desenvolver competências e explorar oportunidades.
+        </p>
 
-<p><strong>Conhecimento:</strong> acreditamos na aprendizagem contínua.</p>
+        <div class="destaque">
 
-<p><strong>Transparência:</strong> procuramos apresentar informações claras e responsáveis.</p>
+            <strong>A nossa visão</strong>
 
-<p><strong>Inovação:</strong> acompanhamos ferramentas e oportunidades digitais.</p>
+            <p>
+                Contribuir para uma sociedade em que mais pessoas
+                tenham acesso à informação, à educação digital
+                e aos recursos necessários para desenvolver
+                os seus projetos pessoais e profissionais.
+            </p>
 
-<p><strong>Acessibilidade:</strong> procuramos criar conteúdos compreensíveis para diferentes públicos.</p>
+        </div>
 
-<h2>O nosso compromisso</h2>
+    </section>
 
-<p>Trabalhamos para publicar conteúdos úteis, originais e informativos. Não prometemos enriquecimento rápido nem garantimos resultados financeiros. Cada oportunidade exige avaliação, dedicação e responsabilidade.</p>
+    <section class="secao">
 
-<h2>Faça parte desta comunidade</h2>
+        <h2>As nossas áreas de atuação</h2>
 
-<p>Continue a acompanhar os nossos conteúdos e descubra conhecimentos que podem ajudar a abrir novas portas.</p>
+        <p>
+            Organizamos os nossos conteúdos em diferentes áreas
+            para facilitar a descoberta de informação.
+        </p>
 
-<p><strong>Livre da Pobreza — A informação que inspira oportunidades.</strong></p>
+        <div class="grid">
 
-<p>
-<a href="index.html" class="voltar">← Voltar à página inicial</a>
-</p>
+            <div class="item">
+                <h3>Empreendedorismo</h3>
+                <p>
+                    Ideias de negócio, pequenos empreendimentos,
+                    planeamento e orientação para quem deseja
+                    iniciar ou desenvolver uma atividade.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Tecnologia e inovação</h3>
+                <p>
+                    Ferramentas digitais, inteligência artificial,
+                    recursos tecnológicos e novas tendências.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Trabalho e oportunidades</h3>
+                <p>
+                    Informação sobre trabalho remoto, oportunidades
+                    profissionais, aprendizagem e desenvolvimento
+                    de competências.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Educação financeira</h3>
+                <p>
+                    Conteúdos sobre organização do dinheiro,
+                    poupança, planeamento e decisões financeiras
+                    responsáveis.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Educação digital</h3>
+                <p>
+                    Guias e recursos para aprender a utilizar
+                    ferramentas e serviços disponíveis na internet.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Serviços e recursos</h3>
+                <p>
+                    Informação sobre ferramentas, recursos
+                    e serviços digitais que podem apoiar
+                    projetos e atividades profissionais.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="secao">
+
+        <h2>Os nossos valores</h2>
+
+        <div class="grid">
+
+            <div class="item">
+                <h3>Conhecimento</h3>
+                <p>
+                    Valorizamos a aprendizagem contínua e
+                    a partilha de informação útil.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Transparência</h3>
+                <p>
+                    Procuramos apresentar informações claras
+                    sobre os nossos conteúdos, serviços
+                    e atividades comerciais.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Responsabilidade</h3>
+                <p>
+                    Incentivamos decisões informadas e
+                    uma avaliação cuidadosa das oportunidades.
+                </p>
+            </div>
+
+            <div class="item">
+                <h3>Acessibilidade</h3>
+                <p>
+                    Procuramos utilizar uma linguagem simples,
+                    compreensível e acessível a diferentes leitores.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="secao">
+
+        <h2>O nosso compromisso editorial</h2>
+
+        <p>
+            Procuramos produzir e partilhar conteúdos originais,
+            informativos e relevantes para os nossos leitores.
+            Trabalhamos para apresentar explicações claras
+            e organizar os assuntos de forma que sejam
+            compreendidos com facilidade.
+        </p>
+
+        <p>
+            Quando apresentamos oportunidades ou recursos
+            externos, recomendamos que os leitores consultem
+            as fontes responsáveis e confirmem as condições,
+            os requisitos e os prazos antes de tomar qualquer
+            decisão.
+        </p>
+
+        <p>
+            O nosso objetivo é informar e orientar. Os conteúdos
+            publicados não substituem aconselhamento financeiro,
+            jurídico ou profissional especializado.
+        </p>
+
+        <div class="aviso">
+            <p>
+                <strong>Importante:</strong> não prometemos
+                enriquecimento rápido, emprego garantido ou
+                resultados financeiros. Os resultados dependem
+                de vários fatores, incluindo preparação,
+                dedicação, experiência e condições individuais.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="secao">
+
+        <h2>Publicidade e transparência</h2>
+
+        <p>
+            O Livre da Pobreza poderá apresentar publicidade,
+            parcerias comerciais e recomendações de produtos
+            ou serviços relevantes para os leitores.
+        </p>
+
+        <p>
+            Alguns conteúdos ou recomendações poderão,
+            futuramente, incluir ligações de afiliados.
+            Quando isso acontecer, procuraremos identificar
+            claramente essa relação.
+        </p>
+
+        <p>
+            A presença de publicidade ou de uma parceria
+            não significa que os leitores devam adquirir
+            determinado produto ou serviço. Recomendamos
+            sempre uma avaliação independente antes de
+            qualquer compra ou contratação.
+        </p>
+
+    </section>
+
+    <section class="secao">
+
+        <h2>Faça parte da nossa comunidade</h2>
+
+        <p>
+            Continue a acompanhar os nossos artigos, explore
+            os recursos disponíveis e descubra informações
+            que possam contribuir para a sua aprendizagem
+            e desenvolvimento.
+        </p>
+
+        <div class="links-internos">
+
+            <a href="oportunidades.html">Explorar oportunidades</a>
+
+            <a href="servicos.html">Conhecer os serviços</a>
+
+            <a href="afiliados.html">Ver ferramentas e recursos</a>
+
+            <a href="index.html">Ler os nossos artigos</a>
+
+        </div>
+
+    </section>
+
+    <section class="contacto-box">
+
+        <h2>Entre em contacto connosco</h2>
+
+        <p>
+            Tem uma dúvida, sugestão, proposta de parceria
+            ou pretende anunciar no nosso site?
+            Estamos disponíveis para receber a sua mensagem.
+        </p>
+
+        <a class="botao" href="contacto.html">
+            Falar connosco
+        </a>
+
+        <p>
+            E-mail:
+            <a href="mailto:pauloluisantoniom@gmail.com">
+                pauloluisantoniom@gmail.com
+            </a>
+        </p>
+
+    </section>
 
 </main>
 
 <footer>
-© 2026 Livre da Pobreza. Todos os direitos reservados.
+
+    <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="anuncie.html">Anuncie</a>
+    </div>
+
+    <p>
+        © 2026 Livre da Pobreza. Todos os direitos reservados.
+    </p>
+
+    <p>
+        Informação, conhecimento e oportunidades.
+    </p>
+
 </footer>
 
 </body>
