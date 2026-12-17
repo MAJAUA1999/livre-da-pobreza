@@ -13,6 +13,7 @@ permissions:
 jobs:
   monitorar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Obter repositorio
@@ -26,52 +27,68 @@ jobs:
       - name: Instalar dependencias
         run: pip install requests beautifulsoup4
 
-      - name: Recolher e organizar oportunidades
+      - name: Recolher oportunidades
         run: |
           python - <<'PY'
           import requests
           import json
           import hashlib
           import re
+          import time
           from pathlib import Path
           from datetime import datetime, timezone
           from urllib.parse import urljoin
           from bs4 import BeautifulSoup
 
           ORIGEM = "https://www.juventude.mjd.gov.mz/oportunidades"
+          FICHEIRO = Path("dados/pendentes.json")
 
           sessao = requests.Session()
           sessao.headers.update({
-              "User-Agent": "LivreDaPobreza/1.0"
+              "User-Agent": "Mozilla/5.0 (compatible; LivreDaPobreza/1.0)"
           })
 
           def obter_pagina(url):
-              resposta = sessao.get(url, timeout=40)
-              resposta.raise_for_status()
-              return BeautifulSoup(resposta.text, "html.parser")
+              ultimo_erro = None
 
-          def classificar(titulo, contexto):
-              texto = (titulo + " " + contexto).lower()
+              for tentativa in range(1, 4):
+                  try:
+                      print(f"Consulta {tentativa}/3: {url}")
 
-              if "curso" in titulo.lower():
-                  return "Formação"
+                      resposta = sessao.get(
+                          url,
+                          timeout=(25, 60)
+                      )
+                      resposta.raise_for_status()
 
-              if "estágio" in titulo.lower() or "estagio" in titulo.lower():
+                      return BeautifulSoup(
+                          resposta.text,
+                          "html.parser"
+                      )
+
+                  except requests.exceptions.RequestException as erro:
+                      ultimo_erro = erro
+                      print("Falha:", erro)
+
+                      if tentativa < 3:
+                          time.sleep(tentativa * 15)
+
+              raise RuntimeError(
+                  f"Falha após 3 tentativas: {ultimo_erro}"
+              )
+
+          def classificar(titulo, texto):
+              t = (titulo + " " + texto).lower()
+
+              if "estágio" in t or "estagio" in t:
                   return "Estágio"
-
-              if "bolsa" in contexto.lower():
+              if "bolsa" in t or "diploma" in t:
                   return "Bolsas e estudos"
-
-              if "diploma" in titulo.lower():
-                  return "Bolsas e estudos"
-
-              if "financiamento" in titulo.lower() or "crédito" in titulo.lower():
+              if "financiamento" in t or "crédito" in t:
                   return "Financiamento"
-
-              if "emprego" in titulo.lower() or "vaga" in titulo.lower():
+              if "emprego" in t or "vaga" in t:
                   return "Emprego"
-
-              if "formação" in texto or "capacitação" in texto:
+              if "curso" in t or "formação" in t or "capacitação" in t:
                   return "Formação"
 
               return "Por classificar"
@@ -103,8 +120,8 @@ jobs:
                   ("moçambique", "Moçambique"),
                   ("mozambique", "Moçambique"),
                   ("nacional", "Nacional"),
-                  ("africa", "África"),
-                  ("áfrica", "África")
+                  ("áfrica", "África"),
+                  ("africa", "África")
               ]
 
               encontrados = []
@@ -116,19 +133,27 @@ jobs:
               return ", ".join(encontrados) if encontrados else "Por confirmar"
 
           def extrair_prazo(texto):
-              padrao = re.search(
+              padrao = (
                   r"Prazo\s*:\s*(\d{1,2}\s+de\s+"
-                  r"(janeiro|fevereiro|março|marco|abril|maio|junho|"
-                  r"julho|agosto|setembro|outubro|novembro|dezembro)"
-                  r"\s+de\s+\d{4})",
+                  r"(?:janeiro|fevereiro|março|marco|abril|maio|"
+                  r"junho|julho|agosto|setembro|outubro|"
+                  r"novembro|dezembro)\s+de\s+\d{4})"
+              )
+
+              resultado = re.search(
+                  padrao,
                   texto,
                   re.IGNORECASE
               )
 
-              if padrao:
-                  return padrao.group(1).strip()
+              if resultado:
+                  return resultado.group(1).strip()
 
-              if re.search(r"candidaturas\s+cont[ií]nuas", texto, re.IGNORECASE):
+              if re.search(
+                  r"candidaturas\s+cont[ií]nuas",
+                  texto,
+                  re.IGNORECASE
+              ):
                   return "Candidaturas contínuas indicadas"
 
               return "Por confirmar"
@@ -154,16 +179,34 @@ jobs:
                   "nao aceita candidaturas"
               ]
 
-              if any(s in t for s in contradicoes):
+              if any(x in t for x in contradicoes):
                   return "suspensa_verificacao"
 
-              if any(s in t for s in encerramentos):
+              if any(x in t for x in encerramentos):
                   return "suspeita_expirada"
 
               if prazo == "Por confirmar":
                   return "prazo_a_confirmar"
 
               return "aguarda_revisao"
+
+          FICHEIRO.parent.mkdir(parents=True, exist_ok=True)
+
+          dados_antigos = {"oportunidades": []}
+
+          if FICHEIRO.exists():
+              try:
+                  dados_antigos = json.loads(
+                      FICHEIRO.read_text(encoding="utf-8")
+                  )
+              except Exception:
+                  print("Aviso: ficheiro anterior inválido.")
+
+          anteriores = {
+              item.get("url_original"): item
+              for item in dados_antigos.get("oportunidades", [])
+              if item.get("url_original")
+          }
 
           sopa = obter_pagina(ORIGEM)
 
@@ -178,13 +221,14 @@ jobs:
           )
 
           if secao is None:
-              raise Exception("Secao Em Aberto nao encontrada.")
+              raise Exception("Secção Em Aberto não encontrada.")
 
           links = []
 
           for elemento in secao.find_all_next(["a", "h2", "h3"]):
               if elemento.name in ["h2", "h3"]:
                   nome = elemento.get_text(" ", strip=True).lower()
+
                   if "expiradas" in nome:
                       break
 
@@ -200,24 +244,12 @@ jobs:
           if not links:
               raise Exception("Nenhuma oportunidade encontrada.")
 
-          ficheiro = Path("dados/pendentes.json")
-          ficheiro.parent.mkdir(parents=True, exist_ok=True)
-
-          anteriores = {}
-
-          if ficheiro.exists():
-              dados_antigos = json.loads(
-                  ficheiro.read_text(encoding="utf-8")
-              )
-
-              anteriores = {
-                  item.get("url_original"): item
-                  for item in dados_antigos.get("oportunidades", [])
-              }
-
           atualizadas = []
+          consultadas = set()
 
           for url in links:
+              consultadas.add(url)
+
               try:
                   detalhe = obter_pagina(url)
 
@@ -232,39 +264,10 @@ jobs:
                       if h1 else "Título por confirmar"
                   )
 
-                  linhas = [x.strip() for x in texto.splitlines() if x.strip()]
-
-                  indice = next(
-                      (
-                          i for i, linha in enumerate(linhas)
-                          if titulo.lower() in linha.lower()
-                      ),
-                      -1
-                  )
-
-                  if indice >= 0:
-                      contexto = " ".join(
-                          linhas[max(0, indice - 2):indice]
-                      )
-
-                      inicio = indice
-                      fim = next(
-                          (
-                              i for i in range(indice + 1, len(linhas))
-                              if re.search(r"Prazo\s*:", linhas[i], re.IGNORECASE)
-                          ),
-                          min(indice + 8, len(linhas))
-                      )
-
-                      metadados = " ".join(linhas[inicio:fim + 1])
-                  else:
-                      contexto = ""
-                      metadados = texto[:1500]
-
-                  categoria = classificar(titulo, contexto)
-                  entidade = identificar_entidade(metadados)
-                  localizacao = identificar_local(metadados)
                   prazo = extrair_prazo(texto)
+                  categoria = classificar(titulo, texto)
+                  entidade = identificar_entidade(texto)
+                  localizacao = identificar_local(texto)
                   estado = verificar_estado(texto, prazo)
 
                   identificador = hashlib.sha256(
@@ -290,25 +293,38 @@ jobs:
 
                   anterior = anteriores.get(url)
 
-                  if anterior and anterior.get("status_aprovacao") == "aprovada":
-                      item["status_aprovacao"] = "aprovada"
+                  if anterior:
+                      if anterior.get("status_aprovacao") == "aprovada":
+                          item["status_aprovacao"] = "aprovada"
 
                   atualizadas.append(item)
 
                   print(
-                      "Oportunidade:",
-                      titulo,
+                      "Oportunidade:", titulo,
                       "| Categoria:", categoria,
+                      "| Entidade:", entidade,
                       "| Local:", localizacao,
                       "| Prazo:", prazo,
                       "| Estado:", estado
                   )
 
               except Exception as erro:
-                  print("Erro ao consultar", url, erro)
+                  print("Erro ao consultar:", url, erro)
+
+                  anterior = anteriores.get(url)
+
+                  if anterior:
+                      print("A preservar dados anteriores.")
+                      atualizadas.append(anterior)
+
+          # Preservar oportunidades anteriores que não apareceram
+          # nesta consulta, sem apagar o histórico de revisão.
+          for url, item in anteriores.items():
+              if url not in consultadas:
+                  atualizadas.append(item)
 
           if not atualizadas:
-              raise Exception("Nenhuma oportunidade foi consultada com sucesso.")
+              raise Exception("Nenhuma oportunidade disponível.")
 
           dados = {
               "ultima_atualizacao": datetime.now(
@@ -317,12 +333,13 @@ jobs:
               "oportunidades": atualizadas
           }
 
-          ficheiro.write_text(
+          FICHEIRO.write_text(
               json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
 
           print("Total de oportunidades:", len(atualizadas))
+          print("Recolha concluída.")
 
           PY
 
@@ -333,15 +350,15 @@ jobs:
           branch: automacao/novas-oportunidades
           delete-branch: true
           add-paths: dados/pendentes.json
-          commit-message: "Corrigir dados das oportunidades"
+          commit-message: "Atualizar oportunidades recolhidas"
           title: "Novas oportunidades para revisao"
           body: |
             Atualizacao automatica das oportunidades.
 
-            Verifique os titulos, categorias, entidades,
+            Verifique titulos, categorias, entidades,
             localizacoes, prazos e links originais.
 
-            Oportunidades contraditorias devem permanecer
+            Oportunidades contraditorias permanecem
             suspensas para verificacao.
 
             Nenhuma oportunidade e publicada automaticamente.
