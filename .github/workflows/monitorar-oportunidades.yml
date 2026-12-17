@@ -1,0 +1,203 @@
+
+name: Monitorar oportunidades
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  monitorar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install requests beautifulsoup4
+
+      - name: Procurar oportunidades
+        run: |
+          python - <<'PY'
+          import requests
+          import json
+          import hashlib
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from urllib.parse import urljoin
+          from bs4 import BeautifulSoup
+
+          origem = "https://www.juventude.mjd.gov.mz/oportunidades"
+
+          cabecalhos = {
+              "User-Agent": "LivreDaPobreza-Oportunidades/1.0"
+          }
+
+          resposta = requests.get(
+              origem,
+              headers=cabecalhos,
+              timeout=40
+          )
+          resposta.raise_for_status()
+
+          sopa = BeautifulSoup(resposta.text, "html.parser")
+
+          titulos = sopa.find_all(["h2", "h3"])
+
+          secao_aberta = next(
+              (
+                  h for h in titulos
+                  if "em aberto" in h.get_text(" ", strip=True).lower()
+              ),
+              None
+          )
+
+          if secao_aberta is None:
+              raise Exception(
+                  "Nao foi encontrada a secao Em Aberto. "
+                  "A estrutura do portal pode ter mudado."
+              )
+
+          links = []
+
+          for elemento in secao_aberta.find_all_next(
+              ["a", "h2", "h3"]
+          ):
+              if elemento.name in ["h2", "h3"]:
+                  texto = elemento.get_text(" ", strip=True).lower()
+                  if "expiradas" in texto:
+                      break
+
+              if elemento.name == "a":
+                  destino = elemento.get("href", "")
+
+                  if "/oportunidades/" in destino:
+                      url = urljoin(origem, destino)
+
+                      if url not in links:
+                          links.append(url)
+
+          if not links:
+              raise Exception(
+                  "Nenhuma oportunidade foi encontrada. "
+                  "A verificacao foi interrompida por seguranca."
+              )
+
+          ficheiro = Path("dados/pendentes.json")
+          ficheiro.parent.mkdir(parents=True, exist_ok=True)
+
+          if ficheiro.exists():
+              dados = json.loads(ficheiro.read_text(encoding="utf-8"))
+          else:
+              dados = {"oportunidades": []}
+
+          existentes = {
+              item.get("url_original")
+              for item in dados.get("oportunidades", [])
+          }
+
+          novas = []
+
+          for url in links:
+              if url in existentes:
+                  continue
+
+              try:
+                  detalhe = requests.get(
+                      url,
+                      headers=cabecalhos,
+                      timeout=40
+                  )
+                  detalhe.raise_for_status()
+
+                  pagina = BeautifulSoup(
+                      detalhe.text,
+                      "html.parser"
+                  )
+
+                  h1 = pagina.find("h1")
+                  titulo = (
+                      h1.get_text(" ", strip=True)
+                      if h1 else "Titulo por confirmar"
+                  )
+
+                  texto = pagina.get_text(
+                      separator=" ",
+                      strip=True
+                  )
+
+                  resumo = texto[:3000]
+
+              except Exception as erro:
+                  print(f"Falha ao consultar {url}: {erro}")
+                  continue
+
+              identificador = hashlib.sha256(
+                  url.encode("utf-8")
+              ).hexdigest()[:12]
+
+              item = {
+                  "id": identificador,
+                  "titulo": titulo,
+                  "categoria": "A confirmar",
+                  "entidade": "A confirmar",
+                  "localizacao": "A confirmar",
+                  "prazo": "A confirmar",
+                  "url_original": url,
+                  "fonte": "Portal da Juventude de Mocambique",
+                  "capturado_em": datetime.now(
+                      timezone.utc
+                  ).isoformat(),
+                  "status": "aguarda_revisao",
+                  "texto_fonte": resumo
+              }
+
+              novas.append(item)
+
+          if novas:
+              dados.setdefault("oportunidades", []).extend(novas)
+
+              ficheiro.write_text(
+                  json.dumps(
+                      dados,
+                      ensure_ascii=False,
+                      indent=2
+                  ) + "\n",
+                  encoding="utf-8"
+              )
+
+              print(f"Novas oportunidades encontradas: {len(novas)}")
+          else:
+              print("Nenhuma oportunidade nova encontrada.")
+
+          PY
+
+      - name: Criar proposta para aprovacao
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automacao/novas-oportunidades
+          delete-branch: true
+          add-paths: dados/pendentes.json
+          commit-message: "Adicionar oportunidades para revisao"
+          title: "Novas oportunidades para revisao"
+          body: |
+            Foram encontradas novas publicacoes no Portal da Juventude.
+
+            Estas oportunidades ainda NAO estao publicadas no site.
+
+            Verifique os titulos, entidades, prazos e links originais.
+            Aprove apenas as oportunidades confirmadas.
+          labels: oportunidades,revisao
+          if-no-changes: ignore
+          
