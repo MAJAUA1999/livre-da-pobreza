@@ -264,7 +264,7 @@ jobs:
                   categoria = classificar(titulo, contexto)
                   entidade = identificar_entidade(metadados)
                   localizacao = identificar_local(metadados)
-                  prazo = extrair_prazo(metadados)
+                  prazo = extrair_prazo(texto)
                   estado = verificar_estado(texto, prazo)
 
                   identificador = hashlib.sha256(
