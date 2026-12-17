@@ -297,6 +297,101 @@ p {
   margin-top: 0;
 }
 
+/* Oportunidades carregadas automaticamente */
+
+#estadoOportunidades {
+  margin: 15px 0;
+}
+
+.lista-oportunidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.oportunidade-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 19px;
+  min-width: 0;
+}
+
+.oportunidade-card h3 {
+  margin: 10px 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.oportunidade-card p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.oportunidade-categoria {
+  display: inline-block;
+  align-self: flex-start;
+  background: #183d29;
+  color: #a1efbb;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.oportunidade-dados {
+  border-top: 1px solid var(--borda);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.oportunidade-dados strong {
+  color: var(--texto);
+}
+
+.oportunidade-descricao {
+  margin-top: 10px !important;
+  font-size: 14px;
+}
+
+.oportunidade-acoes {
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.oportunidade-acoes a {
+  display: inline-block;
+  background: var(--verde);
+  color: #06150b;
+  padding: 10px 14px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.oportunidade-acoes a:hover {
+  background: #8be6ac;
+}
+
+.estado-carregamento {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+}
+
+.estado-erro {
+  background: #241515;
+  border: 1px solid #633333;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+}
+
 .faq {
   border-bottom: 1px solid var(--borda);
   padding: 12px 0;
@@ -306,6 +401,73 @@ p {
   margin-bottom: 5px;
 }
 
+.section {
+  margin-top: 32px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  color: var(--verde);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.card,
+.info-box,
+.business-card {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 11px;
+  padding: 19px;
+  margin: 12px 0;
+}
+
+.card h3,
+.info-box h3,
+.business-card h3 {
+  margin-top: 0;
+}
+
+.info-box ul {
+  color: var(--suave);
+  padding-left: 22px;
+}
+
+.info-box li {
+  margin: 8px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  background: var(--verde);
+  color: #06150b;
+}
+
+.btn-secondary {
+  background: var(--secundario);
+  color: var(--verde);
+  border: 1px solid var(--borda);
+}
+
 footer {
   background: #030303;
   border-top: 1px solid var(--borda);
@@ -313,12 +475,30 @@ footer {
   text-align: center;
 }
 
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+
+.footer-logo {
+  color: var(--verde);
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
 .footer-links {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin: 13px 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links h3 {
+  margin: 0 0 5px;
 }
 
 .footer-links a {
@@ -327,7 +507,14 @@ footer {
   text-decoration: none;
 }
 
-footer p {
+.footer-bottom {
+  border-top: 1px solid var(--borda);
+  margin: 20px auto 0;
+  padding-top: 12px;
+  max-width: 1100px;
+}
+
+.footer-bottom p {
   font-size: 13px;
 }
 
@@ -353,7 +540,9 @@ a:focus-visible {
     font-size: 21px;
   }
 
-  .grade {
+  .grade,
+  .cards,
+  .lista-oportunidades {
     grid-template-columns: 1fr;
   }
 
@@ -363,6 +552,14 @@ a:focus-visible {
 
   nav a {
     font-size: 13px;
+  }
+
+  .footer-content {
+    text-align: center;
+  }
+
+  .footer-links {
+    align-items: center;
   }
 }
 </style>
@@ -458,24 +655,26 @@ a:focus-visible {
   <h2>Últimas oportunidades</h2>
 
   <p>
-    Esta área será utilizada para divulgar oportunidades
-    verificadas, com indicação da entidade responsável,
-    requisitos, prazo e ligação para candidatura.
+    Consulte oportunidades analisadas antes da publicação.
+    Confirme sempre os requisitos e as condições diretamente
+    com a entidade responsável.
   </p>
 
-  <div class="vazio">
+  <div id="estadoOportunidades" class="estado-carregamento" role="status" aria-live="polite">
+    A carregar oportunidades...
+  </div>
+
+  <div id="listaOportunidades" class="lista-oportunidades"></div>
+
+  <div id="mensagemSemOportunidades" class="vazio" hidden>
     <div class="simbolo">🔎</div>
-
     <h3>Área de oportunidades em atualização</h3>
-
     <p>
-      Neste momento, ainda não estamos a apresentar uma lista
-      própria de vagas verificadas. Estamos a preparar esta área
-      para divulgar informações úteis e relevantes.
-      Enquanto isso, consulte diretamente as plataformas
-      e instituições indicadas abaixo.
+      Neste momento, ainda não existem oportunidades aprovadas
+      para publicação. Estamos a preparar esta área para divulgar
+      informações úteis e relevantes. Enquanto isso, consulte
+      diretamente as plataformas e instituições indicadas abaixo.
     </p>
-
     <a class="botao" href="#fontes">Consultar fontes de informação</a>
   </div>
 
@@ -484,7 +683,7 @@ a:focus-visible {
     <p>
       O envio de uma oportunidade por terceiros não significa
       que ela será publicada automaticamente. As informações
-      deverão ser analisadas antes da divulgação.
+      são analisadas antes da divulgação.
     </p>
   </div>
 </section>
@@ -501,14 +700,10 @@ a:focus-visible {
 
   <div class="fonte">
     <h3>1. Portal da Juventude de Moçambique</h3>
-
     <p>
       Consulte informações e iniciativas relacionadas com
       juventude, formação, desenvolvimento e oportunidades.
-      Verifique as publicações e os serviços disponíveis
-      diretamente na plataforma.
     </p>
-
     <a href="https://juventude.mjd.gov.mz/oportunidades"
        target="_blank" rel="noopener noreferrer">
       Visitar Portal da Juventude →
@@ -517,13 +712,10 @@ a:focus-visible {
 
   <div class="fonte">
     <h3>2. Portal de Emprego — INEP</h3>
-
     <p>
-      Consulte o portal de emprego indicado para procurar
-      informações sobre vagas e processos de candidatura.
+      Consulte informações sobre vagas e processos de candidatura.
       Confirme a entidade responsável e os dados de cada anúncio.
     </p>
-
     <a href="https://www.nepmz.com/"
        target="_blank" rel="noopener noreferrer">
       Visitar Portal de Emprego →
@@ -532,14 +724,10 @@ a:focus-visible {
 
   <div class="fonte">
     <h3>3. Acredita Emprega</h3>
-
     <p>
-      Consulte informações sobre iniciativas de formação,
-      capacitação e desenvolvimento de competências.
-      Verifique os programas disponíveis e os respetivos
-      critérios de participação.
+      Consulte iniciativas de formação, capacitação e
+      desenvolvimento de competências.
     </p>
-
     <a href="https://acreditaemprega.mjd.gov.mz/"
        target="_blank" rel="noopener noreferrer">
       Visitar Acredita Emprega →
@@ -548,13 +736,11 @@ a:focus-visible {
 
   <div class="fonte">
     <h3>4. ANEP — Programa MozJobs</h3>
-
     <p>
       Explore informações sobre formação profissional,
-      desenvolvimento de competências e iniciativas
-      relacionadas com a preparação para o mercado de trabalho.
+      desenvolvimento de competências e preparação
+      para o mercado de trabalho.
     </p>
-
     <a href="https://beta.anep.gov.mz/projects/mozjobs"
        target="_blank" rel="noopener noreferrer">
       Consultar Programa MozJobs →
@@ -566,8 +752,7 @@ a:focus-visible {
     <p>
       O Livre da Pobreza não controla os sites externos.
       A disponibilidade dos serviços, anúncios e programas
-      depende das respetivas entidades. Se algum endereço
-      deixar de funcionar, procure a página oficial da instituição.
+      depende das respetivas entidades.
     </p>
   </div>
 </section>
@@ -589,16 +774,15 @@ a:focus-visible {
     <li>Se a bolsa cobre propinas, alojamento ou transporte.</li>
     <li>Qual é o prazo oficial de candidatura.</li>
     <li>Quais documentos devem ser apresentados.</li>
-    <li>Se existem condições de permanência ou renovação da bolsa.</li>
+    <li>Se existem condições de permanência ou renovação.</li>
   </ul>
 
   <div class="info">
     <strong>Conselho para candidatos:</strong>
     <p>
-      Consulte sempre o site da universidade ou da instituição
+      Consulte sempre o site da universidade ou instituição
       que oferece a bolsa. Leia o regulamento e guarde uma cópia
-      do anúncio oficial. Não confie apenas numa publicação
-      partilhada nas redes sociais.
+      do anúncio oficial.
     </p>
   </div>
 </section>
@@ -609,47 +793,36 @@ a:focus-visible {
   <p>
     Uma candidatura organizada ajuda a apresentar as suas
     qualificações e competências de forma clara.
-    Siga estas orientações antes de enviar os documentos.
   </p>
 
   <div class="passo">
     <h3>1. Prepare o seu currículo</h3>
-
     <p>
       Apresente os seus dados de contacto, formação,
-      experiência, competências e conhecimentos relevantes.
-      Utilize uma linguagem clara e mantenha as informações
-      verdadeiras e atualizadas.
+      experiência e competências relevantes. Mantenha
+      as informações verdadeiras e atualizadas.
     </p>
   </div>
 
   <div class="passo">
     <h3>2. Organize os documentos</h3>
-
     <p>
       Prepare os documentos solicitados no anúncio,
       como certificados, carta de candidatura e identificação.
-      Envie apenas os documentos necessários através
-      dos canais indicados pela entidade.
     </p>
   </div>
 
   <div class="passo">
     <h3>3. Leia cuidadosamente os requisitos</h3>
-
     <p>
       Verifique a formação exigida, a experiência,
-      a localização, as responsabilidades e as condições
-      da oportunidade. Candidate-se apenas quando
-      compreender os critérios apresentados.
+      a localização, as responsabilidades e as condições.
     </p>
   </div>
 
   <div class="passo">
     <h3>4. Respeite o prazo</h3>
-
     <p>
-      Não deixe a candidatura para o último dia.
       Confirme o endereço de envio, o formato dos documentos
       e o prazo oficial. Guarde uma cópia da candidatura.
     </p>
@@ -657,43 +830,55 @@ a:focus-visible {
 
   <div class="passo">
     <h3>5. Acompanhe a candidatura</h3>
-
     <p>
-      Consulte regularmente o seu email e os canais oficiais
-      para acompanhar eventuais comunicações da entidade.
+      Consulte regularmente o seu email e os canais oficiais.
       Evite responder a pedidos suspeitos de dinheiro
-      ou de códigos de segurança.
+      ou códigos de segurança.
     </p>
   </div>
 </section>
 
-  
 <section id="seguranca" class="section">
   <div class="section-heading">
     <span class="eyebrow">Candidaturas seguras</span>
     <h2>Como evitar falsas oportunidades</h2>
-    <p>Proteja os seus dados e o seu dinheiro antes de responder a qualquer anúncio.</p>
+    <p>
+      Proteja os seus dados e o seu dinheiro antes de responder
+      a qualquer anúncio.
+    </p>
   </div>
 
   <div class="cards">
     <article class="card">
       <h3>1. Confirme a entidade</h3>
-      <p>Procure o site oficial, contactos institucionais e informações verificáveis sobre a organização que publicou a oportunidade.</p>
+      <p>
+        Procure o site oficial, contactos institucionais
+        e informações verificáveis sobre a organização.
+      </p>
     </article>
 
     <article class="card">
       <h3>2. Desconfie de pagamentos</h3>
-      <p>Tenha cuidado com pedidos de dinheiro para garantir emprego, receber uma bolsa ou assegurar uma vaga. Confirme sempre as condições junto da entidade responsável.</p>
+      <p>
+        Tenha cuidado com pedidos de dinheiro para garantir
+        emprego, receber uma bolsa ou assegurar uma vaga.
+      </p>
     </article>
 
     <article class="card">
       <h3>3. Proteja os seus documentos</h3>
-      <p>Não envie palavras-passe, códigos de confirmação, dados bancários ou documentos pessoais a contactos desconhecidos.</p>
+      <p>
+        Não envie palavras-passe, códigos de confirmação,
+        dados bancários ou documentos pessoais a desconhecidos.
+      </p>
     </article>
 
     <article class="card">
       <h3>4. Verifique os prazos</h3>
-      <p>Confirme se a candidatura ainda está aberta e se o anúncio continua disponível na página oficial.</p>
+      <p>
+        Confirme se a candidatura ainda está aberta e se
+        o anúncio continua disponível na página oficial.
+      </p>
     </article>
   </div>
 </section>
@@ -702,7 +887,10 @@ a:focus-visible {
   <div class="section-heading">
     <span class="eyebrow">Preparação profissional</span>
     <h2>Prepare-se para encontrar emprego</h2>
-    <p>Pequenas melhorias podem ajudar a apresentar melhor a sua candidatura.</p>
+    <p>
+      Pequenas melhorias podem ajudar a apresentar melhor
+      a sua candidatura.
+    </p>
   </div>
 
   <div class="info-box">
@@ -712,13 +900,17 @@ a:focus-visible {
       <li>Um endereço de e-mail profissional.</li>
       <li>Uma apresentação curta sobre as suas competências.</li>
       <li>Certificados e documentos exigidos pela vaga.</li>
-      <li>Um número de telefone que esteja disponível.</li>
+      <li>Um número de telefone disponível.</li>
     </ul>
   </div>
 
   <div class="info-box">
     <h3>Não tem experiência profissional?</h3>
-    <p>Valorize a sua formação, conhecimentos informáticos, trabalhos escolares, voluntariado, pequenos projetos e outras atividades que demonstrem responsabilidade e capacidade de aprendizagem.</p>
+    <p>
+      Valorize a sua formação, conhecimentos informáticos,
+      trabalhos escolares, voluntariado, pequenos projetos
+      e outras atividades que demonstrem responsabilidade.
+    </p>
   </div>
 </section>
 
@@ -726,30 +918,45 @@ a:focus-visible {
   <div class="section-heading">
     <span class="eyebrow">Para empresas e recrutadores</span>
     <h2>Divulgue uma oportunidade</h2>
-    <p>As empresas e organizações podem solicitar a divulgação de vagas no Livre da Pobreza.</p>
+    <p>
+      As empresas e organizações podem solicitar a divulgação
+      de vagas no Livre da Pobreza.
+    </p>
   </div>
 
   <div class="business-card">
     <h3>Quer divulgar uma vaga de emprego?</h3>
-    <p>Envie os dados da oportunidade para análise. A submissão não garante publicação automática. As informações serão avaliadas antes de qualquer divulgação.</p>
-    <a class="btn btn-primary" href="publicar-vaga.html">Solicitar publicação de vaga</a>
+    <p>
+      Envie os dados da oportunidade para análise.
+      A submissão não garante publicação automática.
+    </p>
+    <a class="btn btn-primary" href="publicar-vaga.html">
+      Solicitar publicação de vaga
+    </a>
   </div>
 
   <div class="business-card">
     <h3>Publicidade e parcerias</h3>
-    <p>Empresas, instituições e projetos podem entrar em contacto para conhecer possibilidades de divulgação e colaboração.</p>
-    <a class="btn btn-secondary" href="anuncie.html">Conhecer publicidade</a>
+    <p>
+      Empresas, instituições e projetos podem entrar em contacto
+      para conhecer possibilidades de divulgação e colaboração.
+    </p>
+    <a class="btn btn-secondary" href="anuncie.html">
+      Conhecer publicidade
+    </a>
   </div>
 </section>
 
-  
 </main>
 
 <footer class="footer">
   <div class="footer-content">
     <div>
       <a href="index.html" class="footer-logo">LIVRE DA POBREZA</a>
-      <p>Informação, conhecimento e oportunidades para construir um futuro melhor.</p>
+      <p>
+        Informação, conhecimento e oportunidades
+        para construir um futuro melhor.
+      </p>
     </div>
 
     <div class="footer-links">
@@ -770,14 +977,209 @@ a:focus-visible {
   </div>
 
   <div class="footer-bottom">
-    <p>© <span id="ano"></span> Livre da Pobreza. Todos os direitos reservados.</p>
-    <p>Conteúdo informativo. Confirme sempre as oportunidades junto das entidades responsáveis.</p>
+    <p>
+      © <span id="ano"></span> Livre da Pobreza.
+      Todos os direitos reservados.
+    </p>
+    <p>
+      Conteúdo informativo. Confirme sempre as oportunidades
+      junto das entidades responsáveis.
+    </p>
   </div>
 </footer>
 
 <script>
-document.getElementById("ano").textContent = new Date().getFullYear();
+"use strict";
+
+/* Atualizar o ano automaticamente */
+document.getElementById("ano").textContent =
+  new Date().getFullYear();
+
+/* Elementos da lista de oportunidades */
+const estadoOportunidades =
+  document.getElementById("estadoOportunidades");
+
+const listaOportunidades =
+  document.getElementById("listaOportunidades");
+
+const mensagemSemOportunidades =
+  document.getElementById("mensagemSemOportunidades");
+
+/* Criar elementos sem inserir HTML fornecido pelos dados */
+function criarTexto(tag, texto, classe) {
+  const elemento = document.createElement(tag);
+  elemento.textContent = texto || "";
+
+  if (classe) {
+    elemento.className = classe;
+  }
+
+  return elemento;
+}
+
+/* Aceitar apenas endereços HTTPS válidos */
+function validarLink(valor) {
+  if (!valor || typeof valor !== "string") {
+    return null;
+  }
+
+  try {
+    const url = new URL(valor);
+
+    if (url.protocol !== "https:") {
+      return null;
+    }
+
+    return url.href;
+  } catch (erro) {
+    return null;
+  }
+}
+
+/* Criar cartão de oportunidade */
+function criarCartao(item) {
+  const cartao = document.createElement("article");
+  cartao.className = "oportunidade-card";
+
+  const categoria = criarTexto(
+    "span",
+    item.categoria || "Oportunidade",
+    "oportunidade-categoria"
+  );
+
+  const titulo = criarTexto(
+    "h3",
+    item.titulo || "Oportunidade sem título"
+  );
+
+  cartao.appendChild(categoria);
+  cartao.appendChild(titulo);
+
+  const dados = document.createElement("div");
+  dados.className = "oportunidade-dados";
+
+  const entidade = document.createElement("p");
+  const entidadeLabel = document.createElement("strong");
+  entidadeLabel.textContent = "Entidade: ";
+  entidade.appendChild(entidadeLabel);
+  entidade.appendChild(
+    document.createTextNode(item.entidade || "Não indicada")
+  );
+
+  const localizacao = document.createElement("p");
+  const localLabel = document.createElement("strong");
+  localLabel.textContent = "Localização: ";
+  localizacao.appendChild(localLabel);
+  localizacao.appendChild(
+    document.createTextNode(item.localizacao || "Não indicada")
+  );
+
+  const prazo = document.createElement("p");
+  const prazoLabel = document.createElement("strong");
+  prazoLabel.textContent = "Prazo: ";
+  prazo.appendChild(prazoLabel);
+  prazo.appendChild(
+    document.createTextNode(item.prazo || "Consultar anúncio")
+  );
+
+  dados.appendChild(entidade);
+  dados.appendChild(localizacao);
+  dados.appendChild(prazo);
+
+  cartao.appendChild(dados);
+
+  if (item.texto_fonte) {
+    const descricao = criarTexto(
+      "p",
+      item.texto_fonte,
+      "oportunidade-descricao"
+    );
+    cartao.appendChild(descricao);
+  }
+
+  const acoes = document.createElement("div");
+  acoes.className = "oportunidade-acoes";
+
+  const link = validarLink(item.url_original);
+
+  if (link) {
+    const botao = document.createElement("a");
+    botao.href = link;
+    botao.target = "_blank";
+    botao.rel = "noopener noreferrer";
+    botao.textContent = "Ver oportunidade / Candidatar-se";
+    acoes.appendChild(botao);
+  } else {
+    const aviso = criarTexto(
+      "p",
+      "Consulte a entidade responsável para obter a ligação oficial."
+    );
+    acoes.appendChild(aviso);
+  }
+
+  cartao.appendChild(acoes);
+
+  return cartao;
+}
+
+/* Carregar somente oportunidades aprovadas */
+async function carregarOportunidades() {
+  estadoOportunidades.hidden = false;
+  mensagemSemOportunidades.hidden = true;
+  listaOportunidades.replaceChildren();
+
+  try {
+    const resposta = await fetch(
+      "dados/oportunidades.json?at=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível carregar o ficheiro de oportunidades.");
+    }
+
+    const dados = await resposta.json();
+
+    if (!dados || !Array.isArray(dados.oportunidades)) {
+      throw new Error("O formato do ficheiro JSON é inválido.");
+    }
+
+    const aprovadas = dados.oportunidades.filter(item => {
+      return item &&
+        item.status_aprovacao === "aprovada" &&
+        item.status !== "suspensa_verificacao" &&
+        item.status !== "aguarda_revisao" &&
+        item.status !== "suspeita_expirada";
+    });
+
+    estadoOportunidades.hidden = true;
+
+    if (aprovadas.length === 0) {
+      mensagemSemOportunidades.hidden = false;
+      return;
+    }
+
+    aprovadas.forEach(item => {
+      listaOportunidades.appendChild(criarCartao(item));
+    });
+
+  } catch (erro) {
+    console.error("Erro ao carregar oportunidades:", erro);
+
+    estadoOportunidades.className = "estado-erro";
+    estadoOportunidades.textContent =
+      "Não foi possível carregar as oportunidades neste momento. " +
+      "Tente novamente mais tarde ou consulte as fontes oficiais.";
+
+    mensagemSemOportunidades.hidden = true;
+  }
+}
+
+/* Executar quando a página estiver pronta */
+carregarOportunidades();
 </script>
 
 </body>
 </html>
+
+  
