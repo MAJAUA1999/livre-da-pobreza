@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -6,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 
-<title>Contacto e Publicidade | Livre da Pobreza</title>
+<title>Contacto | Livre da Pobreza</title>
 
-<meta name="description" content="Entre em contacto com o Livre da Pobreza para dúvidas, sugestões, parcerias e publicidade.">
+<meta name="description" content="Entre em contacto com o Livre da Pobreza para dúvidas, sugestões, publicidade, parcerias comerciais e outros assuntos.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/contacto.html">
 
 <style>
 *{
@@ -20,91 +23,164 @@ html{
 }
 
 body{
-    font-family:Arial,sans-serif;
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
     background:#080808;
     color:#f5f5f5;
-    line-height:1.7;
-    margin:0;
+    line-height:1.8;
+}
+
+a{
+    color:#39c875;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
 }
 
 header{
     background:#030303;
-    padding:16px 20px;
+    border-bottom:1px solid #292929;
+    padding:17px 20px;
+}
+
+.header-inner{
+    max-width:1050px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:#39c875;
+    font-size:21px;
+    font-weight:800;
+}
+
+nav{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#e0e0e0;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#39c875;
+}
+
+.hero{
+    text-align:center;
+    padding:48px 18px;
+    background:linear-gradient(145deg,#10291b,#080808 75%);
     border-bottom:1px solid #292929;
 }
 
-header a{
-    color:#39c875;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:21px;
+.hero h1{
+    color:#ffffff;
+    font-size:34px;
+    line-height:1.3;
+    margin:0 0 12px;
+}
+
+.hero p{
+    max-width:680px;
+    margin:auto;
+    color:#c9c9c9;
 }
 
 main{
-    max-width:800px;
+    max-width:950px;
     margin:30px auto;
-    padding:28px;
+    padding:0 18px;
+}
+
+.secao{
     background:#151515;
     border:1px solid #292929;
-    border-radius:10px;
-}
-
-h1,h2{
-    color:#39c875;
-}
-
-h1{
-    font-size:29px;
-    line-height:1.3;
-    margin-top:0;
+    border-radius:12px;
+    padding:27px;
+    margin-bottom:20px;
 }
 
 h2{
-    font-size:21px;
-    margin-top:28px;
+    color:#39c875;
+    font-size:22px;
+    margin:0 0 12px;
+    line-height:1.4;
 }
 
 p{
+    color:#d0d0d0;
     margin:12px 0;
-    color:#e0e0e0;
+}
+
+strong{
+    color:#ffffff;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
 }
 
 .cartao{
-    background:#10291b;
-    border:1px solid #205b39;
-    padding:20px;
-    border-radius:8px;
-    margin:20px 0;
+    background:#101010;
+    border:1px solid #292929;
+    border-radius:9px;
+    padding:18px;
 }
 
-.cartao h2{
-    margin-top:0;
+.cartao h3{
+    color:#39c875;
+    margin:0 0 8px;
+    font-size:17px;
+}
+
+.cartao p{
+    margin:0;
+    font-size:14px;
+}
+
+.email{
+    display:inline-block;
+    margin-top:10px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
 }
 
 label{
     display:block;
+    color:#ffffff;
     font-weight:bold;
-    color:#f5f5f5;
-    margin-top:15px;
+    margin-top:17px;
+    margin-bottom:5px;
 }
 
-input,textarea,select{
+input,
+select,
+textarea{
     width:100%;
-    padding:12px;
-    margin-top:6px;
+    padding:13px;
     background:#202020;
     color:#ffffff;
     border:1px solid #444;
-    border-radius:6px;
+    border-radius:7px;
     font:inherit;
+    font-size:15px;
 }
 
-input:focus,textarea:focus,select:focus{
-    outline:2px solid #39c875;
-    border-color:#39c875;
-}
-
-input::placeholder,textarea::placeholder{
+input::placeholder,
+textarea::placeholder{
     color:#aaaaaa;
 }
 
@@ -113,15 +189,46 @@ select option{
     color:#ffffff;
 }
 
-button{
-    background:#168a45;
-    color:white;
-    padding:13px 22px;
-    border:0;
-    border-radius:6px;
-    font-weight:bold;
-    font-size:15px;
+input:focus,
+select:focus,
+textarea:focus{
+    outline:2px solid #39c875;
+    border-color:#39c875;
+}
+
+textarea{
+    resize:vertical;
+    min-height:150px;
+}
+
+.privacidade{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
     margin-top:18px;
+    font-size:13px;
+    color:#c9c9c9;
+}
+
+.privacidade input{
+    width:18px;
+    height:18px;
+    margin-top:3px;
+    flex-shrink:0;
+    accent-color:#39c875;
+}
+
+button{
+    display:block;
+    width:100%;
+    background:#168a45;
+    color:#ffffff;
+    padding:14px 20px;
+    border:0;
+    border-radius:7px;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:22px;
     cursor:pointer;
 }
 
@@ -130,52 +237,120 @@ button:hover{
     color:#030303;
 }
 
+button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
 #resultado{
-    color:#39c875;
-    font-weight:bold;
+    display:none;
+    padding:14px;
+    margin-top:18px;
+    border-radius:7px;
     overflow-wrap:anywhere;
 }
 
-.voltar{
+#resultado.sucesso{
+    display:block;
     color:#39c875;
-    font-weight:bold;
-    text-decoration:none;
+    background:#10291b;
+    border:1px solid #276b43;
 }
 
-.voltar:hover{
-    text-decoration:underline;
+#resultado.erro{
+    display:block;
+    color:#ffaaaa;
+    background:#301414;
+    border:1px solid #743333;
+}
+
+.nota{
+    background:#10291b;
+    border-left:4px solid #39c875;
+    border-radius:7px;
+    padding:18px;
+    margin-top:20px;
+}
+
+.nota p{
+    margin:0;
+}
+
+.voltar{
+    display:inline-block;
+    margin-top:20px;
+    font-weight:bold;
 }
 
 footer{
-    text-align:center;
-    padding:25px 15px;
-    font-size:13px;
-    color:#b0b0b0;
     background:#030303;
     border-top:1px solid #292929;
+    text-align:center;
+    padding:25px 15px;
+    color:#a9a9a9;
+    font-size:13px;
 }
 
-@media(max-width:600px){
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px 20px;
+    margin-bottom:12px;
+}
+
+.footer-links a{
+    color:#c9c9c9;
+}
+
+footer p{
+    color:#999;
+    font-size:12px;
+    margin:5px 0;
+}
+
+@media(max-width:650px){
+
     header{
         padding:14px 16px;
     }
 
-    main{
-        margin:12px;
-        padding:20px;
-        border-radius:8px;
+    .header-inner{
+        flex-direction:column;
+        align-items:flex-start;
     }
 
-    h1{
-        font-size:25px;
+    nav{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:13px;
+    }
+
+    .hero{
+        padding:38px 16px;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+
+    main{
+        margin:18px auto;
+        padding:0 12px;
+    }
+
+    .secao{
+        padding:20px 17px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
     }
 
     h2{
-        font-size:19px;
-    }
-
-    button{
-        width:100%;
+        font-size:20px;
     }
 }
 </style>
@@ -184,97 +359,314 @@ footer{
 <body>
 
 <header>
-<a href="index.html">LIVRE DA POBREZA</a>
+    <div class="header-inner">
+
+        <a class="logo" href="index.html">
+            LIVRE DA POBREZA
+        </a>
+
+        <nav aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre Nós</a>
+            <a href="oportunidades.html">Oportunidades</a>
+            <a href="servicos.html">Serviços</a>
+        </nav>
+
+    </div>
 </header>
+
+<section class="hero">
+
+    <h1>Entre em Contacto</h1>
+
+    <p>
+        Estamos disponíveis para receber as suas mensagens,
+        esclarecer dúvidas e analisar propostas de colaboração.
+    </p>
+
+</section>
 
 <main>
 
-<h1>Entre em Contacto</h1>
+    <section class="secao">
 
-<p>Estamos disponíveis para receber dúvidas, sugestões, opiniões e propostas de colaboração.</p>
+        <h2>Como podemos ajudar?</h2>
 
-<div class="cartao">
+        <p>
+            O Livre da Pobreza valoriza a comunicação
+            com os seus leitores, empresas, profissionais
+            e parceiros.
+        </p>
 
-<h2>Parcerias e publicidade</h2>
+        <p>
+            Utilize o formulário desta página para enviar
+            uma mensagem. Procuraremos analisar o seu pedido
+            e responder através do contacto fornecido.
+        </p>
 
-<p>Tem uma empresa, negócio ou marca e gostaria de divulgar os seus produtos ou serviços no Livre da Pobreza?</p>
+        <div class="grid">
 
-<p>Entre em contacto connosco para apresentar a sua proposta de publicidade ou parceria.</p>
+            <div class="cartao">
+                <h3>Dúvidas e sugestões</h3>
+                <p>
+                    Envie perguntas, opiniões, sugestões
+                    ou comentários sobre os nossos conteúdos.
+                </p>
+            </div>
 
-<p><strong>E-mail:</strong> pauloluisantoniom@gmail.com</p>
+            <div class="cartao">
+                <h3>Publicidade</h3>
+                <p>
+                    Apresente a sua empresa ou proposta
+                    de divulgação comercial.
+                </p>
+            </div>
 
-</div>
+            <div class="cartao">
+                <h3>Parcerias</h3>
+                <p>
+                    Estamos disponíveis para analisar
+                    propostas de colaboração.
+                </p>
+            </div>
 
-<h2>Envie-nos uma mensagem</h2>
+            <div class="cartao">
+                <h3>Serviços digitais</h3>
+                <p>
+                    Entre em contacto para solicitar
+                    informações sobre os nossos serviços.
+                </p>
+            </div>
 
-<form id="formContacto">
+        </div>
 
-<label for="nome">Nome</label>
-<input id="nome" name="nome" required placeholder="O seu nome">
+        <p>
+            <strong>E-mail oficial:</strong><br>
+            <a class="email"
+               href="mailto:pauloluisantoniom@gmail.com">
+                pauloluisantoniom@gmail.com
+            </a>
+        </p>
 
-<label for="email">E-mail</label>
-<input id="email" name="email" type="email" required placeholder="seu@email.com">
+    </section>
 
-<label for="assunto">Assunto</label>
+    <section class="secao">
 
-<select id="assunto" name="assunto" required>
-<option value="">Escolha uma opção</option>
-<option>Dúvidas e sugestões</option>
-<option>Publicidade</option>
-<option>Parcerias comerciais</option>
-<option>Outros assuntos</option>
-</select>
+        <h2>Envie-nos uma mensagem</h2>
 
-<label for="mensagem">Mensagem</label>
+        <p>
+            Preencha os campos abaixo. Os campos assinalados
+            são obrigatórios.
+        </p>
 
-<textarea id="mensagem" name="mensagem" rows="6" required placeholder="Escreva a sua mensagem..."></textarea>
+        <form id="formContacto">
 
-<button type="submit">Enviar mensagem</button>
+            <input type="hidden"
+                   name="access_key"
+                   value="7a415aea-d838-4073-9f68-2b3cc90e83bc">
 
-</form>
+            <input type="hidden"
+                   name="subject"
+                   value="Nova mensagem - Contacto Livre da Pobreza">
 
-<p id="resultado" role="status" aria-live="polite"></p>
+            <input type="hidden"
+                   name="from_name"
+                   value="Livre da Pobreza - Contacto">
 
-<h2>Informação importante</h2>
+            <input type="hidden"
+                   name="replyto"
+                   id="replyto">
 
-<p>O formulário prepara uma mensagem no seu programa de e-mail. O envio depende da disponibilidade de uma aplicação de e-mail configurada no dispositivo.</p>
+            <input type="checkbox"
+                   name="botcheck"
+                   style="display:none">
 
-<p>
-<a href="index.html" class="voltar">← Voltar à página inicial</a>
-</p>
+            <label for="nome">Nome completo</label>
+            <input
+                type="text"
+                id="nome"
+                name="name"
+                placeholder="Digite o seu nome"
+                maxlength="100"
+                autocomplete="name"
+                required
+            >
+
+            <label for="email">Endereço de e-mail</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="seuemail@exemplo.com"
+                maxlength="150"
+                autocomplete="email"
+                required
+            >
+
+            <label for="assunto">Assunto</label>
+
+            <select id="assunto" name="assunto" required>
+                <option value="">Escolha o assunto</option>
+                <option value="Dúvidas e sugestões">Dúvidas e sugestões</option>
+                <option value="Publicidade">Publicidade</option>
+                <option value="Parcerias comerciais">Parcerias comerciais</option>
+                <option value="Serviços digitais">Serviços digitais</option>
+                <option value="Outros assuntos">Outros assuntos</option>
+            </select>
+
+            <label for="mensagem">A sua mensagem</label>
+
+            <textarea
+                id="mensagem"
+                name="message"
+                rows="6"
+                maxlength="5000"
+                placeholder="Escreva aqui a sua mensagem..."
+                required
+            ></textarea>
+
+            <label class="privacidade">
+                <input
+                    type="checkbox"
+                    id="aceitar"
+                    required
+                >
+                <span>
+                    Li a
+                    <a href="privacidade.html" target="_blank">
+                        Política de Privacidade
+                    </a>
+                    e autorizo a utilização dos dados enviados
+                    para responder ao meu pedido.
+                </span>
+            </label>
+
+            <button type="submit" id="botaoEnviar">
+                Enviar mensagem
+            </button>
+
+        </form>
+
+        <div id="resultado" role="status" aria-live="polite"></div>
+
+    </section>
+
+    <section class="secao">
+
+        <h2>Informações importantes</h2>
+
+        <div class="nota">
+            <p>
+                As mensagens enviadas através deste formulário
+                são processadas pelo serviço Web3Forms e
+                encaminhadas para o nosso contacto de e-mail.
+                Não envie palavras-passe, dados bancários
+                ou outras informações confidenciais.
+            </p>
+        </div>
+
+        <p>
+            Para conhecer a forma como tratamos as informações
+            enviadas, consulte a nossa
+            <a href="privacidade.html">Política de Privacidade</a>.
+        </p>
+
+        <a class="voltar" href="index.html">
+            ← Voltar à página inicial
+        </a>
+
+    </section>
 
 </main>
 
 <footer>
-© 2026 Livre da Pobreza. Todos os direitos reservados.
+
+    <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="anuncie.html">Anuncie</a>
+    </div>
+
+    <p>
+        © 2026 Livre da Pobreza. Todos os direitos reservados.
+    </p>
+
+    <p>
+        Informação, conhecimento e oportunidades.
+    </p>
+
 </footer>
 
 <script>
-document.getElementById("formContacto").addEventListener("submit",function(e){
+const formContacto = document.getElementById("formContacto");
+const resultado = document.getElementById("resultado");
+const botaoEnviar = document.getElementById("botaoEnviar");
 
-    e.preventDefault();
+formContacto.addEventListener("submit", async function(event){
 
-    const nome=document.getElementById("nome").value.trim();
-    const email=document.getElementById("email").value.trim();
-    const assunto=document.getElementById("assunto").value;
-    const mensagem=document.getElementById("mensagem").value.trim();
+    event.preventDefault();
 
-    const destino="pauloluisantoniom@gmail.com";
+    if(!formContacto.reportValidity()){
+        return;
+    }
 
-    const corpo=
-        "Nome: "+nome+
-        "\nE-mail: "+email+
-        "\nAssunto: "+assunto+
-        "\n\nMensagem:\n"+mensagem;
+    const email = document.getElementById("email").value.trim();
 
-    const link="mailto:"+destino+
-        "?subject="+encodeURIComponent(assunto)+
-        "&body="+encodeURIComponent(corpo);
+    document.getElementById("replyto").value = email;
 
-    document.getElementById("resultado").textContent=
-        "A preparar a sua mensagem de e-mail...";
+    resultado.className = "";
+    resultado.style.display = "block";
+    resultado.textContent = "A enviar a sua mensagem...";
 
-    window.location.href=link;
+    botaoEnviar.disabled = true;
+    botaoEnviar.textContent = "A enviar...";
+
+    try{
+
+        const dados = new FormData(formContacto);
+
+        const resposta = await fetch(
+            "https://api.web3forms.com/submit",
+            {
+                method:"POST",
+                body:dados
+            }
+        );
+
+        const resultadoAPI = await resposta.json();
+
+        if(resposta.ok && resultadoAPI.success){
+
+            resultado.className = "sucesso";
+
+            resultado.textContent =
+                "Mensagem enviada com sucesso! Obrigado pelo seu contacto. Vamos analisar o seu pedido.";
+
+            formContacto.reset();
+
+        }else{
+
+            throw new Error(
+                resultadoAPI.message || "Não foi possível enviar a mensagem."
+            );
+
+        }
+
+    }catch(erro){
+
+        resultado.className = "erro";
+
+        resultado.textContent =
+            "Não foi possível enviar a mensagem neste momento. Verifique a sua ligação à internet e tente novamente.";
+
+    }finally{
+
+        botaoEnviar.disabled = false;
+        botaoEnviar.textContent = "Enviar mensagem";
+
+    }
 
 });
 </script>
