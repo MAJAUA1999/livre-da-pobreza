@@ -26,7 +26,7 @@ jobs:
       - name: Instalar dependencias
         run: pip install requests beautifulsoup4
 
-      - name: Recolher e verificar oportunidades
+      - name: Recolher e organizar oportunidades
         run: |
           python - <<'PY'
           import requests
@@ -40,42 +40,48 @@ jobs:
 
           ORIGEM = "https://www.juventude.mjd.gov.mz/oportunidades"
 
-          CABECALHOS = {
-              "User-Agent": "LivreDaPobreza/1.0"
-          }
-
           sessao = requests.Session()
-          sessao.headers.update(CABECALHOS)
+          sessao.headers.update({
+              "User-Agent": "LivreDaPobreza/1.0"
+          })
 
           def obter_pagina(url):
               resposta = sessao.get(url, timeout=40)
               resposta.raise_for_status()
               return BeautifulSoup(resposta.text, "html.parser")
 
-          def identificar_categoria(texto):
-              t = texto.lower()
+          def classificar(titulo, contexto):
+              texto = (titulo + " " + contexto).lower()
 
-              if "estágio" in t or "estagio" in t:
+              if "curso" in titulo.lower():
+                  return "Formação"
+
+              if "estágio" in titulo.lower() or "estagio" in titulo.lower():
                   return "Estágio"
-              if "bolsa" in t or "diploma" in t:
+
+              if "bolsa" in contexto.lower():
                   return "Bolsas e estudos"
-              if "financiamento" in t or "crédito" in t:
+
+              if "diploma" in titulo.lower():
+                  return "Bolsas e estudos"
+
+              if "financiamento" in titulo.lower() or "crédito" in titulo.lower():
                   return "Financiamento"
-              if "emprego" in t or "vaga de trabalho" in t:
+
+              if "emprego" in titulo.lower() or "vaga" in titulo.lower():
                   return "Emprego"
-              if "curso" in t or "formação" in t:
+
+              if "formação" in texto or "capacitação" in texto:
                   return "Formação"
 
               return "Por classificar"
 
           def identificar_entidade(texto):
               entidades = [
-                  ("Absa Bank Moçambique", "Absa"),
+                  ("African Leadership Academy", "African Leadership Academy"),
                   ("União Africana", "União Africana"),
-                  ("African Leadership Academy",
-                   "African Leadership Academy"),
-                  ("Programa das Nações Unidas para o Desenvolvimento",
-                   "PNUD"),
+                  ("Absa Bank Moçambique", "Absa Bank Moçambique"),
+                  ("Programa das Nações Unidas para o Desenvolvimento", "PNUD"),
                   ("PNUD", "PNUD"),
                   ("BCI", "BCI")
               ]
@@ -87,26 +93,34 @@ jobs:
               return "Por confirmar"
 
           def identificar_local(texto):
+              t = texto.lower()
+
               locais = [
-                  "Moçambique",
-                  "Etiópia",
-                  "África do Sul",
-                  "South Africa",
-                  "Africa",
-                  "Nacional"
+                  ("áfrica do sul", "África do Sul"),
+                  ("south africa", "África do Sul"),
+                  ("etiópia", "Etiópia"),
+                  ("ethiopia", "Etiópia"),
+                  ("moçambique", "Moçambique"),
+                  ("mozambique", "Moçambique"),
+                  ("nacional", "Nacional"),
+                  ("africa", "África"),
+                  ("áfrica", "África")
               ]
 
               encontrados = []
-              for local in locais:
-                  if local.lower() in texto.lower():
-                      if local not in encontrados:
-                          encontrados.append(local)
+
+              for termo, nome in locais:
+                  if termo in t and nome not in encontrados:
+                      encontrados.append(nome)
 
               return ", ".join(encontrados) if encontrados else "Por confirmar"
 
-          def identificar_prazo(texto):
+          def extrair_prazo(texto):
               padrao = re.search(
-                  r"Prazo\s*:\s*([^\n\r]{3,70})",
+                  r"Prazo\s*:\s*(\d{1,2}\s+de\s+"
+                  r"(janeiro|fevereiro|março|marco|abril|maio|junho|"
+                  r"julho|agosto|setembro|outubro|novembro|dezembro)"
+                  r"\s+de\s+\d{4})",
                   texto,
                   re.IGNORECASE
               )
@@ -114,11 +128,7 @@ jobs:
               if padrao:
                   return padrao.group(1).strip()
 
-              if re.search(
-                  r"candidaturas?\s+cont[ií]nuas",
-                  texto,
-                  re.IGNORECASE
-              ):
+              if re.search(r"candidaturas\s+cont[ií]nuas", texto, re.IGNORECASE):
                   return "Candidaturas contínuas indicadas"
 
               return "Por confirmar"
@@ -126,36 +136,32 @@ jobs:
           def verificar_estado(texto, prazo):
               t = texto.lower()
 
-              sinais_encerramento = [
+              contradicoes = [
+                  "termina a 31 de dezembro de 2020",
+                  "terminou a 31 de dezembro de 2020",
+                  "terminou em 2020",
+                  "divulgação e colocação do crédito",
+                  "divulgacao e colocacao do credito"
+              ]
+
+              encerramentos = [
                   "candidaturas encerradas",
                   "inscrições encerradas",
                   "inscricoes encerradas",
                   "prazo expirado",
-                  "o prazo terminou",
                   "candidaturas fechadas",
                   "não aceita candidaturas",
                   "nao aceita candidaturas"
               ]
 
-              sinais_contradicao = [
-                  "termina a 31 de dezembro de 2020",
-                  "terminou a 31 de dezembro de 2020",
-                  "terminou em 2020",
-                  "divulgação e colocação do crédito, termina a 31 de dezembro de 2020",
-                  "divulgacao e colocacao do credito"
-              ]
-
-              if any(s in t for s in sinais_contradicao):
+              if any(s in t for s in contradicoes):
                   return "suspensa_verificacao"
 
-              if any(s in t for s in sinais_encerramento):
+              if any(s in t for s in encerramentos):
                   return "suspeita_expirada"
 
               if prazo == "Por confirmar":
                   return "prazo_a_confirmar"
-
-              if prazo == "Candidaturas contínuas indicadas":
-                  return "revisao_candidaturas_continuas"
 
               return "aguarda_revisao"
 
@@ -172,10 +178,7 @@ jobs:
           )
 
           if secao is None:
-              raise Exception(
-                  "Secao Em Aberto nao encontrada. "
-                  "A estrutura do portal pode ter mudado."
-              )
+              raise Exception("Secao Em Aberto nao encontrada.")
 
           links = []
 
@@ -195,25 +198,22 @@ jobs:
                           links.append(url)
 
           if not links:
-              raise Exception(
-                  "Nenhuma oportunidade encontrada. "
-                  "A recolha foi interrompida para seguranca."
-              )
+              raise Exception("Nenhuma oportunidade encontrada.")
 
           ficheiro = Path("dados/pendentes.json")
           ficheiro.parent.mkdir(parents=True, exist_ok=True)
 
-          dados = {"oportunidades": []}
+          anteriores = {}
 
           if ficheiro.exists():
-              dados = json.loads(
+              dados_antigos = json.loads(
                   ficheiro.read_text(encoding="utf-8")
               )
 
-          anteriores = {
-              item.get("url_original"): item
-              for item in dados.get("oportunidades", [])
-          }
+              anteriores = {
+                  item.get("url_original"): item
+                  for item in dados_antigos.get("oportunidades", [])
+              }
 
           atualizadas = []
 
@@ -221,24 +221,50 @@ jobs:
               try:
                   detalhe = obter_pagina(url)
 
+                  texto = detalhe.get_text(
+                      separator="\n",
+                      strip=True
+                  )
+
                   h1 = detalhe.find("h1")
                   titulo = (
                       h1.get_text(" ", strip=True)
                       if h1 else "Título por confirmar"
                   )
 
-                  texto = detalhe.get_text(
-                      separator=" ",
-                      strip=True
+                  linhas = [x.strip() for x in texto.splitlines() if x.strip()]
+
+                  indice = next(
+                      (
+                          i for i, linha in enumerate(linhas)
+                          if titulo.lower() in linha.lower()
+                      ),
+                      -1
                   )
 
-                  categoria = identificar_categoria(
-                      titulo + " " + texto[:1500]
-                  )
+                  if indice >= 0:
+                      contexto = " ".join(
+                          linhas[max(0, indice - 2):indice]
+                      )
 
-                  entidade = identificar_entidade(texto)
-                  localizacao = identificar_local(texto)
-                  prazo = identificar_prazo(texto)
+                      inicio = indice
+                      fim = next(
+                          (
+                              i for i in range(indice + 1, len(linhas))
+                              if re.search(r"Prazo\s*:", linhas[i], re.IGNORECASE)
+                          ),
+                          min(indice + 8, len(linhas))
+                      )
+
+                      metadados = " ".join(linhas[inicio:fim + 1])
+                  else:
+                      contexto = ""
+                      metadados = texto[:1500]
+
+                  categoria = classificar(titulo, contexto)
+                  entidade = identificar_entidade(metadados)
+                  localizacao = identificar_local(metadados)
+                  prazo = extrair_prazo(metadados)
                   estado = verificar_estado(texto, prazo)
 
                   identificador = hashlib.sha256(
@@ -258,6 +284,7 @@ jobs:
                           timezone.utc
                       ).isoformat(),
                       "status": estado,
+                      "status_aprovacao": "pendente",
                       "texto_fonte": texto[:3000]
                   }
 
@@ -265,24 +292,23 @@ jobs:
 
                   if anterior and anterior.get("status_aprovacao") == "aprovada":
                       item["status_aprovacao"] = "aprovada"
-                  else:
-                      item["status_aprovacao"] = "pendente"
 
                   atualizadas.append(item)
 
                   print(
-                      f"Verificada: {titulo} | "
-                      f"Estado: {estado}"
+                      "Oportunidade:",
+                      titulo,
+                      "| Categoria:", categoria,
+                      "| Local:", localizacao,
+                      "| Prazo:", prazo,
+                      "| Estado:", estado
                   )
 
               except Exception as erro:
-                  print(f"Erro ao consultar {url}: {erro}")
+                  print("Erro ao consultar", url, erro)
 
           if not atualizadas:
-              raise Exception(
-                  "Nenhuma pagina de oportunidade foi "
-                  "consultada com sucesso."
-              )
+              raise Exception("Nenhuma oportunidade foi consultada com sucesso.")
 
           dados = {
               "ultima_atualizacao": datetime.now(
@@ -292,18 +318,11 @@ jobs:
           }
 
           ficheiro.write_text(
-              json.dumps(
-                  dados,
-                  ensure_ascii=False,
-                  indent=2
-              ) + "\n",
+              json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
 
-          print(
-              f"Total de oportunidades verificadas: "
-              f"{len(atualizadas)}"
-          )
+          print("Total de oportunidades:", len(atualizadas))
 
           PY
 
@@ -314,19 +333,19 @@ jobs:
           branch: automacao/novas-oportunidades
           delete-branch: true
           add-paths: dados/pendentes.json
-          commit-message: "Atualizar oportunidades para revisao"
+          commit-message: "Corrigir dados das oportunidades"
           title: "Novas oportunidades para revisao"
           body: |
-            Atualizacao automatica do Portal da Juventude.
+            Atualizacao automatica das oportunidades.
 
-            Verifique cuidadosamente:
-            - Titulos e entidades.
-            - Localizacoes e prazos.
-            - Oportunidades suspensas ou contraditorias.
-            - Links originais.
+            Verifique os titulos, categorias, entidades,
+            localizacoes, prazos e links originais.
+
+            Oportunidades contraditorias devem permanecer
+            suspensas para verificacao.
 
             Nenhuma oportunidade e publicada automaticamente.
-            Aprove apenas as oportunidades confirmadas.
+            Aprove apenas informacoes confirmadas.
           labels: oportunidades,revisao
           if-no-changes: ignore
           
