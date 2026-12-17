@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -8,7 +7,11 @@
 
 <title>Política de Privacidade | Livre da Pobreza</title>
 
-<meta name="description" content="Conheça a política de privacidade do Livre da Pobreza e saiba como tratamos as informações dos visitantes.">
+<meta name="description" content="Consulte a Política de Privacidade do Livre da Pobreza e saiba como são tratados os dados enviados através dos nossos formulários, cookies, publicidade e serviços externos.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/privacidade.html">
 
 <style>
 *{
@@ -20,57 +23,11 @@ html{
 }
 
 body{
-    font-family:Arial,sans-serif;
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
     background:#080808;
     color:#f5f5f5;
     line-height:1.8;
-    margin:0;
-}
-
-header{
-    background:#030303;
-    padding:16px 20px;
-    border-bottom:1px solid #292929;
-}
-
-header a{
-    color:#39c875;
-    text-decoration:none;
-    font-weight:bold;
-    font-size:21px;
-}
-
-main{
-    max-width:850px;
-    margin:30px auto;
-    background:#151515;
-    padding:30px;
-    border:1px solid #292929;
-    border-radius:10px;
-}
-
-h1,h2{
-    color:#39c875;
-}
-
-h1{
-    line-height:1.3;
-    font-size:29px;
-    margin-top:0;
-}
-
-h2{
-    font-size:21px;
-    margin-top:28px;
-}
-
-p{
-    margin:12px 0;
-    color:#e0e0e0;
-}
-
-strong{
-    color:#ffffff;
 }
 
 a{
@@ -82,32 +39,239 @@ a:hover{
     text-decoration:underline;
 }
 
+header{
+    background:#030303;
+    border-bottom:1px solid #292929;
+    padding:17px 20px;
+}
+
+.header-inner{
+    max-width:1050px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    color:#39c875;
+    font-size:21px;
+    font-weight:800;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+nav a{
+    color:#e0e0e0;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#39c875;
+}
+
+.hero{
+    text-align:center;
+    padding:48px 18px;
+    background:linear-gradient(145deg,#10291b,#080808 75%);
+    border-bottom:1px solid #292929;
+}
+
+.hero h1{
+    color:#ffffff;
+    font-size:34px;
+    line-height:1.3;
+    margin:0 0 12px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#c9c9c9;
+}
+
+main{
+    max-width:950px;
+    margin:30px auto;
+    padding:0 18px;
+}
+
+.conteudo{
+    background:#151515;
+    border:1px solid #292929;
+    border-radius:12px;
+    padding:30px;
+}
+
+.atualizacao{
+    display:inline-block;
+    color:#39c875;
+    background:#10291b;
+    border:1px solid #276b43;
+    padding:7px 13px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.introducao{
+    font-size:16px;
+    color:#eeeeee;
+}
+
+h2{
+    color:#39c875;
+    font-size:21px;
+    margin-top:30px;
+    margin-bottom:10px;
+    line-height:1.4;
+}
+
+p{
+    color:#d0d0d0;
+    margin:12px 0;
+}
+
+strong{
+    color:#ffffff;
+}
+
+ul{
+    padding-left:23px;
+}
+
+li{
+    color:#d0d0d0;
+    margin:9px 0;
+}
+
+li::marker{
+    color:#39c875;
+}
+
+.caixa{
+    background:#10291b;
+    border-left:4px solid #39c875;
+    border-radius:7px;
+    padding:18px;
+    margin:22px 0;
+}
+
+.caixa p{
+    margin:0;
+}
+
+.aviso{
+    background:#211b10;
+    border-left:4px solid #c69b42;
+    border-radius:7px;
+    padding:18px;
+    margin:22px 0;
+}
+
+.aviso p{
+    margin:0;
+}
+
+.contacto{
+    background:#101010;
+    border:1px solid #292929;
+    border-radius:9px;
+    padding:20px;
+    margin-top:25px;
+}
+
+.botao{
+    display:inline-block;
+    background:#168a45;
+    color:#ffffff;
+    padding:11px 20px;
+    border-radius:7px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.botao:hover{
+    background:#39c875;
+    color:#030303;
+    text-decoration:none;
+}
+
 .voltar{
+    display:inline-block;
+    margin-top:25px;
     font-weight:bold;
 }
 
 footer{
-    text-align:center;
-    padding:25px 15px;
-    font-size:13px;
-    color:#b0b0b0;
     background:#030303;
     border-top:1px solid #292929;
+    padding:25px 15px;
+    text-align:center;
+    color:#a9a9a9;
+    font-size:13px;
 }
 
-@media(max-width:600px){
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px 20px;
+    margin-bottom:12px;
+}
+
+.footer-links a{
+    color:#c9c9c9;
+}
+
+footer p{
+    color:#999;
+    font-size:12px;
+    margin:5px 0;
+}
+
+@media(max-width:650px){
+
     header{
         padding:14px 16px;
     }
 
-    main{
-        margin:12px;
-        padding:20px;
-        border-radius:8px;
+    .header-inner{
+        flex-direction:column;
+        align-items:flex-start;
     }
 
-    h1{
-        font-size:25px;
+    nav{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:13px;
+    }
+
+    .hero{
+        padding:38px 16px;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+
+    main{
+        margin:18px auto;
+        padding:0 12px;
+    }
+
+    .conteudo{
+        padding:20px 17px;
     }
 
     h2{
@@ -120,69 +284,394 @@ footer{
 <body>
 
 <header>
-<a href="index.html">LIVRE DA POBREZA</a>
+    <div class="header-inner">
+
+        <a class="logo" href="index.html">
+            LIVRE DA POBREZA
+        </a>
+
+        <nav aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre Nós</a>
+            <a href="oportunidades.html">Oportunidades</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+    </div>
 </header>
+
+<section class="hero">
+
+    <h1>Política de Privacidade</h1>
+
+    <p>
+        A sua privacidade é importante.
+        Conheça as informações que podem ser recolhidas,
+        como são utilizadas e quais são as suas opções.
+    </p>
+
+</section>
 
 <main>
 
-<h1>Política de Privacidade</h1>
+<div class="conteudo">
 
-<p><strong>Última atualização:</strong> 16 de dezembro de 2026.</p>
+    <span class="atualizacao">
+        Última atualização: 17 de dezembro de 2026
+    </span>
 
-<p>O Livre da Pobreza respeita a privacidade dos seus visitantes. Esta política explica como as informações podem ser recolhidas e utilizadas durante a navegação no nosso site.</p>
+    <p class="introducao">
+        O <strong>Livre da Pobreza</strong> respeita a
+        privacidade dos visitantes e procura tratar
+        as informações pessoais com responsabilidade
+        e transparência.
+    </p>
 
-<h2>1. Informações recolhidas</h2>
+    <p>
+        Esta Política de Privacidade explica como
+        as informações podem ser recolhidas, utilizadas
+        e partilhadas durante a utilização do nosso site,
+        incluindo o envio de mensagens, pedidos comerciais
+        e formulários disponíveis nas nossas páginas.
+    </p>
 
-<p>Podemos receber informações fornecidas voluntariamente pelos visitantes quando entram em contacto connosco por e-mail ou outros meios disponibilizados no site.</p>
+    <h2>1. Responsável pelo site</h2>
 
-<h2>2. Utilização das informações</h2>
+    <p>
+        O Livre da Pobreza é um projeto digital dedicado
+        à informação, educação digital, empreendedorismo,
+        tecnologia, oportunidades e desenvolvimento
+        profissional.
+    </p>
 
-<p>As informações recebidas poderão ser utilizadas para responder a mensagens, prestar esclarecimentos e melhorar os nossos conteúdos e serviços.</p>
+    <p>
+        Para questões relacionadas com privacidade
+        e tratamento de informações, pode contactar-nos
+        através do seguinte endereço:
+    </p>
 
-<h2>3. Cookies</h2>
+    <p>
+        <strong>E-mail:</strong>
+        <a href="mailto:pauloluisantoniom@gmail.com">
+            pauloluisantoniom@gmail.com
+        </a>
+    </p>
 
-<p>O site poderá utilizar cookies e tecnologias semelhantes para melhorar a experiência de navegação, compreender a utilização das páginas e apoiar serviços de publicidade, quando estes forem implementados.</p>
+    <h2>2. Informações que podemos recolher</h2>
 
-<h2>4. Publicidade e Google AdSense</h2>
+    <p>
+        Podemos receber informações quando os visitantes
+        decidem utilizar os formulários ou os meios
+        de contacto disponibilizados no site.
+    </p>
 
-<p>O Livre da Pobreza poderá utilizar o Google AdSense ou outros serviços de publicidade de terceiros.</p>
+    <p>Dependendo do formulário utilizado, essas informações podem incluir:</p>
 
-<p>Esses serviços poderão utilizar cookies ou tecnologias semelhantes para apresentar e medir anúncios, de acordo com as respetivas políticas e configurações de privacidade.</p>
+    <ul>
+        <li>Nome e identificação da pessoa responsável.</li>
+        <li>Endereço de e-mail.</li>
+        <li>Número de telefone ou WhatsApp.</li>
+        <li>Nome de empresa ou organização.</li>
+        <li>Informações sobre pedidos de publicidade.</li>
+        <li>Dados relacionados com oportunidades de emprego.</li>
+        <li>Mensagens, descrições e informações enviadas voluntariamente.</li>
+    </ul>
 
-<p>Os visitantes poderão consultar as políticas de privacidade dos fornecedores de publicidade para obter mais informações.</p>
+    <p>
+        Também poderão existir dados técnicos de navegação
+        recolhidos por serviços externos, dependendo
+        das ferramentas utilizadas e das respetivas
+        configurações.
+    </p>
 
-<h2>5. Serviços externos</h2>
+    <h2>3. Como utilizamos as informações</h2>
 
-<p>O nosso site poderá conter ligações para páginas externas. Não controlamos as práticas de privacidade desses sites e recomendamos a consulta das respetivas políticas.</p>
+    <p>As informações recebidas poderão ser utilizadas para:</p>
 
-<h2>6. Segurança</h2>
+    <ul>
+        <li>Responder a perguntas e mensagens dos visitantes.</li>
+        <li>Processar pedidos de publicidade e parcerias.</li>
+        <li>Receber e analisar pedidos de publicação de vagas.</li>
+        <li>Prestar esclarecimentos sobre os nossos serviços.</li>
+        <li>Melhorar o funcionamento e a qualidade do site.</li>
+        <li>Prevenir mensagens fraudulentas e utilização indevida dos formulários.</li>
+    </ul>
 
-<p>Procuramos adotar medidas razoáveis para proteger as informações recebidas. No entanto, nenhum sistema de transmissão ou armazenamento de dados pode garantir segurança absoluta.</p>
+    <p>
+        Procuramos utilizar as informações apenas
+        para finalidades relacionadas com o pedido
+        apresentado ou com o funcionamento do site.
+    </p>
 
-<h2>7. Direitos dos visitantes</h2>
+    <h2>4. Formulários e serviços de terceiros</h2>
 
-<p>Os visitantes podem entrar em contacto connosco para solicitar esclarecimentos sobre informações pessoais que nos tenham fornecido e apresentar pedidos relacionados com a sua utilização.</p>
+    <p>
+        Alguns formulários do Livre da Pobreza utilizam
+        o serviço <strong>Web3Forms</strong> para receber
+        e encaminhar mensagens submetidas pelos visitantes.
+    </p>
 
-<h2>8. Alterações</h2>
+    <p>
+        Quando envia um formulário, as informações
+        preenchidas são transmitidas ao serviço para
+        processamento e encaminhamento da mensagem.
+        O fornecedor poderá tratar determinados dados
+        técnicos de acordo com a sua própria política
+        de privacidade.
+    </p>
 
-<p>Esta política poderá ser atualizada para refletir alterações no funcionamento do site, nos serviços utilizados ou nas exigências legais aplicáveis.</p>
+    <p>
+        Recomendamos que consulte a política do fornecedor:
+    </p>
 
-<h2>9. Contacto</h2>
+    <p>
+        <a href="https://web3forms.com/privacy"
+           target="_blank"
+           rel="noopener noreferrer">
+            Política de Privacidade do Web3Forms
+        </a>
+    </p>
 
-<p>Para questões relacionadas com esta política, contacte-nos através do endereço de e-mail indicado na nossa página de contacto.</p>
+    <h2>5. Cookies e tecnologias semelhantes</h2>
 
-<p>
-<a href="contacto.html">Contactar o Livre da Pobreza</a>
-</p>
+    <p>
+        Cookies são pequenos ficheiros que podem ser
+        armazenados no dispositivo do visitante para
+        permitir determinadas funcionalidades e
+        melhorar a experiência de navegação.
+    </p>
 
-<p>
-<a href="index.html" class="voltar">← Voltar à página inicial</a>
-</p>
+    <p>
+        O site poderá utilizar cookies ou tecnologias
+        semelhantes através de serviços próprios
+        ou de fornecedores externos, quando aplicável.
+    </p>
+
+    <p>Essas tecnologias podem servir para:</p>
+
+    <ul>
+        <li>Melhorar a experiência de utilização.</li>
+        <li>Compreender como as páginas são utilizadas.</li>
+        <li>Medir o desempenho de conteúdos e serviços.</li>
+        <li>Permitir funcionalidades de publicidade, quando implementadas.</li>
+    </ul>
+
+    <p>
+        O visitante pode gerir ou limitar cookies através
+        das configurações do navegador. A desativação
+        de determinados cookies poderá afetar algumas
+        funcionalidades.
+    </p>
+
+    <h2>6. Publicidade e Google AdSense</h2>
+
+    <p>
+        O Livre da Pobreza poderá utilizar o
+        <strong>Google AdSense</strong> para apresentar
+        anúncios publicitários, caso o site seja aceite
+        no programa.
+    </p>
+
+    <p>
+        Quando esses serviços estiverem ativos,
+        a Google e os seus parceiros poderão utilizar
+        cookies, identificadores ou tecnologias
+        semelhantes para apresentar, personalizar
+        e medir anúncios, conforme as configurações
+        aplicáveis e as políticas dos respetivos serviços.
+    </p>
+
+    <p>
+        Para conhecer as práticas de privacidade
+        da Google, consulte:
+    </p>
+
+    <p>
+        <a href="https://policies.google.com/privacy"
+           target="_blank"
+           rel="noopener noreferrer">
+            Política de Privacidade da Google
+        </a>
+    </p>
+
+    <p>
+        Mais informações sobre publicidade e utilização
+        de dados:
+    </p>
+
+    <p>
+        <a href="https://policies.google.com/technologies/ads"
+           target="_blank"
+           rel="noopener noreferrer">
+            Como a Google utiliza informações em publicidade
+        </a>
+    </p>
+
+    <h2>7. Ligações de afiliados e parcerias</h2>
+
+    <p>
+        O nosso site poderá apresentar recomendações
+        de ferramentas, produtos e serviços de empresas
+        externas.
+    </p>
+
+    <p>
+        Algumas ligações poderão ser ligações de afiliados.
+        Isso significa que poderemos receber uma comissão
+        caso o visitante realize uma compra ou outra ação
+        elegível através dessas ligações, sem necessariamente
+        pagar um valor adicional.
+    </p>
+
+    <p>
+        Quando existirem relações comerciais ou ligações
+        de afiliados, procuraremos identificá-las de forma
+        clara.
+    </p>
+
+    <h2>8. Ligações para sites externos</h2>
+
+    <p>
+        O Livre da Pobreza poderá conter ligações para
+        páginas, plataformas e serviços de terceiros.
+    </p>
+
+    <p>
+        Não controlamos as políticas de privacidade,
+        práticas de segurança ou conteúdos desses sites.
+        Recomendamos que cada visitante consulte
+        as respetivas políticas antes de fornecer
+        informações pessoais.
+    </p>
+
+    <h2>9. Partilha de informações</h2>
+
+    <p>
+        Não comercializamos informações pessoais
+        fornecidas pelos visitantes.
+    </p>
+
+    <p>
+        Poderá existir transmissão de informações
+        a fornecedores tecnológicos necessários
+        para o funcionamento dos formulários ou
+        de outras funcionalidades utilizadas no site.
+    </p>
+
+    <p>
+        Também poderemos divulgar informações quando
+        tal for exigido por lei ou necessário para
+        proteger direitos, segurança e prevenir
+        utilizações fraudulentas.
+    </p>
+
+    <h2>10. Conservação e segurança dos dados</h2>
+
+    <p>
+        Procuramos adotar medidas razoáveis para proteger
+        as informações recebidas contra acesso,
+        utilização ou divulgação não autorizados.
+    </p>
+
+    <p>
+        As informações serão conservadas pelo período
+        necessário para responder aos pedidos,
+        cumprir obrigações aplicáveis ou resolver
+        questões relacionadas com os serviços.
+    </p>
+
+    <p>
+        No entanto, nenhum sistema de transmissão
+        ou armazenamento eletrónico pode garantir
+        segurança absoluta.
+    </p>
+
+    <h2>11. Direitos e pedidos dos visitantes</h2>
+
+    <p>
+        Dependendo da legislação aplicável, os visitantes
+        poderão solicitar informações sobre os dados
+        pessoais que forneceram, pedir a sua correção
+        ou apresentar pedidos relacionados com a sua
+        eliminação ou utilização.
+    </p>
+
+    <p>
+        Para apresentar um pedido, entre em contacto
+        connosco através do e-mail indicado nesta política.
+    </p>
+
+    <h2>12. Privacidade de menores</h2>
+
+    <p>
+        O nosso site não é direcionado especificamente
+        a crianças e não procuramos recolher
+        intencionalmente informações pessoais de menores
+        sem a autorização exigida pela legislação aplicável.
+    </p>
+
+    <h2>13. Alterações a esta política</h2>
+
+    <p>
+        Esta Política de Privacidade poderá ser atualizada
+        para refletir alterações no funcionamento do site,
+        nos serviços utilizados ou nas exigências legais.
+    </p>
+
+    <p>
+        A data apresentada no início desta página
+        identifica a última atualização publicada.
+    </p>
+
+    <h2>14. Contacto</h2>
+
+    <div class="contacto">
+
+        <p>
+            Se tiver dúvidas, pedidos ou preocupações
+            relacionados com esta Política de Privacidade,
+            pode contactar o Livre da Pobreza.
+        </p>
+
+        <p>
+            <strong>E-mail:</strong>
+            <a href="mailto:pauloluisantoniom@gmail.com">
+                pauloluisantoniom@gmail.com
+            </a>
+        </p>
+
+        <a class="botao" href="contacto.html">
+            Aceder à página de contacto
+        </a>
+
+    </div>
+
+    <a class="voltar" href="index.html">
+        ← Voltar à página inicial
+    </a>
+
+</div>
 
 </main>
 
 <footer>
-© 2026 Livre da Pobreza. Todos os direitos reservados.
+
+    <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="anuncie.html">Anuncie</a>
+    </div>
+
+    <p>
+        © 2026 Livre da Pobreza. Todos os direitos reservados.
+    </p>
+
+    <p>
+        Informação, conhecimento e oportunidades.
+    </p>
+
 </footer>
 
 </body>
