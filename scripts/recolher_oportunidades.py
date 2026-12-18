@@ -93,10 +93,29 @@ def agora():
     return datetime.now(timezone.utc).isoformat()
 
 
-def obter_pagina(url, timeout=25):
-    resposta = sessao.get(url, timeout=timeout)
-    resposta.raise_for_status()
-    return resposta.text
+def obter_pagina(url, timeout=60):
+    ultimo_erro = None
+
+    for tentativa in range(3):
+        try:
+            resposta = sessao.get(
+                url,
+                timeout=(20, timeout)
+            )
+            resposta.raise_for_status()
+            return resposta.text
+
+        except requests.RequestException as erro:
+            ultimo_erro = erro
+
+            print(
+                f"Tentativa {tentativa + 1}/3 falhou: {url}"
+            )
+
+            if tentativa < 2:
+                time.sleep(5 * (tentativa + 1))
+
+    raise ultimo_erro
 
 
 def limpar_texto(html):
