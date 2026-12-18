@@ -1,9 +1,10 @@
 
-name: Monitorar oportunidades
+name: Monitorar oportunidades — Livre da Pobreza
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    # Todos os dias às 06h00 de Moçambique
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,7 @@ jobs:
   monitorar:
     name: Recolher oportunidades para revisão
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Obter repositório
@@ -30,616 +31,82 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependências
-        run: pip install requests beautifulsoup4
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
 
-      - name: Recolher e organizar oportunidades
+      - name: Verificar ficheiros
+        run: |
+          test -f scripts/recolher_oportunidades.py
+          test -f dados/pendentes.json || echo '{"ultima_atualizacao":null,"oportunidades":[]}' > dados/pendentes.json
+          python -m py_compile scripts/recolher_oportunidades.py
+
+      - name: Recolher oportunidades
+        run: python scripts/recolher_oportunidades.py
+
+      - name: Validar dados recolhidos
         run: |
           python - <<'PY'
           import json
-          import hashlib
-          import re
-          import sys
           from pathlib import Path
-          from datetime import datetime, timezone
-          from urllib.parse import urljoin, urlparse
 
-          import requests
-          from requests.adapters import HTTPAdapter
-          from urllib3.util.retry import Retry
-          from bs4 import BeautifulSoup
+          ficheiro = Path("dados/pendentes.json")
+          dados = json.loads(ficheiro.read_text(encoding="utf-8"))
 
-          ORIGEM = "https://www.juventude.mjd.gov.mz/oportunidades"
-          FONTE = "Portal da Juventude de Moçambique"
-          FICHEIRO = Path("dados/pendentes.json")
+          assert isinstance(dados.get("oportunidades"), list), \
+              "A lista de oportunidades não é válida."
 
-          AGORA = datetime.now(timezone.utc)
+          for item in dados["oportunidades"]:
+              assert isinstance(item, dict), \
+                  "Foi encontrado um registo inválido."
 
-          MESES = {
-              "janeiro": 1,
-              "fevereiro": 2,
-              "março": 3,
-              "marco": 3,
-              "abril": 4,
-              "maio": 5,
-              "junho": 6,
-              "julho": 7,
-              "agosto": 8,
-              "setembro": 9,
-              "outubro": 10,
-              "novembro": 11,
-              "dezembro": 12
-          }
+              assert item.get("url_original"), \
+                  "Oportunidade sem URL original."
 
-          sessao = requests.Session()
+              assert item.get("titulo"), \
+                  "Oportunidade sem título."
 
-          sessao.headers.update({
-              "User-Agent": "Mozilla/5.0 LivreDaPobreza/3.0"
-          })
-
-          retry = Retry(
-              total=4,
-              connect=4,
-              read=3,
-              backoff_factor=2,
-              status_forcelist=[429, 500, 502, 503, 504],
-              allowed_methods=["GET"],
-              respect_retry_after_header=True
-          )
-
-          sessao.mount(
-              "https://",
-              HTTPAdapter(max_retries=retry)
-          )
-
-          def obter(url):
-              resposta = sessao.get(
-                  url,
-                  timeout=(20, 40)
-              )
-
-              resposta.raise_for_status()
-
-              return BeautifulSoup(
-                  resposta.text,
-                  "html.parser"
-              )
-
-          def texto_limpo(valor):
-              return re.sub(
-                  r"\s+",
-                  " ",
-                  str(valor or "")
-              ).strip()
-
-          def link_valido(url):
-              try:
-                  p = urlparse(url)
-
-                  return (
-                      p.scheme == "https"
-                      and p.netloc == "www.juventude.mjd.gov.mz"
-                      and "/oportunidades/" in p.path
-                  )
-              except Exception:
-                  return False
-
-          def classificar(titulo, bloco, texto):
-              t = (titulo + " " + bloco).lower()
-              geral = (t + " " + texto[:2500].lower())
-
-              if (
-                  "readytowork" in geral
-                  or "curso" in t
-                  or "formação profissional" in geral
-                  or "formacao profissional" in geral
-              ):
-                  return "Formação"
-
-              if "estágio" in geral or "estagio" in geral:
-                  return "Estágio"
-
-              if (
-                  "african leadership academy" in geral
-                  or "programa de diploma" in geral
-                  or "bolsa de estudo" in geral
-                  or "bolsa de estudos" in geral
-              ):
-                  return "Bolsas e estudos"
-
-              if any(x in geral for x in [
-                  "financiamento",
-                  "linha de crédito",
-                  "linha de credito",
-                  "microcrédito",
-                  "microcredito"
-              ]):
-                  return "Financiamento"
-
-              if any(x in geral for x in [
-                  "emprego",
-                  "vaga de trabalho",
-                  "recrutamento"
-              ]):
-                  return "Emprego"
-
-              if "concurso" in geral:
-                  return "Concursos"
-
-              if "empreendedorismo" in geral or "startup" in geral:
-                  return "Empreendedorismo"
-
-              return "Por classificar"
-
-          def identificar_entidade(bloco, texto):
-              geral = (bloco + " " + texto[:3000]).lower()
-
-              entidades = [
-                  ("african leadership academy", "African Leadership Academy"),
-                  ("união africana", "União Africana"),
-                  ("uniao africana", "União Africana"),
-                  ("absa bank moçambique", "Absa Bank Moçambique"),
-                  ("absa bank mozambique", "Absa Bank Moçambique"),
-                  ("programa das nações unidas", "PNUD"),
-                  ("programa das nacoes unidas", "PNUD"),
-                  ("timbuktoo", "PNUD — timbuktoo"),
-                  ("p nud", "PNUD"),
-                  ("bci", "BCI")
-              ]
-
-              for termo, nome in entidades:
-                  if termo in geral:
-                      return nome
-
-              return "Por confirmar"
-
-          def identificar_local(bloco, texto):
-              geral = (bloco + " " + texto[:3000]).lower()
-
-              locais = [
-                  ("áfrica do sul", "África do Sul"),
-                  ("africa do sul", "África do Sul"),
-                  ("south africa", "África do Sul"),
-                  ("rooderpoort", "África do Sul"),
-                  ("ethiopia", "Etiópia"),
-                  ("etiópia", "Etiópia"),
-                  ("etiopia", "Etiópia"),
-                  ("moçambique", "Moçambique"),
-                  ("mocambique", "Moçambique"),
-                  ("mozambique", "Moçambique"),
-                  ("nacional", "Nacional"),
-                  ("africa", "África"),
-                  ("áfrica", "África")
-              ]
-
-              for termo, nome in locais:
-                  if termo in geral:
-                      return nome
-
-              return "Por confirmar"
-
-          def extrair_prazo(texto):
-              padrao = (
-                  r"(?:prazo|data\s+limite|candidaturas\s+até|"
-                  r"inscrições\s+até|inscricoes\s+ate)"
-                  r"\s*:?\s*"
-                  r"(\d{1,2}\s+de\s+"
-                  r"(?:janeiro|fevereiro|março|marco|abril|maio|"
-                  r"junho|julho|agosto|setembro|outubro|novembro|dezembro)"
-                  r"\s+de\s+\d{4})"
-              )
-
-              m = re.search(
-                  padrao,
-                  texto,
-                  re.IGNORECASE
-              )
-
-              if m:
-                  return texto_limpo(m.group(1))
-
-              return "Por confirmar"
-
-          def verificar_estado(texto, prazo):
-              t = texto.lower()
-
-              antigas = [
-                  "termina a 31 de dezembro de 2020",
-                  "terminou a 31 de dezembro de 2020",
-                  "terminou em 2020",
-                  "divulgação e colocação do crédito",
-                  "divulgacao e colocacao do credito"
-              ]
-
-              encerradas = [
-                  "candidaturas encerradas",
-                  "inscrições encerradas",
-                  "inscricoes encerradas",
-                  "prazo expirado",
-                  "candidaturas fechadas",
-                  "não aceita candidaturas",
-                  "nao aceita candidaturas"
-              ]
-
-              if any(x in t for x in antigas):
-                  return "suspensa_verificacao"
-
-              if any(x in t for x in encerradas):
-                  return "suspeita_expirada"
-
-              if prazo == "Por confirmar":
-                  return "prazo_a_confirmar"
-
-              m = re.search(
-                  r"(\d{1,2})\s+de\s+(\w+)\s+de\s+(\d{4})",
-                  prazo,
-                  re.IGNORECASE
-              )
-
-              if not m:
-                  return "prazo_a_confirmar"
-
-              dia = int(m.group(1))
-              mes_nome = m.group(2).lower()
-              ano = int(m.group(3))
-
-              if mes_nome not in MESES:
-                  return "prazo_a_confirmar"
-
-              try:
-                  limite = datetime(
-                      ano,
-                      MESES[mes_nome],
-                      dia,
-                      tzinfo=timezone.utc
-                  )
-              except ValueError:
-                  return "prazo_a_confirmar"
-
-              if limite.date() < AGORA.date():
-                  return "suspeita_expirada"
-
-              return "aguarda_revisao"
-
-          def carregar_anteriores():
-              if not FICHEIRO.exists():
-                  return []
-
-              try:
-                  dados = json.loads(
-                      FICHEIRO.read_text(encoding="utf-8")
-                  )
-
-                  lista = dados.get("oportunidades", [])
-
-                  if not isinstance(lista, list):
-                      raise ValueError(
-                          "A lista de oportunidades não é válida."
-                      )
-
-                  return lista
-
-              except Exception as erro:
-                  raise RuntimeError(
-                      "Não foi possível ler pendentes.json. "
-                      "O ficheiro original não será substituído. "
-                      + str(erro)
-                  )
-
-          anteriores_lista = carregar_anteriores()
-
-          anteriores = {}
-
-          for item in anteriores_lista:
-              if not isinstance(item, dict):
-                  continue
-
-              url = item.get("url_original")
-
-              if url:
-                  anteriores[url] = item
-
-          print("Registos anteriores:", len(anteriores))
-
-          # Localizar a secção de oportunidades abertas.
-
-          pagina = obter(ORIGEM)
-
-          cabecalhos = pagina.find_all(["h2", "h3"])
-
-          secao = next(
-              (
-                  h for h in cabecalhos
-                  if "em aberto" in h.get_text(
-                      " ",
-                      strip=True
-                  ).lower()
-              ),
-              None
-          )
-
-          if secao is None:
-              raise RuntimeError(
-                  "Não foi encontrada a secção 'Em Aberto'. "
-                  "Nenhum dado anterior será apagado."
-              )
-
-          links = []
-
-          for elemento in secao.find_all_next(
-              ["a", "h2", "h3"]
-          ):
-              if elemento.name in ["h2", "h3"]:
-                  break
-
-              destino = elemento.get("href", "")
-
-              url = urljoin(ORIGEM, destino)
-
-              if (
-                  link_valido(url)
-                  and url not in links
-              ):
-                  links.append(url)
-
-          if not links:
-              raise RuntimeError(
-                  "Nenhum link de oportunidade foi encontrado. "
-                  "O ficheiro anterior será preservado."
-              )
-
-          print("Links encontrados:", len(links))
-
-          atualizadas = []
-          erros = 0
-
-          for url in links:
-              try:
-                  detalhe = obter(url)
-
-                  texto = detalhe.get_text(
-                      "\n",
-                      strip=True
-                  )
-
-                  linhas = [
-                      texto_limpo(x)
-                      for x in texto.splitlines()
-                      if texto_limpo(x)
-                  ]
-
-                  h1 = detalhe.find("h1")
-
-                  titulo = (
-                      texto_limpo(h1.get_text(" ", strip=True))
-                      if h1 else ""
-                  )
-
-                  if not titulo:
-                      raise ValueError(
-                          "Título não encontrado."
-                      )
-
-                  indice = next(
-                      (
-                          i for i, linha in enumerate(linhas)
-                          if titulo.lower() in linha.lower()
-                      ),
-                      -1
-                  )
-
-                  if indice < 0:
-                      raise ValueError(
-                          "Bloco da oportunidade não encontrado."
-                      )
-
-                  inicio = max(0, indice - 1)
-
-                  fim = next(
-                      (
-                          i for i in range(
-                              indice + 1,
-                              len(linhas)
-                          )
-                          if re.match(
-                              r"(Prazo|Data limite)\s*:?",
-                              linhas[i],
-                              re.IGNORECASE
-                          )
-                      ),
-                      min(indice + 15, len(linhas) - 1)
-                  )
-
-                  bloco = "\n".join(
-                      linhas[inicio:fim + 2]
-                  )
-
-                  categoria = classificar(
-                      titulo,
-                      bloco,
-                      texto
-                  )
-
-                  nome = identificar_entidade(
-                      bloco,
-                      texto
-                  )
-
-                  localizacao = identificar_local(
-                      bloco,
-                      texto
-                  )
-
-                  data = extrair_prazo(bloco)
-
-                  situacao = verificar_estado(
-                      texto,
-                      data
-                  )
-
-                  identificador = hashlib.sha256(
-                      url.encode("utf-8")
-                  ).hexdigest()[:12]
-
-                  anterior = anteriores.get(url, {})
-
-                  # Preservar todos os campos manuais anteriores.
-                  item = dict(anterior)
-
-                  item.update({
-                      "id": identificador,
-                      "titulo": titulo,
-                      "categoria": categoria,
-                      "entidade": nome,
-                      "localizacao": localizacao,
-                      "prazo": data,
-                      "url_original": url,
-                      "fonte": FONTE,
-                      "capturado_em": AGORA.isoformat(),
-                      "status": situacao,
-                      "status_aprovacao": anterior.get(
-                          "status_aprovacao",
-                          "pendente"
-                      ),
-                      "texto_fonte": texto[:5000]
-                  })
-
-                  # Não apagar observações de revisão existentes.
-                  # A decisão humana nunca é substituída pela recolha.
-                  if "observacao_revisao" not in item:
-                      item["observacao_revisao"] = ""
-
-                  atualizadas.append(item)
-
-                  print(
-                      "OK:",
-                      titulo,
-                      "|",
-                      categoria,
-                      "|",
-                      nome,
-                      "|",
-                      localizacao,
-                      "|",
-                      data,
-                      "|",
-                      situacao,
-                      "| aprovação:",
-                      item["status_aprovacao"]
-                  )
-
-              except Exception as erro:
-                  erros += 1
-
-                  print(
-                      "ERRO:",
-                      url,
-                      str(erro)
-                  )
-
-                  # Se a recolha falhar, manter o registo anterior.
-                  if url in anteriores:
-                      atualizadas.append(
-                          anteriores[url]
-                      )
-
-          # Preservar oportunidades antigas que não apareceram
-          # na recolha atual, sem apagar decisões humanas.
-
-          urls_atualizadas = {
-              x.get("url_original")
-              for x in atualizadas
-          }
-
-          for url, item in anteriores.items():
-              if url not in urls_atualizadas:
-                  atualizadas.append(item)
-
-          # Evitar duplicados pelo endereço original.
-
-          unicas = {}
-
-          for item in atualizadas:
-              url = item.get("url_original")
-
-              if url:
-                  unicas[url] = item
-
-          atualizadas = list(unicas.values())
-
-          if not atualizadas:
-              raise RuntimeError(
-                  "Nenhuma oportunidade válida. "
-                  "O ficheiro original não será substituído."
-              )
-
-          dados = {
-              "ultima_atualizacao": AGORA.isoformat(),
-              "oportunidades": atualizadas
-          }
-
-          # Validar antes de escrever.
-          conteudo = json.dumps(
-              dados,
-              ensure_ascii=False,
-              indent=2
-          ) + "\n"
-
-          json.loads(conteudo)
-
-          FICHEIRO.parent.mkdir(
-              parents=True,
-              exist_ok=True
-          )
-
-          temporario = FICHEIRO.with_suffix(".tmp")
-
-          temporario.write_text(
-              conteudo,
-              encoding="utf-8"
-          )
-
-          temporario.replace(FICHEIRO)
-
-          print("--------------------------------")
-          print("RECOLHA CONCLUÍDA")
-          print("Oportunidades:", len(atualizadas))
-          print("Erros:", erros)
-          print("Aprovação automática: DESATIVADA")
-          print("Publicação automática: DESATIVADA")
-          print("--------------------------------")
+          print("JSON validado.")
+          print("Oportunidades:", len(dados["oportunidades"]))
+          PY
 
       - name: Criar proposta para revisão manual
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ github.token }}
           branch: automacao/novas-oportunidades
-          delete-branch: true
+          delete-branch: false
           add-paths: dados/pendentes.json
           commit-message: "Atualizar oportunidades para revisão"
           title: "Oportunidades recolhidas — revisão manual"
           body: |
-            ## Atualização automática de oportunidades
+            ## Atualização automática
 
-            A recolha foi realizada a partir do Portal da Juventude de Moçambique.
+            O sistema recolheu oportunidades de fontes externas.
 
-            ### Antes de aprovar, verificar:
-            - Título e entidade responsável.
-            - País e localização.
-            - Requisitos de candidatura.
-            - Prazo de inscrição.
-            - Link oficial de candidatura.
-            - Disponibilidade actual da oportunidade.
+            ### Categorias
+            - Emprego
+            - Trabalho remoto
+            - Bolsas e estudos
+            - Estágios
+            - Formação
+            - Concursos
+            - Empreendedorismo
+            - Financiamento
 
-            ### Política editorial
+            ### Verificação obrigatória
+            - Confirmar a entidade responsável.
+            - Confirmar o prazo.
+            - Confirmar a elegibilidade de candidatos moçambicanos.
+            - Confirmar o link de candidatura.
+            - Verificar se a oportunidade continua aberta.
+            - Confirmar a categoria.
 
+            ### Política de publicação
             - Nenhuma oportunidade é publicada automaticamente.
-            - As aprovações manuais existentes são preservadas.
-            - As observações de revisão são preservadas.
-            - Prazos incertos devem ser confirmados.
-            - Oportunidades contraditórias ficam suspensas.
-            - Apenas oportunidades aprovadas manualmente podem passar para a lista pública.
+            - Os registos ficam em dados/pendentes.json.
+            - A aprovação manual é obrigatória.
+            - A lista pública dados/oportunidades.json não é alterada.
 
-            **Este Pull Request atualiza apenas dados/pendentes.json.**
-            Não publica oportunidades no site.
           if-no-changes: ignore
           
