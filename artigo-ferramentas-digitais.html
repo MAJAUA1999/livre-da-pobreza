@@ -15,13 +15,20 @@
 
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-ferramentas-digitais.html">
 
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ferramentas Digitais Úteis para Iniciantes em Moçambique">
+<meta property="og:description" content="Descubra ferramentas digitais para estudar, trabalhar, criar conteúdos e desenvolver pequenos negócios.">
+<meta property="og:url" content="https://majaua1999.github.io/livre-da-pobreza/artigo-ferramentas-digitais.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85">
+
 <style>
 :root {
   --verde: #39c875;
   --verde-escuro: #168a45;
   --fundo: #080808;
+  --cartao: #151515;
+  --cartao-secundario: #101010;
   --texto: #f5f5f5;
-  --branco: #151515;
   --cinza: #b0b0b0;
   --borda: #292929;
 }
@@ -30,18 +37,26 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   background: var(--fundo);
   color: var(--texto);
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 header {
   background: #030303;
-  color: white;
-  padding: 20px 15px;
+  padding: 17px 15px;
   text-align: center;
   border-bottom: 2px solid var(--verde-escuro);
 }
@@ -53,53 +68,109 @@ header h1 {
 }
 
 header p {
-  margin: 5px 0 0;
-  font-size: 14px;
+  margin: 4px 0 0;
+  font-size: 13px;
   color: var(--cinza);
 }
 
 nav {
   background: #101010;
-  padding: 12px 10px;
+  padding: 11px 10px;
   text-align: center;
   border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 nav a {
   color: var(--texto);
   text-decoration: none;
   display: inline-block;
-  margin: 4px 8px;
-  font-size: 14px;
+  margin: 4px 10px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
-nav a:hover,
-footer a:hover {
+nav a:hover {
   color: var(--verde);
 }
 
+.hero {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.48)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85");
+  background-size: cover;
+  background-position: center;
+  padding: 45px 20px;
+}
+
+.hero-content {
+  max-width: 1000px;
+  width: 100%;
+  margin: auto;
+}
+
+.hero small {
+  color: var(--verde);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero h2 {
+  color: white;
+  font-size: 35px;
+  line-height: 1.25;
+  max-width: 700px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #e0e0e0;
+  max-width: 650px;
+  font-size: 16px;
+}
+
 main {
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 0 15px;
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 18px;
 }
 
 article {
-  background: var(--branco);
-  padding: 25px;
+  background: var(--cartao);
+  padding: 28px;
   border: 1px solid var(--borda);
-  border-radius: 10px;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 h2, h3 {
   color: var(--verde);
   line-height: 1.4;
+  margin-top: 32px;
+}
+
+h2 {
+  font-size: 23px;
+  border-left: 3px solid var(--verde);
+  padding-left: 12px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-top: 24px;
 }
 
 h1.titulo-artigo {
   font-size: 30px;
   line-height: 1.3;
   color: var(--verde);
+  margin-top: 5px;
 }
 
 .meta {
@@ -109,12 +180,28 @@ h1.titulo-artigo {
   padding-bottom: 15px;
 }
 
+.article-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 24px 0 8px;
+  border: 1px solid var(--borda);
+}
+
+.image-caption {
+  color: var(--cinza);
+  font-size: 12px;
+  text-align: center;
+  margin: 0 0 25px;
+}
+
 .destaque {
   background: #10251a;
   border-left: 4px solid var(--verde);
-  padding: 15px;
-  margin: 20px 0;
-  border-radius: 5px;
+  padding: 17px;
+  margin: 24px 0;
+  border-radius: 6px;
   color: #e5f5eb;
 }
 
@@ -123,37 +210,89 @@ article ul, article ol {
 }
 
 article li {
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 article a {
   color: var(--verde);
+  text-decoration: none;
 }
 
 article a:hover {
   text-decoration: underline;
 }
 
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin: 22px 0;
+}
+
+.tool-card {
+  background: var(--cartao-secundario);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+
+.tool-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--verde);
+}
+
+.tool-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+}
+
+.tool-card-content {
+  padding: 15px;
+}
+
+.tool-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.tool-card p {
+  color: var(--cinza);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.tool-link {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 13px;
+}
+
 .fontes {
-  background: #101010;
+  background: var(--cartao-secundario);
   border: 1px solid var(--borda);
   padding: 18px;
   border-radius: 8px;
-  margin-top: 25px;
+  margin-top: 30px;
 }
 
-.fontes a {
-  color: var(--verde);
-  text-decoration: none;
+.fontes h2 {
+  margin-top: 0;
 }
 
-.fontes a:hover {
-  text-decoration: underline;
+.article-navigation {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--borda);
+  margin-top: 30px;
+  padding-top: 20px;
 }
 
+.article-navigation a,
 .voltar {
-  display: inline-block;
-  margin-top: 20px;
   color: var(--verde);
   font-weight: bold;
   text-decoration: none;
@@ -163,30 +302,92 @@ footer {
   background: #030303;
   color: var(--cinza);
   text-align: center;
-  padding: 25px 15px;
-  margin-top: 30px;
-  font-size: 14px;
+  padding: 30px 15px;
+  margin-top: 35px;
+  font-size: 13px;
   border-top: 1px solid var(--borda);
 }
 
 footer strong {
   color: var(--verde);
+  font-size: 18px;
 }
 
 footer a {
   color: var(--texto);
   text-decoration: none;
-  margin: 5px 8px;
+  margin: 5px 9px;
   display: inline-block;
 }
 
-@media (max-width: 600px) {
+footer a:hover {
+  color: var(--verde);
+}
+
+.copyright {
+  border-top: 1px solid var(--borda);
+  padding-top: 15px;
+  margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 14px 10px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  nav {
+    padding: 8px 4px;
+  }
+
+  nav a {
+    margin: 4px 6px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 270px;
+    padding: 30px 18px;
+  }
+
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  main {
+    margin: 20px auto;
+    padding: 0 10px;
+  }
+
   article {
     padding: 18px;
   }
 
   h1.titulo-artigo {
     font-size: 25px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .article-image {
+    height: 220px;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-card img {
+    height: 190px;
   }
 }
 </style>
@@ -206,7 +407,7 @@ footer a {
     "name": "Livre da Pobreza"
   },
   "datePublished": "2026-12-16",
-  "dateModified": "2026-12-16",
+  "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://majaua1999.github.io/livre-da-pobreza/artigo-ferramentas-digitais.html"
 }
 </script>
@@ -215,23 +416,48 @@ footer a {
 <body>
 
 <header>
-  <h1>Livre da Pobreza</h1>
+  <h1>LIVRE DA POBREZA</h1>
   <p>A informação que inspira oportunidades.</p>
 </header>
 
 <nav>
   <a href="index.html">Início</a>
+  <a href="oportunidades.html">Oportunidades</a>
   <a href="sobre.html">Sobre Nós</a>
   <a href="contacto.html">Contacto</a>
 </nav>
 
+<section class="hero">
+  <div class="hero-content">
+    <small>Tecnologia e oportunidades digitais</small>
+    <h2>Ferramentas digitais para aprender, trabalhar e crescer</h2>
+    <p>
+      Descubra aplicações e plataformas que podem ajudar a desenvolver competências,
+      organizar pequenos negócios e aproveitar oportunidades digitais.
+    </p>
+  </div>
+</section>
+
 <main>
 <article>
 
-<h1 class="titulo-artigo">Ferramentas Digitais Úteis para Iniciantes em Moçambique</h1>
+<h1 class="titulo-artigo">
+Ferramentas Digitais Úteis para Iniciantes em Moçambique
+</h1>
 
 <p class="meta">
-  Tecnologia e Oportunidades Digitais | Guia prático
+Tecnologia e Oportunidades Digitais | Guia prático
+</p>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85"
+  alt="Pessoa a utilizar ferramentas digitais num computador"
+  loading="lazy"
+>
+
+<p class="image-caption">
+A tecnologia oferece ferramentas que podem facilitar o estudo, o trabalho e os negócios.
 </p>
 
 <p>
@@ -269,19 +495,77 @@ Ferramentas digitais são aplicações, plataformas e serviços tecnológicos qu
   <li>Desenvolver atividades comerciais.</li>
 </ul>
 
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85"
+  alt="Planeamento e utilização de ferramentas digitais no trabalho"
+  loading="lazy"
+>
+
 <h2>2. Ferramentas de inteligência artificial</h2>
 
 <p>
 A inteligência artificial pode ajudar a escrever textos, organizar ideias, explicar assuntos, preparar planos e realizar outras tarefas. Contudo, os resultados precisam de ser verificados antes de serem utilizados.
 </p>
 
-<h3>ChatGPT</h3>
+<div class="tool-grid">
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=85"
+      alt="Tecnologia de inteligência artificial"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>ChatGPT</h3>
+      <p>
+        Ajuda a estudar, escrever textos, organizar ideias e desenvolver planos para projetos.
+      </p>
+      <a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+        Visitar ChatGPT →
+      </a>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85"
+      alt="Robótica e tecnologia inteligente"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>Google Gemini</h3>
+      <p>
+        Assistente digital para pesquisa, explicação de assuntos e organização de ideias.
+      </p>
+      <a class="tool-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">
+        Visitar Gemini →
+      </a>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=85"
+      alt="Equipa a trabalhar com tecnologia"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>Microsoft Copilot</h3>
+      <p>
+        Apoia a pesquisa, a escrita, a aprendizagem e a organização de tarefas.
+      </p>
+      <a class="tool-link" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">
+        Visitar Copilot →
+      </a>
+    </div>
+  </div>
+
+</div>
 
 <p>
-O <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> pode ajudar a compreender assuntos, preparar textos, estudar, criar ideias para pequenos negócios e organizar tarefas.
+Um iniciante pode utilizar estas ferramentas para:
 </p>
-
-<p>Um iniciante pode utilizá-lo para:</p>
 
 <ul>
   <li>Preparar um plano simples de negócio.</li>
@@ -295,27 +579,14 @@ O <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatG
 É importante fornecer instruções claras e verificar informações importantes, especialmente quando envolvem dinheiro, legislação, saúde ou decisões profissionais.
 </p>
 
-<h3>Google Gemini</h3>
-
-<p>
-O <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a> é um assistente de inteligência artificial que pode ajudar na pesquisa, explicação de assuntos, escrita e organização de ideias.
-</p>
-
-<p>
-Pode ser utilizado como apoio aos estudos e ao trabalho. Tal como acontece com outras ferramentas de IA, nem todas as respostas estão necessariamente corretas.
-</p>
-
-<h3>Microsoft Copilot</h3>
-
-<p>
-O <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Copilot</a> é um assistente digital que pode apoiar a pesquisa, a escrita, a aprendizagem e a organização de tarefas.
-</p>
-
-<p>
-Pode ajudar a preparar rascunhos de documentos, resumir informações e desenvolver ideias. Antes de utilizar qualquer resultado, confirme os dados e adapte o conteúdo à sua necessidade.
-</p>
-
 <h2>3. Ferramentas para criar cartazes e conteúdos</h2>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1100&q=85"
+  alt="Criação de conteúdos digitais num computador"
+  loading="lazy"
+>
 
 <h3>Canva</h3>
 
@@ -323,7 +594,43 @@ Pode ajudar a preparar rascunhos de documentos, resumir informações e desenvol
 O <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a> permite criar cartazes, convites, apresentações, publicações para redes sociais e outros materiais gráficos.
 </p>
 
-<p>É útil para:</p>
+<div class="tool-grid">
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=85"
+      alt="Design gráfico e criação visual"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>Design e publicidade</h3>
+      <p>
+        Crie cartazes para divulgar produtos, serviços e pequenos negócios.
+      </p>
+      <a class="tool-link" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">
+        Experimentar Canva →
+      </a>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=85"
+      alt="Produção e edição de vídeos"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>CapCut</h3>
+      <p>
+        Edite vídeos, adicione legendas e prepare conteúdos para as redes sociais.
+      </p>
+      <a class="tool-link" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">
+        Experimentar CapCut →
+      </a>
+    </div>
+  </div>
+</div>
+
+<p>O Canva é útil para:</p>
 
 <ul>
   <li>Preparar publicidade para pequenos negócios.</li>
@@ -348,6 +655,13 @@ Pode ser útil para apresentar produtos, divulgar serviços e produzir vídeos e
 </p>
 
 <h2>4. Ferramentas para documentos e produtividade</h2>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85"
+  alt="Computador utilizado para produtividade e trabalho digital"
+  loading="lazy"
+>
 
 <h3>Google Docs</h3>
 
@@ -382,6 +696,13 @@ A capacidade de armazenamento e algumas funcionalidades dependem do plano dispon
 </p>
 
 <h2>5. Ferramentas de comunicação e divulgação</h2>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85"
+  alt="Comunicação digital através de dispositivos tecnológicos"
+  loading="lazy"
+>
 
 <h3>WhatsApp Business</h3>
 
@@ -419,7 +740,44 @@ O <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
 Pode ser especialmente útil para atividades que beneficiam de uma boa apresentação visual, como roupa, alimentação, artesanato e decoração.
 </p>
 
+<div class="tool-grid">
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=85"
+      alt="Redes sociais e comunicação digital"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>Facebook</h3>
+      <p>Divulgue produtos, serviços e atividades comerciais.</p>
+      <a class="tool-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Visitar Facebook →</a>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=800&q=85"
+      alt="Conteúdos e redes sociais"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>Instagram</h3>
+      <p>Apresente produtos e trabalhos através de fotografias e vídeos.</p>
+      <a class="tool-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Visitar Instagram →</a>
+    </div>
+  </div>
+
+</div>
+
 <h2>6. Ferramentas para aprender e desenvolver competências</h2>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1100&q=85"
+  alt="Estudantes a desenvolver conhecimentos"
+  loading="lazy"
+>
 
 <h3>YouTube</h3>
 
@@ -447,6 +805,36 @@ O <a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener nore
 O <a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Coursera</a> disponibiliza cursos e programas de aprendizagem de diferentes instituições. Algumas opções podem ser estudadas gratuitamente, enquanto certificados e outros recursos podem exigir pagamento.
 </p>
 
+<div class="tool-grid">
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=85"
+      alt="Livros e aprendizagem"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>YouTube</h3>
+      <p>Aprenda através de vídeos educativos e tutoriais.</p>
+      <a class="tool-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Aprender no YouTube →</a>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=85"
+      alt="Estudo e formação profissional"
+      loading="lazy"
+    >
+    <div class="tool-card-content">
+      <h3>Coursera</h3>
+      <p>Explore cursos e programas de formação.</p>
+      <a class="tool-link" href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Explorar cursos →</a>
+    </div>
+  </div>
+
+</div>
+
 <h2>7. Como escolher as ferramentas certas</h2>
 
 <p>
@@ -466,6 +854,13 @@ Não é necessário instalar dezenas de aplicações. Escolha ferramentas que re
 <div class="destaque">
 <strong>Dica:</strong> comece com duas ou três ferramentas. Aprenda a utilizá-las bem antes de procurar outras aplicações.
 </div>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1100&q=85"
+  alt="Pessoas a trabalhar em equipa utilizando tecnologia"
+  loading="lazy"
+>
 
 <h2>8. Como utilizar ferramentas digitais para criar oportunidades</h2>
 
@@ -488,7 +883,18 @@ As ferramentas digitais podem ajudar a desenvolver atividades profissionais e co
 Antes de oferecer um serviço, desenvolva as suas competências, prepare exemplos do seu trabalho e explique claramente o que pode entregar ao cliente.
 </p>
 
+<div class="destaque">
+<strong>Exemplo prático:</strong> uma pessoa que aprende a utilizar o Canva pode preparar cartazes para uma mercearia, salão de beleza ou pequeno restaurante. O serviço deve ser combinado claramente com o cliente, incluindo preço, prazo e resultado esperado.
+</div>
+
 <h2>9. Cuidados de segurança ao utilizar ferramentas digitais</h2>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1100&q=85"
+  alt="Segurança e proteção de informações digitais"
+  loading="lazy"
+>
 
 <p>
 A utilização da internet também envolve riscos. Proteger os seus dados e os seus dispositivos é essencial.
@@ -569,44 +975,61 @@ Comece com uma ferramenta, pratique regularmente e transforme o conhecimento adq
 </p>
 
 <div class="fontes">
-<h3>Fontes e ferramentas oficiais</h3>
+
+<h2>Fontes e ferramentas oficiais</h2>
+
 <p>
 Consulte os seguintes serviços para conhecer melhor as plataformas apresentadas neste artigo:
 </p>
+
 <ul>
-<li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a></li>
-<li><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a></li>
-<li><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a></li>
-<li><a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a></li>
-<li><a href="https://workspace.google.com/" target="_blank" rel="noopener noreferrer">Google Workspace</a></li>
-<li><a href="https://www.whatsapp.com/business/" target="_blank" rel="noopener noreferrer">WhatsApp Business</a></li>
-<li><a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Skillshop</a></li>
-<li><a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Coursera</a></li>
+  <li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a></li>
+  <li><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a></li>
+  <li><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a></li>
+  <li><a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a></li>
+  <li><a href="https://workspace.google.com/" target="_blank" rel="noopener noreferrer">Google Workspace</a></li>
+  <li><a href="https://www.whatsapp.com/business/" target="_blank" rel="noopener noreferrer">WhatsApp Business</a></li>
+  <li><a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Skillshop</a></li>
+  <li><a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Coursera</a></li>
 </ul>
+
 </div>
 
 <p class="meta">
 Publicado por: Equipa Livre da Pobreza<br>
 Categoria: Tecnologia e Oportunidades Digitais<br>
-Última atualização: 16 de dezembro de 2026
+Última atualização: 18 de dezembro de 2026
 </p>
 
-<a class="voltar" href="index.html">← Voltar à página inicial</a>
+<div class="article-navigation">
+  <a href="index.html">← Voltar à página inicial</a>
+  <a href="oportunidades.html">Ver oportunidades →</a>
+</div>
 
 </article>
 </main>
 
 <footer>
-  <strong>Livre da Pobreza</strong>
+  <strong>LIVRE DA POBREZA</strong>
+
   <p>A informação que inspira oportunidades.</p>
-  <p>
+
+  <div>
     <a href="index.html">Início</a>
     <a href="sobre.html">Sobre Nós</a>
+    <a href="oportunidades.html">Oportunidades</a>
+    <a href="servicos.html">Serviços</a>
     <a href="contacto.html">Contacto</a>
     <a href="privacidade.html">Privacidade</a>
+  </div>
+
+  <p class="copyright">
+    © 2026 Livre da Pobreza. Todos os direitos reservados.
   </p>
-  <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
-  <p>Conteúdo educativo. As oportunidades dependem das competências e condições de cada pessoa.</p>
+
+  <p>
+    Conteúdo educativo. As oportunidades dependem das competências e condições de cada pessoa.
+  </p>
 </footer>
 
 </body>
