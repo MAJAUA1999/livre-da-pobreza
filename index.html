@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique. Descubra oportunidades de emprego, bolsas, estágios, notícias e serviços digitais.">
+<meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique. Descubra oportunidades de emprego, bolsas, estágios e serviços digitais.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/">
 <title>Livre da Pobreza — Aprenda, Empreenda e Evolua</title>
@@ -15,10 +15,11 @@
 :root{
  --fundo:#080808;
  --cartao:#151515;
- --cartao2:#1d1d1d;
+ --cartao2:#202020;
  --verde:#39c875;
+ --verde2:#1e9d58;
  --texto:#f5f5f5;
- --cinza:#b0b0b0;
+ --cinza:#b5b5b5;
  --borda:#292929;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,97 +31,169 @@ body{
  line-height:1.7;
 }
 a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
 header{
- background:#050505;
+ background:rgba(5,5,5,.97);
  position:sticky;
  top:0;
- z-index:10;
+ z-index:100;
  border-bottom:1px solid var(--borda);
+ backdrop-filter:blur(12px);
 }
 .topo{
- max-width:1150px;
+ max-width:1200px;
  margin:auto;
- padding:15px 20px;
+ padding:13px 20px;
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:15px;
+ gap:20px;
 }
 .logo{
  color:var(--verde);
- font-size:21px;
- font-weight:800;
+ font-size:23px;
+ font-weight:900;
  letter-spacing:.5px;
+ white-space:nowrap;
 }
-nav{display:flex;gap:15px;flex-wrap:wrap}
+nav{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ align-items:center;
+}
 nav a{
  font-size:13px;
- font-weight:600;
+ font-weight:700;
  color:#ddd;
+ transition:.2s;
 }
 nav a:hover{color:var(--verde)}
 .hero{
- background:linear-gradient(135deg,#000,#151515,#092b1b);
- color:white;
- padding:75px 20px;
- text-align:center;
+ position:relative;
+ min-height:470px;
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.72),rgba(0,0,0,.35)),
+ url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85")
+ center/cover no-repeat;
  border-bottom:1px solid var(--borda);
 }
-.hero-conteudo{max-width:800px;margin:auto}
-.hero h1{
- font-size:clamp(30px,5vw,46px);
- line-height:1.2;
+.hero-conteudo{
+ max-width:1200px;
+ width:100%;
+ margin:auto;
+ padding:75px 25px;
+}
+.hero-texto{max-width:680px}
+.hero-etiqueta{
+ display:inline-block;
+ color:var(--verde);
+ border:1px solid rgba(57,200,117,.5);
+ background:rgba(10,30,18,.7);
+ padding:6px 13px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:800;
  margin-bottom:18px;
+}
+.hero h1{
+ font-size:clamp(34px,5vw,58px);
+ line-height:1.13;
+ margin-bottom:20px;
+ font-weight:900;
 }
 .hero p{
  font-size:17px;
- max-width:650px;
- margin:0 auto 25px;
- color:#c5c5c5;
+ max-width:620px;
+ margin-bottom:28px;
+ color:#ddd;
 }
 .botao{
  display:inline-block;
  background:var(--verde);
  color:#06150c;
- padding:12px 24px;
+ padding:13px 24px;
  border-radius:7px;
- font-weight:800;
+ font-weight:900;
+ transition:.2s;
 }
-.botao:hover{background:#58df91}
+.botao:hover{
+ background:#58df91;
+ transform:translateY(-2px);
+}
 .container{
- max-width:1150px;
+ max-width:1200px;
  margin:auto;
- padding:45px 20px;
+ padding:55px 20px;
 }
 .titulo{
- text-align:center;
  margin-bottom:28px;
 }
-.titulo h2{font-size:28px;color:white}
-.titulo p{color:var(--cinza);margin-top:5px}
+.titulo h2{
+ font-size:29px;
+ color:white;
+ line-height:1.3;
+}
+.titulo p{
+ color:var(--cinza);
+ margin-top:7px;
+}
+.titulo-centro{text-align:center}
+.linha-titulo{
+ width:55px;
+ height:4px;
+ background:var(--verde);
+ border-radius:5px;
+ margin-top:12px;
+}
+.titulo-centro .linha-titulo{margin:12px auto 0}
 .categorias{
  display:grid;
  grid-template-columns:repeat(4,1fr);
- gap:15px;
+ gap:18px;
 }
 .categoria{
- background:var(--cartao);
+ position:relative;
+ min-height:190px;
+ overflow:hidden;
+ border-radius:12px;
  border:1px solid var(--borda);
- padding:20px;
- border-radius:10px;
- text-align:center;
- transition:.2s;
+ background:var(--cartao);
+ display:flex;
+ align-items:flex-end;
+ transition:.25s;
+}
+.categoria img{
+ position:absolute;
+ inset:0;
+ height:100%;
+ transition:transform .4s;
+}
+.categoria:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,rgba(0,0,0,.95),rgba(0,0,0,.05));
 }
 .categoria:hover{
  border-color:var(--verde);
- transform:translateY(-3px);
+ transform:translateY(-4px);
 }
-.categoria .emoji{font-size:30px}
-.categoria h3{font-size:16px;margin-top:8px}
+.categoria:hover img{transform:scale(1.07)}
+.categoria h3{
+ position:relative;
+ z-index:1;
+ padding:18px;
+ font-size:17px;
+ color:white;
+}
 .artigos{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:20px;
+ gap:22px;
 }
 .artigo{
  background:var(--cartao);
@@ -129,37 +202,47 @@ nav a:hover{color:var(--verde)}
  overflow:hidden;
  display:flex;
  flex-direction:column;
- transition:.2s;
+ transition:.25s;
 }
 .artigo:hover{
- border-color:#287b4a;
- transform:translateY(-3px);
+ border-color:var(--verde2);
+ transform:translateY(-4px);
 }
-.imagem{
- min-height:115px;
- display:flex;
- justify-content:center;
- align-items:center;
+.artigo-imagem{
+ height:210px;
+ overflow:hidden;
  background:#202020;
- font-size:48px;
+}
+.artigo-imagem img{
+ height:100%;
+ transition:transform .4s;
+}
+.artigo:hover .artigo-imagem img{
+ transform:scale(1.06);
 }
 .conteudo{
- padding:20px;
+ padding:19px;
  flex:1;
  display:flex;
  flex-direction:column;
 }
 .etiqueta{
  color:var(--verde);
- font-size:12px;
- font-weight:800;
+ font-size:11px;
+ font-weight:900;
  text-transform:uppercase;
+ letter-spacing:.5px;
 }
-.artigo h3{font-size:18px;margin:8px 0;color:white}
+.artigo h3{
+ font-size:18px;
+ line-height:1.4;
+ margin:9px 0;
+ color:white;
+}
 .artigo p{
  font-size:14px;
  color:var(--cinza);
- margin-bottom:15px;
+ margin-bottom:16px;
 }
 .ler{
  color:var(--verde);
@@ -167,156 +250,6 @@ nav a:hover{color:var(--verde)}
  margin-top:auto;
 }
 .ler:hover{text-decoration:underline}
-
-/* SECÇÃO DE OPORTUNIDADES */
-.oportunidades-destaque{
- background:linear-gradient(135deg,#10291b,#151515);
- border:1px solid #245438;
- border-radius:13px;
- padding:30px;
-}
-.oportunidades-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:15px;
- margin:22px 0;
-}
-.oportunidade-card{
- background:#151515;
- border:1px solid var(--borda);
- border-radius:10px;
- padding:20px;
- text-align:center;
- transition:.2s;
-}
-.oportunidade-card:hover{
- border-color:var(--verde);
- transform:translateY(-3px);
-}
-.oportunidade-card .emoji{
- font-size:30px;
- margin-bottom:8px;
-}
-.oportunidade-card h3{
- font-size:17px;
- color:var(--verde);
-}
-.oportunidade-card p{
- color:var(--cinza);
- font-size:13px;
- margin-top:5px;
-}
-.oportunidades-botao{
- text-align:center;
- margin-top:22px;
-}
-
-/* SECÇÃO PARA EMPRESAS E SERVIÇOS */
-.empresas-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:20px;
-}
-.empresa-card{
- background:var(--cartao);
- border:1px solid var(--borda);
- border-radius:12px;
- padding:28px;
- transition:.2s;
- display:flex;
- flex-direction:column;
-}
-.empresa-card:hover{
- border-color:var(--verde);
- transform:translateY(-3px);
-}
-.empresa-emoji{
- font-size:38px;
- margin-bottom:12px;
-}
-.empresa-card h3{
- font-size:21px;
- color:white;
- margin-bottom:10px;
-}
-.empresa-card p{
- color:var(--cinza);
- font-size:14px;
- margin-bottom:20px;
-}
-.empresa-botao{
- display:inline-block;
- background:var(--verde);
- color:#06150c;
- padding:11px 19px;
- border-radius:7px;
- font-weight:800;
- text-align:center;
- margin-top:auto;
-}
-.empresa-botao:hover{background:#58df91}
-.empresas-nota{
- color:var(--cinza);
- font-size:13px;
- text-align:center;
- margin-top:18px;
-}
-.destaque{
- background:linear-gradient(135deg,#151515,#202020);
- border:1px solid var(--borda);
- border-radius:12px;
- padding:35px 20px;
- text-align:center;
-}
-.destaque h2{color:var(--verde);margin-bottom:8px}
-.destaque p{color:var(--cinza)}
-footer{
- background:#030303;
- border-top:1px solid var(--borda);
- color:white;
- padding:35px 20px;
- text-align:center;
-}
-footer h2{color:var(--verde)}
-footer p{
- font-size:13px;
- color:#aaa;
- margin:8px 0;
-}
-.rodape-links{
- display:flex;
- justify-content:center;
- gap:15px;
- flex-wrap:wrap;
- margin:15px 0;
-}
-.rodape-links a{font-size:13px;color:#ddd}
-.rodape-links a:hover{color:var(--verde)}
-a:focus-visible{
- outline:2px solid var(--verde);
- outline-offset:4px;
-}
-@media(max-width:800px){
- .categorias{grid-template-columns:repeat(2,1fr)}
- .artigos{grid-template-columns:repeat(2,1fr)}
- .oportunidades-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:560px){
- .topo{flex-direction:column;padding:12px}
- nav{justify-content:center;gap:11px}
- nav a{font-size:12px}
- .hero{padding:55px 18px}
- .hero p{font-size:15px}
- .container{padding:35px 15px}
- .artigos{grid-template-columns:1fr}
- .categorias{grid-template-columns:repeat(2,1fr)}
- .empresas-grid{grid-template-columns:1fr}
- .oportunidades-grid{grid-template-columns:repeat(2,1fr)}
- .empresa-card{padding:23px}
- .categoria{padding:15px 8px}
- .titulo h2{font-size:24px}
- .oportunidades-destaque{padding:20px 14px}
-}
 </style>
 </head>
 
@@ -341,9 +274,12 @@ a:focus-visible{
 
 <section class="hero">
  <div class="hero-conteudo">
-  <h1>Aprenda hoje. Construa o seu futuro amanhã.</h1>
-  <p>Descubra conhecimentos, ferramentas e oportunidades para melhorar a sua vida financeira, desenvolver ideias e construir o seu próprio caminho.</p>
-  <a class="botao" href="#artigos">Explorar artigos</a>
+  <div class="hero-texto">
+   <span class="hero-etiqueta">CONHECIMENTO • OPORTUNIDADES • FUTURO</span>
+   <h1>Aprenda hoje. Construa o seu futuro amanhã.</h1>
+   <p>Descubra conhecimentos, ferramentas e oportunidades para melhorar a sua vida financeira, desenvolver ideias e construir o seu próprio caminho.</p>
+   <a class="botao" href="#artigos">Explorar artigos</a>
+  </div>
  </div>
 </section>
 
@@ -353,72 +289,132 @@ a:focus-visible{
  <div class="titulo">
   <h2>Explore as nossas categorias</h2>
   <p>Conhecimento prático para transformar ideias em oportunidades.</p>
+  <div class="linha-titulo"></div>
  </div>
 
  <div class="categorias">
+
   <a class="categoria" href="artigo-ganhar-dinheiro.html">
-   <div class="emoji">💻</div>
+   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Trabalho online com computador" loading="lazy">
    <h3>Ganhar dinheiro online</h3>
   </a>
+
   <a class="categoria" href="artigo-inteligencia-artificial.html">
-   <div class="emoji">🤖</div>
+   <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80" alt="Tecnologia e inteligência artificial" loading="lazy">
    <h3>Inteligência Artificial</h3>
   </a>
+
   <a class="categoria" href="artigo-pequeno-negocio.html">
-   <div class="emoji">📈</div>
+   <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=80" alt="Empreendedores numa reunião" loading="lazy">
    <h3>Empreendedorismo</h3>
   </a>
+
   <a class="categoria" href="artigo-educacao-financeira.html">
-   <div class="emoji">💰</div>
+   <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Planeamento financeiro" loading="lazy">
    <h3>Educação financeira</h3>
   </a>
+
  </div>
 </section>
 
-<!-- OPORTUNIDADES -->
 <section class="container" id="oportunidades">
- <div class="oportunidades-destaque">
-  <div class="titulo">
-   <h2>Descubra novas oportunidades</h2>
-   <p>Procure oportunidades que podem ajudar a construir o seu futuro.</p>
-  </div>
+ <div class="titulo titulo-centro">
+  <h2>Descubra novas oportunidades</h2>
+  <p>Procure oportunidades que podem ajudar a construir o seu futuro.</p>
+  <div class="linha-titulo"></div>
+ </div>
 
+ <style>
+ .oportunidades-destaque{
+  background:linear-gradient(135deg,#10291b,#151515);
+  border:1px solid #245438;
+  border-radius:14px;
+  padding:30px;
+ }
+ .oportunidades-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+ }
+ .oportunidade-card{
+  background:#151515;
+  border:1px solid var(--borda);
+  border-radius:11px;
+  overflow:hidden;
+  transition:.25s;
+ }
+ .oportunidade-card:hover{
+  border-color:var(--verde);
+  transform:translateY(-4px);
+ }
+ .oportunidade-card img{
+  height:145px;
+ }
+ .oportunidade-info{padding:15px}
+ .oportunidade-card h3{
+  font-size:17px;
+  color:var(--verde);
+ }
+ .oportunidade-card p{
+  color:var(--cinza);
+  font-size:13px;
+  margin-top:4px;
+ }
+ .oportunidades-botao{
+  text-align:center;
+  margin-top:25px;
+ }
+ </style>
+
+ <div class="oportunidades-destaque">
   <div class="oportunidades-grid">
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <div class="emoji">💼</div>
-    <h3>Empregos</h3>
-    <p>Descubra oportunidades de trabalho.</p>
+    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80" alt="Pessoas a trabalhar numa empresa" loading="lazy">
+    <div class="oportunidade-info">
+     <h3>Empregos</h3>
+     <p>Descubra oportunidades de trabalho.</p>
+    </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <div class="emoji">🎓</div>
-    <h3>Bolsas de estudo</h3>
-    <p>Explore oportunidades de educação.</p>
+    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Estudantes numa instituição de ensino" loading="lazy">
+    <div class="oportunidade-info">
+     <h3>Bolsas de estudo</h3>
+     <p>Explore oportunidades de educação.</p>
+    </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <div class="emoji">📚</div>
-    <h3>Estágios</h3>
-    <p>Conheça oportunidades de experiência.</p>
+    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=600&q=80" alt="Estudantes em formação" loading="lazy">
+    <div class="oportunidade-info">
+     <h3>Estágios</h3>
+     <p>Conheça oportunidades de experiência.</p>
+    </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <div class="emoji">🏆</div>
-    <h3>Concursos</h3>
-    <p>Descubra programas e seleções.</p>
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Pessoa a desenvolver competências digitais" loading="lazy">
+    <div class="oportunidade-info">
+     <h3>Concursos</h3>
+     <p>Descubra programas e seleções.</p>
+    </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <div class="emoji">📖</div>
-    <h3>Formação</h3>
-    <p>Desenvolva novas competências.</p>
+    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80" alt="Formação e aprendizagem" loading="lazy">
+    <div class="oportunidade-info">
+     <h3>Formação</h3>
+     <p>Desenvolva novas competências.</p>
+    </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <div class="emoji">🌍</div>
-    <h3>Trabalho remoto</h3>
-    <p>Explore possibilidades de trabalho online.</p>
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Trabalho remoto num computador" loading="lazy">
+    <div class="oportunidade-info">
+     <h3>Trabalho remoto</h3>
+     <p>Explore possibilidades de trabalho online.</p>
+    </div>
    </a>
 
   </div>
@@ -428,17 +424,22 @@ a:focus-visible{
   </div>
  </div>
 </section>
+</main>
 
+<main>
 <section class="container" id="artigos">
  <div class="titulo">
   <h2>Artigos recentes</h2>
   <p>Leia, aprenda e coloque os conhecimentos em prática.</p>
+  <div class="linha-titulo"></div>
  </div>
 
  <div class="artigos">
 
   <article class="artigo">
-   <div class="imagem">💻</div>
+   <div class="artigo-imagem">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Pessoa a trabalhar pela internet" loading="lazy">
+   </div>
    <div class="conteudo">
     <span class="etiqueta">Rendimento online</span>
     <h3>Como começar a ganhar dinheiro pela internet em Moçambique</h3>
@@ -448,7 +449,9 @@ a:focus-visible{
   </article>
 
   <article class="artigo">
-   <div class="imagem">🤖</div>
+   <div class="artigo-imagem">
+    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" alt="Inteligência artificial e tecnologia" loading="lazy">
+   </div>
    <div class="conteudo">
     <span class="etiqueta">Inteligência Artificial</span>
     <h3>Como utilizar a Inteligência Artificial para criar oportunidades de rendimento em Moçambique</h3>
@@ -458,7 +461,9 @@ a:focus-visible{
   </article>
 
   <article class="artigo">
-   <div class="imagem">🏪</div>
+   <div class="artigo-imagem">
+    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Pequenos empresários numa reunião" loading="lazy">
+   </div>
    <div class="conteudo">
     <span class="etiqueta">Pequenos negócios</span>
     <h3>Como começar um pequeno negócio em Moçambique com pouco dinheiro</h3>
@@ -468,7 +473,9 @@ a:focus-visible{
   </article>
 
   <article class="artigo">
-   <div class="imagem">📱</div>
+   <div class="artigo-imagem">
+    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Equipa a utilizar ferramentas digitais" loading="lazy">
+   </div>
    <div class="conteudo">
     <span class="etiqueta">Ferramentas digitais</span>
     <h3>Ferramentas Digitais Úteis para Iniciantes em Moçambique</h3>
@@ -478,7 +485,9 @@ a:focus-visible{
   </article>
 
   <article class="artigo">
-   <div class="imagem">💰</div>
+   <div class="artigo-imagem">
+    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85" alt="Organização e planeamento financeiro" loading="lazy">
+   </div>
    <div class="conteudo">
     <span class="etiqueta">Educação financeira</span>
     <h3>Como Organizar Melhor o Seu Dinheiro em Moçambique</h3>
@@ -488,7 +497,9 @@ a:focus-visible{
   </article>
 
   <article class="artigo">
-   <div class="imagem">🌍</div>
+   <div class="artigo-imagem">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Computador utilizado para trabalho remoto" loading="lazy">
+   </div>
    <div class="conteudo">
     <span class="etiqueta">Trabalho remoto</span>
     <h3>Como Encontrar Oportunidades de Trabalho Remoto em Moçambique</h3>
@@ -500,55 +511,108 @@ a:focus-visible{
  </div>
 </section>
 
-<!-- EMPRESAS -->
 <section class="container" id="empresas">
  <div class="titulo">
   <h2>Soluções para empresas</h2>
   <p>Divulgue a sua empresa, os seus serviços ou as suas oportunidades no Livre da Pobreza.</p>
+  <div class="linha-titulo"></div>
  </div>
+
+ <style>
+ .empresas-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+ }
+ .empresa-card{
+  background:var(--cartao);
+  border:1px solid var(--borda);
+  border-radius:13px;
+  overflow:hidden;
+  transition:.25s;
+ }
+ .empresa-card:hover{
+  border-color:var(--verde);
+  transform:translateY(-4px);
+ }
+ .empresa-card img{
+  height:200px;
+ }
+ .empresa-info{padding:22px}
+ .empresa-info h3{
+  font-size:21px;
+  margin-bottom:8px;
+ }
+ .empresa-info p{
+  color:var(--cinza);
+  font-size:14px;
+  margin-bottom:18px;
+ }
+ .empresa-botao{
+  display:inline-block;
+  background:var(--verde);
+  color:#06150c;
+  padding:10px 18px;
+  border-radius:7px;
+  font-weight:900;
+ }
+ .empresas-nota{
+  color:var(--cinza);
+  font-size:13px;
+  text-align:center;
+  margin-top:18px;
+ }
+ </style>
 
  <div class="empresas-grid">
 
   <div class="empresa-card">
-   <div class="empresa-emoji">📢</div>
-   <h3>Anuncie no nosso site</h3>
-   <p>Promova produtos, serviços, marcas e negócios junto dos leitores do Livre da Pobreza. Envie o seu pedido de publicidade para análise.</p>
-   <a class="empresa-botao" href="anuncie.html">Solicitar publicidade</a>
+   <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Empresários numa reunião" loading="lazy">
+   <div class="empresa-info">
+    <h3>Anuncie no nosso site</h3>
+    <p>Promova produtos, serviços, marcas e negócios junto dos leitores do Livre da Pobreza. Envie o seu pedido de publicidade para análise.</p>
+    <a class="empresa-botao" href="anuncie.html">Solicitar publicidade</a>
+   </div>
   </div>
 
   <div class="empresa-card">
-   <div class="empresa-emoji">💼</div>
-   <h3>Publique uma vaga</h3>
-   <p>Divulgue oportunidades de emprego, estágios, formação e trabalho remoto. Envie os detalhes da oportunidade para avaliação.</p>
-   <a class="empresa-botao" href="publicar-vaga.html">Solicitar publicação de vaga</a>
+   <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="Equipa profissional a trabalhar" loading="lazy">
+   <div class="empresa-info">
+    <h3>Publique uma vaga</h3>
+    <p>Divulgue oportunidades de emprego, estágios, formação e trabalho remoto. Envie os detalhes da oportunidade para avaliação.</p>
+    <a class="empresa-botao" href="publicar-vaga.html">Solicitar publicação de vaga</a>
+   </div>
   </div>
 
  </div>
-
  <p class="empresas-nota">Todos os pedidos estão sujeitos a análise e aprovação. O envio de um formulário não garante publicação.</p>
 </section>
 
-<!-- SERVIÇOS DIGITAIS -->
 <section class="container" id="servicos">
  <div class="titulo">
   <h2>Serviços Digitais</h2>
   <p>Conheça as soluções digitais que estamos a preparar para pessoas e pequenos negócios.</p>
+  <div class="linha-titulo"></div>
  </div>
 
  <div class="empresas-grid">
 
   <div class="empresa-card">
-   <div class="empresa-emoji">💻</div>
-   <h3>Criação de páginas web</h3>
-   <p>Conheça as nossas propostas em preparação para apresentação de projetos, negócios e serviços na Internet.</p>
-   <a class="empresa-botao" href="servicos.html">Conhecer os serviços</a>
+   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Desenvolvimento de páginas web" loading="lazy">
+   <div class="empresa-info">
+    <h3>Criação de páginas web</h3>
+    <p>Conheça as nossas propostas em preparação para apresentação de projetos, negócios e serviços na Internet.</p>
+    <a class="empresa-botao" href="servicos.html">Conhecer os serviços</a>
+   </div>
   </div>
 
   <div class="empresa-card">
-   <div class="empresa-emoji">🎨</div>
-   <h3>Conteúdos e soluções digitais</h3>
-   <p>Explore as áreas de conteúdos, design, divulgação e apoio digital que estamos a preparar.</p>
-   <a class="empresa-botao" href="servicos.html">Ver detalhes</a>
+   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Criação de conteúdos digitais" loading="lazy">
+   <div class="empresa-info">
+    <h3>Conteúdos e soluções digitais</h3>
+    <p>Explore as áreas de conteúdos, design, divulgação e apoio digital que estamos a preparar.</p>
+    <a class="empresa-botao" href="servicos.html">Ver detalhes</a>
+   </div>
   </div>
 
  </div>
@@ -556,16 +620,105 @@ a:focus-visible{
 </section>
 
 <section class="container" id="sobre">
+ <style>
+ .destaque{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #245438;
+  border-radius:15px;
+  padding:55px 25px;
+  text-align:center;
+  background:
+   linear-gradient(rgba(0,0,0,.83),rgba(0,0,0,.88)),
+   url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85") center/cover;
+ }
+ .destaque h2{
+  color:var(--verde);
+  font-size:30px;
+  margin-bottom:10px;
+ }
+ .destaque p{
+  color:#ddd;
+  max-width:700px;
+  margin:0 auto 22px;
+ }
+ </style>
  <div class="destaque">
   <h2>O conhecimento abre portas.</h2>
   <p>O nosso objetivo é partilhar informação útil e acessível para ajudar pessoas a aprender, empreender e descobrir novas oportunidades.</p>
-  <a class="ler" href="sobre.html">Conheça o nosso projeto →</a>
+  <a class="botao" href="sobre.html">Conheça o nosso projeto</a>
  </div>
 </section>
 
 </main>
 
 <footer>
+ <style>
+ footer{
+  background:#030303;
+  border-top:1px solid var(--borda);
+  padding:35px 20px;
+  text-align:center;
+ }
+ footer h2{color:var(--verde)}
+ footer p{
+  font-size:13px;
+  color:#aaa;
+  margin:8px 0;
+ }
+ .rodape-links{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin:18px 0;
+ }
+ .rodape-links a{
+  font-size:13px;
+  color:#ddd;
+ }
+ .rodape-links a:hover{color:var(--verde)}
+ @media(max-width:850px){
+  .topo{flex-direction:column}
+  nav{justify-content:center}
+  .categorias{grid-template-columns:repeat(2,1fr)}
+  .artigos{grid-template-columns:repeat(2,1fr)}
+  .oportunidades-grid{grid-template-columns:repeat(2,1fr)}
+ }
+ @media(max-width:560px){
+  .topo{padding:12px 8px}
+  .logo{font-size:22px}
+  nav{gap:9px 12px}
+  nav a{font-size:12px}
+  .hero{min-height:430px}
+  .hero-conteudo{padding:55px 20px}
+  .hero h1{font-size:35px}
+  .hero p{font-size:15px}
+  .container{padding:38px 15px}
+  .titulo h2{font-size:24px}
+  .categorias{gap:11px}
+  .categoria{min-height:155px}
+  .categoria h3{font-size:14px;padding:12px}
+  .artigos{grid-template-columns:1fr}
+  .artigo-imagem{height:210px}
+  .oportunidades-destaque{padding:15px 10px}
+  .oportunidades-grid{gap:10px}
+  .oportunidade-card img{height:110px}
+  .oportunidade-info{padding:11px}
+  .oportunidade-card h3{font-size:15px}
+  .oportunidade-card p{font-size:12px}
+  .empresas-grid{grid-template-columns:1fr}
+  .empresa-card img{height:180px}
+  .empresa-info{padding:17px}
+  .destaque{padding:38px 18px}
+  .destaque h2{font-size:25px}
+ }
+ a:focus-visible{
+  outline:2px solid var(--verde);
+  outline-offset:4px;
+ }
+ </style>
+
  <h2>LIVRE DA POBREZA</h2>
  <p>Aprenda, empreenda e construa novas oportunidades.</p>
 
@@ -586,5 +739,4 @@ a:focus-visible{
 </footer>
 
 </body>
-                                </html>
-                                
+</html>
