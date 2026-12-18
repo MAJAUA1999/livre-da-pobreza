@@ -9,7 +9,7 @@
 <title>Como Organizar Melhor o Seu Dinheiro em Moçambique | Livre da Pobreza</title>
 
 <meta name="description" content="Aprenda a organizar o seu dinheiro em Moçambique, controlar despesas, preparar um orçamento familiar, poupar e evitar dívidas desnecessárias.">
-<meta name="keywords" content="educação financeira em Moçambique, organizar dinheiro, poupança, orçamento familiar, controlar despesas, gestão financeira">
+<meta name="keywords" content="educação financeira em Moçambique, organizar dinheiro, poupança, orçamento familiar, controlar despesas">
 <meta name="author" content="Equipa Livre da Pobreza">
 <meta name="robots" content="index, follow">
 
@@ -79,6 +79,7 @@ a:hover {
   font-size: 23px;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -149,13 +150,9 @@ nav a:hover {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 35px auto;
   padding: 0 22px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 290px;
-  gap: 28px;
-  align-items: start;
 }
 
 article {
@@ -163,7 +160,7 @@ article {
   background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: 12px;
-  padding: 30px;
+  padding: 32px;
 }
 
 .article-meta {
@@ -207,12 +204,13 @@ article li {
 .article-image {
   width: 100%;
   display: block;
-  height: auto;
+  height: 300px;
   max-height: 390px;
   object-fit: cover;
   border-radius: 9px;
   margin: 25px 0;
   border: 1px solid var(--borda);
+  background: var(--cartao2);
 }
 
 .image-caption {
@@ -266,67 +264,37 @@ td {
   margin-top: 30px;
 }
 
-.fontes h3 {
-  color: var(--verde);
+.fontes h2 {
   margin-top: 0;
 }
 
-.sidebar {
+.fontes a {
+  text-decoration: none;
+}
+
+.article-navigation {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--borda);
 }
 
-.side-card {
-  background: var(--cartao);
-  border: 1px solid var(--borda);
-  border-radius: 10px;
-  padding: 19px;
-}
-
-.side-card h3 {
-  color: var(--verde);
-  margin: 0 0 13px;
-  font-size: 17px;
-}
-
-.side-card p {
-  color: var(--suave);
-  font-size: 13px;
-  margin: 0 0 12px;
-}
-
-.side-card a {
-  display: block;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--borda);
-  text-decoration: none;
-  color: #eee;
-  font-size: 13px;
-}
-
-.side-card a:last-child {
-  border-bottom: 0;
-}
-
-.side-card a:hover {
-  color: var(--verde);
-}
-
-.side-image {
-  width: 100%;
-  height: 145px;
-  object-fit: cover;
-  border-radius: 7px;
-  margin-bottom: 12px;
-}
-
-.voltar {
+.article-navigation a {
   display: inline-block;
-  margin-top: 25px;
-  color: var(--verde);
-  font-weight: bold;
+  padding: 11px 16px;
+  border-radius: 6px;
+  background: #183b27;
+  color: white;
   text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.article-navigation a:hover {
+  background: var(--verde-escuro);
 }
 
 footer {
@@ -355,18 +323,17 @@ footer a:hover {
   color: var(--verde);
 }
 
-@media (max-width: 850px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
-
-  .sidebar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.footer-links {
+  margin: 15px 0;
 }
 
-@media (max-width: 600px) {
+.copyright {
+  border-top: 1px solid var(--borda);
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
   .header-inner {
     padding: 13px 15px;
     flex-direction: column;
@@ -375,7 +342,7 @@ footer a:hover {
 
   nav {
     justify-content: center;
-    gap: 13px;
+    gap: 10px 14px;
   }
 
   nav a {
@@ -407,8 +374,8 @@ footer a:hover {
     font-size: 20px;
   }
 
-  .sidebar {
-    grid-template-columns: 1fr;
+  .article-image {
+    height: 220px;
   }
 
   table {
@@ -417,6 +384,14 @@ footer a:hover {
 
   th, td {
     padding: 8px 6px;
+  }
+
+  .article-navigation {
+    flex-direction: column;
+  }
+
+  .article-navigation a {
+    text-align: center;
   }
 }
 </style>
@@ -436,7 +411,7 @@ footer a:hover {
     "name": "Livre da Pobreza"
   },
   "datePublished": "2026-12-16",
-  "dateModified": "2026-12-16",
+  "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://majaua1999.github.io/livre-da-pobreza/artigo-educacao-financeira.html"
 }
 </script>
@@ -490,7 +465,13 @@ A educação financeira não significa necessariamente ganhar muito dinheiro. Si
 <strong>Ideia principal:</strong> organize primeiro o dinheiro que já recebe. Conhecer os seus rendimentos e despesas é o primeiro passo para melhorar a gestão financeira.
 </div>
 
-<img class="article-image" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85" alt="Pessoa a organizar documentos e contas financeiras">
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85"
+  alt="Pessoa a organizar documentos e contas financeiras"
+  loading="lazy"
+>
+
 <p class="image-caption">Organizar as contas é um passo importante para controlar melhor o dinheiro.</p>
 
 <h2>1. Conheça os seus rendimentos</h2>
@@ -540,7 +521,13 @@ Comece por anotar tudo aquilo em que gasta dinheiro. Pode utilizar um caderno, u
 Ao registar os gastos, torna-se mais fácil identificar despesas que podem ser reduzidas sem prejudicar necessidades essenciais.
 </p>
 
-<img class="article-image" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1100&q=85" alt="Anotações e documentos utilizados na organização financeira">
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1100&q=85"
+  alt="Anotações e documentos utilizados na organização financeira"
+  loading="lazy"
+>
+
 <p class="image-caption">Registar despesas ajuda a perceber como o dinheiro está a ser utilizado.</p>
 
 <h2>3. Prepare um orçamento mensal</h2>
@@ -607,7 +594,13 @@ Nem todas as pessoas conseguem poupar o mesmo valor. O importante é definir uma
 <strong>Exemplo:</strong> se conseguir guardar 100 MT por semana, ao longo de quatro semanas terá reservado 400 MT. É uma simulação simples, sem considerar juros ou outros custos.
 </div>
 
-<img class="article-image" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1100&q=85" alt="Dinheiro e poupança">
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1100&q=85"
+  alt="Dinheiro e poupança"
+  loading="lazy"
+>
+
 <p class="image-caption">Criar o hábito de poupar pode começar com pequenas quantias.</p>
 
 <h2>5. Crie uma reserva para emergências</h2>
@@ -659,6 +652,8 @@ Compare as condições de diferentes instituições e leia o contrato antes de a
 <p>
 Sempre que possível, evite utilizar crédito para despesas de consumo que não consegue pagar com segurança.
 </p>
+
+  
 <h2>7. Diferencie necessidades de desejos</h2>
 
 <p>
@@ -696,7 +691,16 @@ Antes de comprar produtos ou contratar serviços, procure comparar preços e con
 O produto mais barato nem sempre representa a melhor escolha. Tenha em conta a qualidade, a durabilidade e a utilidade daquilo que pretende comprar.
 </p>
 
-<img class="article-image" src="https://images.unsplash.com/photo- shopping" alt="Compras e comparação de preços">
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1100&q=85"
+  alt="Compras e comparação de preços"
+  loading="lazy"
+>
+
+<p class="image-caption">
+Comparar preços e analisar as condições ajuda a tomar melhores decisões de compra.
+</p>
 
 <h2>9. Organize os seus objetivos financeiros</h2>
 
@@ -737,8 +741,16 @@ Escolha uma ferramenta que consiga utilizar regularmente. A melhor ferramenta é
 Pode experimentar o <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Google Sheets</a> para criar uma tabela simples de orçamento.
 </p>
 
-<img class="article-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85" alt="Análise de dados e organização financeira">
-<p class="image-caption">Ferramentas digitais podem facilitar o acompanhamento das despesas.</p>
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85"
+  alt="Análise de dados e organização financeira"
+  loading="lazy"
+>
+
+<p class="image-caption">
+Ferramentas digitais podem facilitar o acompanhamento das despesas.
+</p>
 
 <h2>11. Plano prático de organização financeira em sete dias</h2>
 
@@ -809,17 +821,22 @@ Comece hoje, mesmo com pequenas mudanças. Com disciplina e planeamento, poderá
   <li>
     <a href="https://www.bancomoc.mz/" target="_blank" rel="noopener noreferrer">
       Banco de Moçambique
-    </a> — informações sobre o sistema financeiro e educação financeira.
+    </a>
+    — informações sobre o sistema financeiro e educação financeira.
   </li>
+
   <li>
     <a href="https://www.consumerfinance.gov/consumer-tools/" target="_blank" rel="noopener noreferrer">
       Consumer Financial Protection Bureau
-    </a> — materiais educativos sobre gestão do dinheiro.
+    </a>
+    — materiais educativos sobre gestão do dinheiro.
   </li>
+
   <li>
     <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">
       Google Sheets
-    </a> — ferramenta para organizar rendimentos e despesas.
+    </a>
+    — ferramenta para organizar rendimentos e despesas.
   </li>
 </ul>
 </div>
@@ -833,26 +850,27 @@ Comece hoje, mesmo com pequenas mudanças. Com disciplina e planeamento, poderá
 
 </div>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <a class="logo" href="index.html">LIVRE <span>DA POBREZA</span></a>
+<footer>
+  <strong>LIVRE DA POBREZA</strong>
 
-    <p>
-      Informação, oportunidades e conhecimento para construir um futuro melhor.
-    </p>
+  <p>
+    Informação, oportunidades e conhecimento para construir um futuro melhor.
+  </p>
 
-    <div class="footer-links">
-      <a href="sobre.html">Sobre Nós</a>
-      <a href="contacto.html">Contacto</a>
-      <a href="privacidade.html">Privacidade</a>
-      <a href="servicos.html">Serviços</a>
-    </div>
-
-    <p class="copyright">
-      © 2026 Livre da Pobreza. Todos os direitos reservados.
-    </p>
+  <div class="footer-links">
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="oportunidades.html">Oportunidades</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="privacidade.html">Privacidade</a>
   </div>
+
+  <p class="copyright">
+    © 2026 Livre da Pobreza. Todos os direitos reservados.
+  </p>
 </footer>
 
 </body>
-      </html>
+    </html>
+    
