@@ -214,8 +214,10 @@ def extrair_link_inscricao(sopa, url_pagina):
         if destino and destino != url_pagina:
             return destino
 
-    return ""
-  def recolher_portal():
+        return ""
+
+
+def recolher_portal():
     oportunidades = []
     erros = []
 
