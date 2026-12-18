@@ -633,10 +633,11 @@ def resolver_link(url):
     return url
 
 
-def extrair_link_inscricao(sopa, url_pagina):
-    principal = area_principal(sopa)
 
-    palavras = [
+def extrair_link_inscricao(sopa, url_pagina):
+    area = area_principal(sopa)
+
+    palavras_inscricao = [
         "inscreve",
         "inscrição",
         "inscricao",
@@ -645,35 +646,45 @@ def extrair_link_inscricao(sopa, url_pagina):
         "apply",
         "register",
         "registration",
-        "careers"
+        "careers",
+        "portal oficial",
+        "site oficial",
+        "candidatar-se",
+        "candidate-se"
     ]
 
-    candidatos = []
-
-    for link in principal.find_all("a", href=True):
-        endereco = urljoin(
-            url_pagina,
-            link["href"]
-        )
-
-        texto_link = link.get_text(
-            " ",
-            strip=True
+    for link in area.find_all("a", href=True):
+        texto_link = limpar_texto(
+            link.get_text(" ", strip=True)
         ).lower()
 
-        if endereco.startswith(("http://", "https://")):
-            if any(p in texto_link for p in palavras):
-                candidatos.append(endereco)
+        destino = urljoin(
+            url_pagina,
+            link["href"].strip()
+        )
 
-            elif "lnkd.in/" in endereco.lower():
-                candidatos.append(endereco)
+        if not destino.startswith(("http://", "https://")):
+            continue
 
-    # Não escolher links aleatórios.
-    for endereco in candidatos:
-        if endereco.rstrip("/") != url_pagina.rstrip("/"):
-            return resolver_link(endereco)
+        if destino.rstrip("/") == url_pagina.rstrip("/"):
+            continue
+
+        url_baixa = destino.lower()
+
+        corresponde = (
+            any(palavra in texto_link for palavra in palavras_inscricao)
+            or "lnkd.in/" in url_baixa
+            or "careers.au.int" in url_baixa
+        )
+
+        if corresponde:
+            resolvido = resolver_link(destino)
+
+            if resolvido and resolvido != url_pagina:
+                return resolvido
 
     return ""
+    
 
 
 # =========================================================
