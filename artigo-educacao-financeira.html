@@ -15,149 +15,38 @@
 
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-educacao-financeira.html">
 
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como Organizar Melhor o Seu Dinheiro em Moçambique">
+<meta property="og:description" content="Guia prático para controlar despesas, preparar um orçamento e poupar.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85">
+<meta property="og:url" content="https://majaua1999.github.io/livre-da-pobreza/artigo-educacao-financeira.html">
+
 <style>
 :root {
   --verde: #39c875;
   --verde-escuro: #168a45;
   --fundo: #080808;
-  --texto: #f5f5f5;
-  --cartao: #151515;
-  --secundario: #202020;
+  --cartao: #141414;
+  --cartao2: #1b1b1b;
   --borda: #292929;
-  --texto-suave: #b0b0b0;
+  --texto: #f5f5f5;
+  --suave: #b0b0b0;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
   background: var(--fundo);
   color: var(--texto);
-  line-height: 1.7;
-}
-
-header {
-  background: #030303;
-  color: white;
-  padding: 20px 15px;
-  text-align: center;
-  border-bottom: 2px solid var(--verde-escuro);
-}
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
-  color: var(--verde);
-}
-
-header p {
-  margin: 5px 0 0;
-  font-size: 14px;
-  color: var(--texto-suave);
-}
-
-nav {
-  background: #101010;
-  padding: 12px 10px;
-  text-align: center;
-  border-bottom: 1px solid var(--borda);
-}
-
-nav a {
-  color: var(--texto);
-  text-decoration: none;
-  display: inline-block;
-  margin: 4px 8px;
-  font-size: 14px;
-}
-
-nav a:hover,
-footer a:hover {
-  color: var(--verde);
-}
-
-main {
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 0 15px;
-}
-
-article {
-  background: var(--cartao);
-  padding: 25px;
-  border-radius: 10px;
-  border: 1px solid var(--borda);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-}
-
-h2, h3 {
-  color: var(--verde);
-  line-height: 1.4;
-}
-
-h1.titulo-artigo {
-  font-size: 30px;
-  line-height: 1.3;
-  color: var(--verde);
-}
-
-.meta {
-  color: var(--texto-suave);
-  font-size: 13px;
-  border-bottom: 1px solid var(--borda);
-  padding-bottom: 15px;
-}
-
-.destaque {
-  background: #10251a;
-  border-left: 4px solid var(--verde);
-  padding: 15px;
-  margin: 20px 0;
-  border-radius: 5px;
-  color: #e5f5eb;
-}
-
-article ul,
-article ol {
-  padding-left: 24px;
-}
-
-article li {
-  margin-bottom: 8px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 18px 0;
-  font-size: 14px;
-  color: var(--texto);
-}
-
-th, td {
-  border: 1px solid var(--borda);
-  padding: 10px;
-  text-align: left;
-}
-
-th {
-  background: #183b27;
-  color: #ffffff;
-}
-
-td {
-  background: #191919;
-}
-
-.fontes {
-  background: #1b1b1b;
-  padding: 18px;
-  border: 1px solid var(--borda);
-  border-radius: 8px;
-  margin-top: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.75;
 }
 
 a {
@@ -165,12 +54,276 @@ a {
 }
 
 a:hover {
-  color: #83e5a9;
+  color: #8be8ad;
+}
+
+.site-header {
+  background: #030303;
+  border-bottom: 1px solid var(--borda);
+  position: relative;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--verde);
+  font-size: 23px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo span {
+  color: white;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: #eee;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--verde);
+}
+
+.hero {
+  min-height: 390px;
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.48)),
+    linear-gradient(0deg, rgba(0,0,0,.75), transparent),
+    url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=90");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 3px solid var(--verde-escuro);
+}
+
+.hero-content {
+  max-width: 1200px;
+  width: 100%;
+  margin: auto;
+  padding: 65px 25px 50px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--verde-escuro);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  max-width: 850px;
+  margin: 0 0 15px;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  color: white;
+}
+
+.hero p {
+  color: #ddd;
+  margin: 0;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 28px;
+  align-items: start;
+}
+
+article {
+  min-width: 0;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.article-meta {
+  color: var(--suave);
+  font-size: 13px;
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 17px;
+  margin-bottom: 24px;
+}
+
+article h2 {
+  color: var(--verde);
+  font-size: 23px;
+  line-height: 1.35;
+  margin: 38px 0 13px;
+  padding-left: 12px;
+  border-left: 3px solid var(--verde);
+}
+
+article h3 {
+  color: #e7f8ed;
+  font-size: 18px;
+  margin-top: 24px;
+}
+
+article p {
+  color: #dedede;
+  margin: 14px 0;
+}
+
+article ul,
+article ol {
+  padding-left: 25px;
+  color: #dedede;
+}
+
+article li {
+  margin-bottom: 9px;
+}
+
+.article-image {
+  width: 100%;
+  display: block;
+  height: auto;
+  max-height: 390px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin: 25px 0;
+  border: 1px solid var(--borda);
+}
+
+.image-caption {
+  color: var(--suave);
+  font-size: 12px;
+  margin-top: -17px;
+  margin-bottom: 22px;
+}
+
+.destaque {
+  background: #10251a;
+  border-left: 4px solid var(--verde);
+  padding: 18px;
+  margin: 25px 0;
+  border-radius: 7px;
+  color: #e5f5eb;
+}
+
+.destaque strong {
+  color: var(--verde);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  color: var(--texto);
+}
+
+th, td {
+  border: 1px solid var(--borda);
+  padding: 11px;
+  text-align: left;
+}
+
+th {
+  background: #183b27;
+  color: white;
+}
+
+td {
+  background: #191919;
+}
+
+.fontes {
+  background: var(--cartao2);
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  margin-top: 30px;
+}
+
+.fontes h3 {
+  color: var(--verde);
+  margin-top: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.side-card {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 19px;
+}
+
+.side-card h3 {
+  color: var(--verde);
+  margin: 0 0 13px;
+  font-size: 17px;
+}
+
+.side-card p {
+  color: var(--suave);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.side-card a {
+  display: block;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--borda);
+  text-decoration: none;
+  color: #eee;
+  font-size: 13px;
+}
+
+.side-card a:last-child {
+  border-bottom: 0;
+}
+
+.side-card a:hover {
+  color: var(--verde);
+}
+
+.side-image {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 7px;
+  margin-bottom: 12px;
 }
 
 .voltar {
   display: inline-block;
-  margin-top: 20px;
+  margin-top: 25px;
   color: var(--verde);
   font-weight: bold;
   text-decoration: none;
@@ -178,32 +331,84 @@ a:hover {
 
 footer {
   background: #030303;
-  color: white;
+  border-top: 2px solid var(--verde-escuro);
   text-align: center;
-  padding: 25px 15px;
-  margin-top: 30px;
-  font-size: 14px;
-  border-top: 1px solid var(--borda);
+  padding: 30px 15px;
+  color: var(--suave);
+  font-size: 13px;
+  margin-top: 45px;
 }
 
 footer strong {
   color: var(--verde);
+  font-size: 19px;
 }
 
 footer a {
   color: white;
   text-decoration: none;
-  margin: 5px 8px;
+  margin: 5px 9px;
   display: inline-block;
 }
 
-@media (max-width: 600px) {
-  article {
-    padding: 18px;
+footer a:hover {
+  color: var(--verde);
+}
+
+@media (max-width: 850px) {
+  .container {
+    grid-template-columns: 1fr;
   }
 
-  h1.titulo-artigo {
-    font-size: 25px;
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 13px 15px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 330px;
+  }
+
+  .hero-content {
+    padding: 45px 18px 35px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .container {
+    margin: 20px auto;
+    padding: 0 12px;
+  }
+
+  article {
+    padding: 19px;
+  }
+
+  article h2 {
+    font-size: 20px;
+  }
+
+  .sidebar {
+    grid-template-columns: 1fr;
   }
 
   table {
@@ -211,7 +416,7 @@ footer a {
   }
 
   th, td {
-    padding: 7px;
+    padding: 8px 6px;
   }
 }
 </style>
@@ -239,24 +444,34 @@ footer a {
 
 <body>
 
-<header>
-  <h1>Livre da Pobreza</h1>
-  <p>A informação que inspira oportunidades.</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">LIVRE <span>DA POBREZA</span></a>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="oportunidades.html">Oportunidades</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
 </header>
 
-<nav>
-  <a href="index.html">Início</a>
-  <a href="sobre.html">Sobre Nós</a>
-  <a href="contacto.html">Contacto</a>
-</nav>
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">EDUCAÇÃO FINANCEIRA</span>
+    <h1>Como Organizar Melhor o Seu Dinheiro em Moçambique</h1>
+    <p>Aprenda a controlar despesas, preparar um orçamento e desenvolver hábitos de poupança.</p>
+  </div>
+</section>
 
-<main>
+<div class="container">
+
 <article>
 
-<h1 class="titulo-artigo">Como Organizar Melhor o Seu Dinheiro em Moçambique</h1>
-
-<p class="meta">
-  Educação Financeira | Guia prático
+<p class="article-meta">
+  Educação Financeira | Guia prático | Equipa Livre da Pobreza
 </p>
 
 <p>
@@ -274,6 +489,9 @@ A educação financeira não significa necessariamente ganhar muito dinheiro. Si
 <div class="destaque">
 <strong>Ideia principal:</strong> organize primeiro o dinheiro que já recebe. Conhecer os seus rendimentos e despesas é o primeiro passo para melhorar a gestão financeira.
 </div>
+
+<img class="article-image" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85" alt="Pessoa a organizar documentos e contas financeiras">
+<p class="image-caption">Organizar as contas é um passo importante para controlar melhor o dinheiro.</p>
 
 <h2>1. Conheça os seus rendimentos</h2>
 
@@ -321,6 +539,9 @@ Comece por anotar tudo aquilo em que gasta dinheiro. Pode utilizar um caderno, u
 <p>
 Ao registar os gastos, torna-se mais fácil identificar despesas que podem ser reduzidas sem prejudicar necessidades essenciais.
 </p>
+
+<img class="article-image" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1100&q=85" alt="Anotações e documentos utilizados na organização financeira">
+<p class="image-caption">Registar despesas ajuda a perceber como o dinheiro está a ser utilizado.</p>
 
 <h2>3. Prepare um orçamento mensal</h2>
 
@@ -386,6 +607,9 @@ Nem todas as pessoas conseguem poupar o mesmo valor. O importante é definir uma
 <strong>Exemplo:</strong> se conseguir guardar 100 MT por semana, ao longo de quatro semanas terá reservado 400 MT. É uma simulação simples, sem considerar juros ou outros custos.
 </div>
 
+<img class="article-image" src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1100&q=85" alt="Dinheiro e poupança">
+<p class="image-caption">Criar o hábito de poupar pode começar com pequenas quantias.</p>
+
 <h2>5. Crie uma reserva para emergências</h2>
 
 <p>
@@ -435,195 +659,200 @@ Compare as condições de diferentes instituições e leia o contrato antes de a
 <p>
 Sempre que possível, evite utilizar crédito para despesas de consumo que não consegue pagar com segurança.
 </p>
-
 <h2>7. Diferencie necessidades de desejos</h2>
 
 <p>
-Uma das formas de melhorar a gestão financeira é distinguir aquilo de que realmente precisa daquilo que gostaria de comprar.
+Uma necessidade é algo essencial para viver ou cumprir responsabilidades, enquanto um desejo é algo que pode melhorar o conforto, mas que nem sempre é indispensável.
 </p>
 
-<p><strong>Necessidades:</strong></p>
+<p>Antes de comprar alguma coisa, pergunte a si próprio:</p>
 
 <ul>
-  <li>Alimentação básica.</li>
-  <li>Habitação.</li>
-  <li>Transporte necessário.</li>
-  <li>Cuidados de saúde.</li>
-  <li>Educação.</li>
-</ul>
-
-<p><strong>Desejos:</strong></p>
-
-<ul>
-  <li>Compras por impulso.</li>
-  <li>Produtos que não são prioritários.</li>
-  <li>Atualização de equipamentos sem necessidade.</li>
-  <li>Despesas de lazer acima das possibilidades.</li>
+  <li>Preciso realmente deste produto?</li>
+  <li>Esta compra está dentro do meu orçamento?</li>
+  <li>Posso adiar esta despesa?</li>
+  <li>Tenho outras prioridades mais importantes?</li>
 </ul>
 
 <p>
-Não significa que nunca deva gastar dinheiro com lazer ou desejos pessoais. Significa que deve equilibrar essas despesas com as suas responsabilidades e objetivos.
+Aprender a distinguir necessidades de desejos ajuda a evitar compras por impulso e a utilizar o dinheiro de forma mais consciente.
 </p>
 
 <h2>8. Compare preços antes de comprar</h2>
 
 <p>
-Pesquisar preços pode ajudar a utilizar melhor o dinheiro. Antes de comprar produtos importantes, compare diferentes vendedores e verifique a qualidade.
+Antes de comprar produtos ou contratar serviços, procure comparar preços e condições. Uma pequena diferença no preço pode representar uma poupança importante ao longo do tempo.
 </p>
 
 <ul>
-  <li>Faça uma lista antes de ir ao mercado.</li>
   <li>Compare preços em diferentes estabelecimentos.</li>
-  <li>Verifique quantidades e qualidade dos produtos.</li>
-  <li>Evite compras motivadas apenas por promoções.</li>
-  <li>Considere o custo do transporte até ao local da compra.</li>
+  <li>Verifique a qualidade dos produtos.</li>
+  <li>Confirme a validade dos produtos alimentares.</li>
+  <li>Evite comprar apenas porque existe uma promoção.</li>
+  <li>Considere os custos de transporte e entrega.</li>
 </ul>
 
 <p>
-O produto mais barato nem sempre representa a melhor escolha. Avalie a qualidade, a durabilidade e o custo total.
+O produto mais barato nem sempre representa a melhor escolha. Tenha em conta a qualidade, a durabilidade e a utilidade daquilo que pretende comprar.
 </p>
+
+<img class="article-image" src="https://images.unsplash.com/photo- shopping" alt="Compras e comparação de preços">
 
 <h2>9. Organize os seus objetivos financeiros</h2>
 
 <p>
-Ter objetivos financeiros ajuda a definir prioridades e a utilizar o dinheiro com maior intenção. Um objetivo deve ser claro, realista e adequado à sua situação.
+Ter objetivos ajuda a manter a disciplina financeira. Pense naquilo que pretende alcançar a curto, médio e longo prazo.
 </p>
 
-<p>Alguns exemplos de objetivos são:</p>
+<p>Por exemplo:</p>
 
 <ul>
-  <li>Comprar materiais para iniciar um pequeno negócio.</li>
-  <li>Preparar o pagamento de despesas escolares.</li>
-  <li>Reparar ou melhorar a habitação.</li>
-  <li>Comprar um equipamento necessário para trabalhar.</li>
-  <li>Construir uma reserva para emergências.</li>
-  <li>Reduzir gradualmente uma dívida existente.</li>
+  <li><strong>Curto prazo:</strong> comprar material escolar ou pagar uma conta.</li>
+  <li><strong>Médio prazo:</strong> comprar um computador ou iniciar um pequeno negócio.</li>
+  <li><strong>Longo prazo:</strong> construir uma casa ou preparar a educação dos filhos.</li>
 </ul>
 
 <p>
-Defina quanto dinheiro precisa, em quanto tempo pretende alcançar o objetivo e quanto consegue reservar regularmente.
+Escreva os seus objetivos, defina quanto dinheiro precisa e estabeleça um prazo realista. Depois, divida o valor necessário em pequenas metas de poupança.
 </p>
 
 <h2>10. Utilize ferramentas para controlar o dinheiro</h2>
 
 <p>
-Pode organizar as suas finanças com ferramentas simples. Não precisa de começar com aplicações complicadas.
+Não precisa de ferramentas complicadas para organizar as suas finanças. Pode começar com recursos simples e gratuitos.
 </p>
 
-<h3>Caderno de despesas</h3>
+<ul>
+  <li><strong>Caderno:</strong> para registar rendimentos e despesas diariamente.</li>
+  <li><strong>Google Sheets:</strong> para criar tabelas e acompanhar o orçamento.</li>
+  <li><strong>Aplicações bancárias:</strong> para consultar movimentos e saldos.</li>
+  <li><strong>Carteiras móveis:</strong> para acompanhar entradas e saídas de dinheiro.</li>
+</ul>
+
 <p>
-Um caderno permite registar diariamente os rendimentos, as compras, os pagamentos e o dinheiro que ainda tem disponível.
+Escolha uma ferramenta que consiga utilizar regularmente. A melhor ferramenta é aquela que facilita o seu controlo financeiro.
 </p>
 
-<h3>Google Sheets</h3>
 <p>
-O <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Google Sheets</a> permite criar tabelas para acompanhar despesas, organizar o orçamento e realizar cálculos.
+Pode experimentar o <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Google Sheets</a> para criar uma tabela simples de orçamento.
 </p>
 
-<h3>Aplicações bancárias</h3>
-<p>
-Se utiliza serviços bancários digitais, consulte regularmente os movimentos da conta e os comprovativos das operações. Utilize apenas aplicações oficiais e proteja os seus códigos de acesso.
-</p>
-
-<h3>Carteiras móveis</h3>
-<p>
-Serviços de dinheiro móvel podem facilitar pagamentos e transferências. Consulte sempre as tarifas, confirme o destinatário e guarde os comprovativos das operações.
-</p>
+<img class="article-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85" alt="Análise de dados e organização financeira">
+<p class="image-caption">Ferramentas digitais podem facilitar o acompanhamento das despesas.</p>
 
 <h2>11. Plano prático de organização financeira em sete dias</h2>
 
 <p>
-Se pretende começar a organizar melhor o seu dinheiro, experimente seguir este plano:
+Se não sabe por onde começar, experimente seguir este plano simples durante uma semana.
 </p>
 
 <table>
 <thead>
 <tr>
   <th>Dia</th>
-  <th>Atividade</th>
+  <th>Actividade</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>Dia 1</td><td>Identificar todas as fontes de rendimento.</td></tr>
-<tr><td>Dia 2</td><td>Anotar as despesas habituais.</td></tr>
-<tr><td>Dia 3</td><td>Separar as despesas essenciais das não essenciais.</td></tr>
-<tr><td>Dia 4</td><td>Preparar um orçamento mensal.</td></tr>
-<tr><td>Dia 5</td><td>Definir uma meta realista de poupança.</td></tr>
-<tr><td>Dia 6</td><td>Identificar despesas que podem ser reduzidas.</td></tr>
-<tr><td>Dia 7</td><td>Rever o plano e estabelecer objetivos financeiros.</td></tr>
+<tr><td>Dia 1</td><td>Anote todos os seus rendimentos.</td></tr>
+<tr><td>Dia 2</td><td>Registe as despesas habituais.</td></tr>
+<tr><td>Dia 3</td><td>Separe despesas essenciais e não essenciais.</td></tr>
+<tr><td>Dia 4</td><td>Prepare um orçamento mensal.</td></tr>
+<tr><td>Dia 5</td><td>Defina uma pequena meta de poupança.</td></tr>
+<tr><td>Dia 6</td><td>Identifique despesas que pode reduzir.</td></tr>
+<tr><td>Dia 7</td><td>Reveja o plano e estabeleça os próximos objetivos.</td></tr>
 </tbody>
 </table>
+
+<p>
+Depois dos sete dias, continue a acompanhar o seu dinheiro. A organização financeira é um hábito que deve ser mantido ao longo do tempo.
+</p>
 
 <h2>12. Hábitos que ajudam a melhorar a vida financeira</h2>
 
 <p>
-A organização financeira depende de hábitos desenvolvidos ao longo do tempo. Algumas práticas simples podem fazer diferença:
+Pequenas atitudes podem contribuir para uma gestão financeira mais equilibrada. Procure desenvolver hábitos como:
 </p>
 
 <ul>
-  <li>Planear as compras antes de gastar.</li>
-  <li>Registar as despesas regularmente.</li>
-  <li>Evitar compras por impulso.</li>
-  <li>Guardar comprovativos importantes.</li>
+  <li>Planear as compras antes de sair de casa.</li>
+  <li>Evitar gastos por impulso.</li>
+  <li>Registar as despesas diariamente.</li>
+  <li>Reservar dinheiro para necessidades futuras.</li>
   <li>Comparar preços e condições.</li>
-  <li>Procurar aprender sobre poupança e crédito.</li>
+  <li>Procurar aprender mais sobre educação financeira.</li>
   <li>Rever o orçamento no final de cada mês.</li>
-  <li>Adaptar os objetivos quando a situação financeira mudar.</li>
 </ul>
+
+<div class="destaque">
+<strong>Conselho importante:</strong> não compare a sua situação financeira com a de outras pessoas. Cada família tem rendimentos, responsabilidades e necessidades diferentes. Construa um plano adequado à sua realidade.
+</div>
 
 <h2>Conclusão</h2>
 
 <p>
-Organizar melhor o dinheiro em Moçambique começa com pequenas decisões: conhecer os rendimentos, controlar as despesas, preparar um orçamento e estabelecer prioridades.
+Organizar melhor o dinheiro em Moçambique começa com atitudes simples: conhecer os rendimentos, registar despesas, preparar um orçamento, poupar quando possível e evitar dívidas desnecessárias.
 </p>
 
 <p>
-Mesmo com rendimentos limitados, desenvolver hábitos financeiros responsáveis pode ajudar a compreender melhor a própria situação e a preparar objetivos futuros.
+Não é necessário ter um rendimento elevado para começar a desenvolver bons hábitos financeiros. O mais importante é tomar decisões conscientes e melhorar gradualmente a forma como utiliza o dinheiro.
 </p>
 
 <p>
-Não existe uma fórmula igual para todas as famílias. Cada pessoa deve adaptar o seu orçamento às necessidades, aos rendimentos e às responsabilidades que possui.
+Comece hoje, mesmo com pequenas mudanças. Com disciplina e planeamento, poderá ter maior controlo sobre as suas finanças e preparar-se melhor para o futuro.
 </p>
 
 <div class="fontes">
-<h3>Fontes e recursos úteis</h3>
-
-<p>
-Para aprofundar os conhecimentos sobre educação financeira, orçamento e serviços financeiros, consulte:
-</p>
+<h2>Fontes e recursos úteis</h2>
 
 <ul>
-<li><a href="https://www.bancomoc.mz/" target="_blank" rel="noopener noreferrer">Banco de Moçambique</a> — informações sobre o sistema financeiro e educação financeira.</li>
-<li><a href="https://www.bancomoc.mz/" target="_blank" rel="noopener noreferrer">Banco de Moçambique — serviços e publicações institucionais</a>.</li>
-<li><a href="https://www.consumerfinance.gov/consumer-tools/" target="_blank" rel="noopener noreferrer">Consumer Financial Protection Bureau</a> — materiais educativos sobre gestão financeira.</li>
-<li><a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Google Sheets</a> — ferramenta para organizar orçamentos e despesas.</li>
+  <li>
+    <a href="https://www.bancomoc.mz/" target="_blank" rel="noopener noreferrer">
+      Banco de Moçambique
+    </a> — informações sobre o sistema financeiro e educação financeira.
+  </li>
+  <li>
+    <a href="https://www.consumerfinance.gov/consumer-tools/" target="_blank" rel="noopener noreferrer">
+      Consumer Financial Protection Bureau
+    </a> — materiais educativos sobre gestão do dinheiro.
+  </li>
+  <li>
+    <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">
+      Google Sheets
+    </a> — ferramenta para organizar rendimentos e despesas.
+  </li>
 </ul>
 </div>
 
-<p class="meta">
-Publicado por: Equipa Livre da Pobreza<br>
-Categoria: Educação Financeira<br>
-Última atualização: 16 de dezembro de 2026
-</p>
-
-<a class="voltar" href="index.html">← Voltar à página inicial</a>
+<div class="article-navigation">
+  <a href="index.html">← Voltar à página inicial</a>
+  <a href="oportunidades.html">Ver oportunidades →</a>
+</div>
 
 </article>
-</main>
 
-<footer>
-  <strong>Livre da Pobreza</strong>
-  <p>A informação que inspira oportunidades.</p>
-  <p>
-    <a href="index.html">Início</a>
-    <a href="sobre.html">Sobre Nós</a>
-    <a href="contacto.html">Contacto</a>
-    <a href="privacidade.html">Privacidade</a>
-  </p>
-  <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
-  <p>Conteúdo educativo. Cada situação financeira é diferente.</p>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="logo" href="index.html">LIVRE <span>DA POBREZA</span></a>
+
+    <p>
+      Informação, oportunidades e conhecimento para construir um futuro melhor.
+    </p>
+
+    <div class="footer-links">
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="servicos.html">Serviços</a>
+    </div>
+
+    <p class="copyright">
+      © 2026 Livre da Pobreza. Todos os direitos reservados.
+    </p>
+  </div>
 </footer>
 
 </body>
-  </html>
-  
+      </html>
