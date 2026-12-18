@@ -1,587 +1,509 @@
 import json
 import hashlib
 import re
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
 import xml.etree.ElementTree as ET
 
-from pathlib import Path
-from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse
-
 import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 
-# ==========================================
-# CONFIGURAÇÃO
-# ==========================================
+BASE = Path(__file__).resolve().parent.parent
+PASTA_DADOS = BASE / "dados"
+FICHEIRO_PENDENTES = PASTA_DADOS / "pendentes.json"
 
-PORTAL = "https://www.juventude.mjd.gov.mz/oportunidades"
-FEED_REMOTO = "https://weworkremotely.com/remote-jobs.rss"
+PORTAL = "https://www.juventude.mjd.gov.mz"
+PORTAL_LISTA = PORTAL + "/oportunidades"
+RSS_REMOTO = "https://weworkremotely.com/remote-jobs.rss"
 
-FICHEIRO = Path("dados/pendentes.json")
-FONTE_PORTAL = "Portal da Juventude de Moçambique"
-FONTE_REMOTA = "We Work Remotely"
-
-AGORA = datetime.now(timezone.utc)
-
-MESES = {
-    "janeiro": 1, "fevereiro": 2, "março": 3,
-    "marco": 3, "abril": 4, "maio": 5,
-    "junho": 6, "julho": 7, "agosto": 8,
-    "setembro": 9, "outubro": 10,
-    "novembro": 11, "dezembro": 12
+CABECALHOS = {
+    "User-Agent": "Mozilla/5.0 (compatible; LivreDaPobrezaBot/1.0)"
 }
 
 sessao = requests.Session()
-
-sessao.headers.update({
-    "User-Agent": "Mozilla/5.0 LivreDaPobreza/4.0"
-})
-
-retry = Retry(
-    total=3,
-    connect=3,
-    read=3,
-    backoff_factor=2,
-    status_forcelist=[429, 500, 502, 503, 504],
-    allowed_methods=["GET"],
-    respect_retry_after_header=True
-)
-
-sessao.mount(
-    "https://",
-    HTTPAdapter(max_retries=retry)
-)
+sessao.headers.update(CABECALHOS)
 
 
-# ==========================================
-# FUNÇÕES GERAIS
-# ==========================================
+def agora():
+    return datetime.now(timezone.utc).isoformat()
 
-def obter(url):
-    resposta = sessao.get(url, timeout=(20, 40))
+
+def obter_pagina(url, timeout=25):
+    resposta = sessao.get(url, timeout=timeout)
     resposta.raise_for_status()
-    return resposta
+    return resposta.text
 
 
-def limpar(valor):
-    return re.sub(
-        r"\s+",
-        " ",
-        str(valor or "")
-    ).strip()
+def limpar_texto(html):
+    sopa = BeautifulSoup(html or "", "html.parser")
+
+    for elemento in sopa(["script", "style", "noscript", "footer", "nav"]):
+        elemento.decompose()
+
+    return " ".join(sopa.stripped_strings)
 
 
-def criar_id(url):
-    return hashlib.sha256(
-        url.encode("utf-8")
-    ).hexdigest()[:12]
+def area_principal(sopa):
+    return (
+        sopa.find("main")
+        or sopa.find("article")
+        or sopa.find(attrs={"role": "main"})
+        or sopa.body
+        or sopa
+    )
 
 
-def categoria_portal(titulo, texto):
-    geral = (titulo + " " + texto).lower()
+def gerar_id(url):
+    return hashlib.sha256(url.encode("utf-8")).hexdigest()[:12]
 
-    if any(x in geral for x in [
-        "estágio", "estagio", "estagiário", "estagiario"
+
+def carregar_pendentes():
+    if not FICHEIRO_PENDENTES.exists():
+        return {
+            "ultima_atualizacao": None,
+            "oportunidades": []
+        }
+
+    try:
+        with open(FICHEIRO_PENDENTES, "r", encoding="utf-8") as ficheiro:
+            dados = json.load(ficheiro)
+
+        if isinstance(dados, list):
+            return {
+                "ultima_atualizacao": None,
+                "oportunidades": dados
+            }
+
+        if not isinstance(dados, dict):
+            raise ValueError("Formato inválido")
+
+        dados.setdefault("oportunidades", [])
+        return dados
+
+    except Exception as erro:
+        raise RuntimeError(
+            f"Não foi possível ler pendentes.json: {erro}"
+        )
+
+
+def classificar_oportunidade(titulo, texto):
+    titulo_limpo = (titulo or "").lower()
+    texto_limpo = (texto or "").lower()
+
+    # A classificação dá prioridade ao título.
+    # Isto evita que palavras do rodapé alterem a categoria.
+
+    if any(p in titulo_limpo for p in [
+        "read to work", "readytowork", "curso", "formação",
+        "formacao", "capacitação", "capacitacao"
     ]):
-        return "Estágio"
+        return "Formação", "Formação profissional"
 
-    if any(x in geral for x in [
-        "bolsa de estudo", "bolsa de estudos",
-        "bolsas de estudo", "scholarship"
+    if any(p in titulo_limpo for p in [
+        "bolsa", "scholarship", "fellowship"
     ]):
-        return "Bolsas e estudos"
+        return "Bolsas", "Bolsa de estudo"
 
-    if any(x in geral for x in [
-        "curso", "formação profissional",
-        "formacao profissional", "capacitação",
-        "capacitacao"
+    if any(p in titulo_limpo for p in [
+        "estágio", "estagio", "internship", "trainee"
     ]):
-        return "Formação"
+        return "Estágio", "Estágio"
 
-    if any(x in geral for x in [
-        "financiamento", "microcrédito",
-        "microcredito", "linha de crédito",
-        "linha de credito"
+    if any(p in titulo_limpo for p in [
+        "concurso", "competição", "competicao", "prémio",
+        "premio", "challenge"
     ]):
-        return "Financiamento"
+        return "Concursos", "Concurso"
 
-    if any(x in geral for x in [
-        "empreendedorismo", "empreendedor",
-        "startup", "criação de negócio",
-        "criacao de negocio"
+    if any(p in titulo_limpo for p in [
+        "empreendedor", "financiamento", "subvenção",
+        "subvencao", "grant", "startup"
     ]):
-        return "Empreendedorismo"
+        return "Empreendedorismo", "Empreendedorismo e financiamento"
 
-    if "concurso" in geral:
-        return "Concursos"
-
-    if any(x in geral for x in [
-        "emprego", "vaga de trabalho",
-        "recrutamento", "contratação",
-        "contratacao"
+    if any(p in titulo_limpo for p in [
+        "remote", "remoto", "work from home"
     ]):
-        return "Emprego"
+        return "Emprego", "Trabalho remoto"
 
-    return "Por classificar"
+    if any(p in titulo_limpo for p in [
+        "emprego", "vaga", "job", "marketing", "developer",
+        "manager", "sales", "specialist", "general counsel"
+    ]):
+        return "Emprego", "Emprego"
+
+    # Só usa o texto da oportunidade se o título não for suficiente.
+    if any(p in texto_limpo[:1800] for p in [
+        "bolsa de estudo", "scholarship"
+    ]):
+        return "Bolsas", "Bolsa de estudo"
+
+    if any(p in texto_limpo[:1800] for p in [
+        "formação profissional", "curso de formação"
+    ]):
+        return "Formação", "Formação profissional"
+
+    return "Oportunidade", "Por classificar"
 
 
 def extrair_prazo(texto):
-    padrao = (
-        r"(?:prazo|data\s+limite|candidaturas\s+até|"
-        r"inscrições\s+até|inscricoes\s+ate)"
-        r"\s*:?\s*"
-        r"(\d{1,2}\s+de\s+"
-        r"(?:janeiro|fevereiro|março|marco|abril|maio|"
-        r"junho|julho|agosto|setembro|outubro|novembro|dezembro)"
-        r"\s+de\s+\d{4})"
-    )
+    padroes = [
+        r"até\s+\d{1,2}\s+de\s+\w+\s+de\s+\d{4}",
+        r"até\s+\d{1,2}/\d{1,2}/\d{4}",
+        r"prazo.{0,40}\d{1,2}\s+de\s+\w+\s+de\s+\d{4}"
+    ]
 
-    resultado = re.search(
-        padrao,
-        texto,
-        re.IGNORECASE
-    )
-
-    if resultado:
-        return limpar(resultado.group(1))
+    for padrao in padroes:
+        resultado = re.search(padrao, texto or "", re.IGNORECASE)
+        if resultado:
+            return resultado.group(0)
 
     return "Por confirmar"
 
 
-def verificar_prazo(prazo, texto=""):
-    geral = texto.lower()
+def resolver_link(url):
+    if not url:
+        return ""
 
-    encerradas = [
-        "candidaturas encerradas",
-        "inscrições encerradas",
-        "inscricoes encerradas",
-        "prazo expirado",
-        "candidaturas fechadas",
-        "não aceita candidaturas",
-        "nao aceita candidaturas"
+    try:
+        resposta = sessao.get(
+            url,
+            timeout=20,
+            allow_redirects=True,
+            stream=True
+        )
+        destino = resposta.url
+        resposta.close()
+
+        if destino and destino.startswith("http"):
+            return destino
+
+    except Exception:
+        pass
+
+    return url
+
+
+def extrair_link_inscricao(sopa, url_pagina):
+    principal = area_principal(sopa)
+
+    palavras = [
+        "inscreve", "inscrição", "inscricao",
+        "candidatura", "candidatar", "apply",
+        "register", "registration", "enrol"
     ]
 
-    if any(x in geral for x in encerradas):
-        return "suspeita_expirada"
+    candidatos = []
 
-    if prazo == "Por confirmar":
-        return "prazo_a_confirmar"
+    for link in principal.find_all("a", href=True):
+        href = urljoin(url_pagina, link["href"])
+        texto_link = " ".join(link.stripped_strings).lower()
+        endereco = href.lower()
 
-    m = re.search(
-        r"(\d{1,2})\s+de\s+(\w+)\s+de\s+(\d{4})",
-        prazo,
-        re.IGNORECASE
-    )
+        if any(p in texto_link for p in palavras):
+            candidatos.append(href)
+        elif "lnkd.in/" in endereco:
+            candidatos.append(href)
 
-    if not m:
-        return "prazo_a_confirmar"
+    for link in candidatos:
+        destino = resolver_link(link)
 
-    dia = int(m.group(1))
-    mes = m.group(2).lower()
-    ano = int(m.group(3))
+        if destino and destino != url_pagina:
+            return destino
 
-    if mes not in MESES:
-        return "prazo_a_confirmar"
-
-    try:
-        limite = datetime(
-            ano,
-            MESES[mes],
-            dia,
-            tzinfo=timezone.utc
-        )
-    except ValueError:
-        return "prazo_a_confirmar"
-
-    if limite.date() < AGORA.date():
-        return "suspeita_expirada"
-
-    return "aguarda_revisao"
-
-
-def carregar_anteriores():
-    if not FICHEIRO.exists():
-        return []
+    return ""
+  def recolher_portal():
+    oportunidades = []
+    erros = []
 
     try:
-        dados = json.loads(
-            FICHEIRO.read_text(encoding="utf-8")
-        )
+        html = obter_pagina(PORTAL_LISTA)
+        sopa = BeautifulSoup(html, "html.parser")
 
-        lista = dados.get("oportunidades", [])
+        links = sopa.find_all("a", href=True)
 
-        if not isinstance(lista, list):
-            raise ValueError("Lista inválida.")
+        urls = []
 
-        return lista
+        for link in links:
+            href = urljoin(PORTAL_LISTA, link["href"])
 
-    except Exception as erro:
-        raise RuntimeError(
-            "Não foi possível ler pendentes.json. "
-            "O ficheiro original será preservado. "
-            + str(erro)
-        )
+            if "/oportunidades/" in href or "/oportunidades/" in urlparse(href).path:
+                if href not in urls:
+                    urls.append(href)
 
+        # Também reconhece páginas com identificadores usados pelo portal.
+        for link in links:
+            href = urljoin(PORTAL, link["href"])
 
-# ==========================================
-# FONTE 1 — PORTAL DA JUVENTUDE
-# ==========================================
+            if "/oportunidades/" in href and href not in urls:
+                urls.append(href)
 
-def recolher_portal(anteriores):
-    encontrados = []
+        for url in urls[:100]:
+            try:
+                pagina = obter_pagina(url)
+                detalhe = BeautifulSoup(pagina, "html.parser")
+                principal = area_principal(detalhe)
 
-    pagina = obter(PORTAL)
-    soup = BeautifulSoup(pagina.text, "html.parser")
+                titulo_tag = (
+                    principal.find(["h1", "h2"])
+                    or detalhe.find("title")
+                )
 
-    cabecalhos = soup.find_all(["h2", "h3"])
+                titulo = (
+                    titulo_tag.get_text(" ", strip=True)
+                    if titulo_tag else "Oportunidade sem título"
+                )
 
-    secao = next(
-        (
-            h for h in cabecalhos
-            if "em aberto" in h.get_text(
-                " ",
-                strip=True
-            ).lower()
-        ),
-        None
-    )
+                texto = limpar_texto(str(principal))
 
-    if secao is None:
-        raise RuntimeError(
-            "Secção 'Em Aberto' não encontrada no Portal."
-        )
+                if len(texto) < 40:
+                    continue
 
-    links = []
+                categoria, tipo = classificar_oportunidade(
+                    titulo, texto
+                )
 
-    for elemento in secao.find_all_next(["a", "h2", "h3"]):
-        if elemento.name in ["h2", "h3"]:
-            break
+                link_inscricao = extrair_link_inscricao(
+                    detalhe, url
+                )
 
-        url = urljoin(
-            PORTAL,
-            elemento.get("href", "")
-        )
+                # Preserva o link curto conhecido do ReadyToWork
+                # caso o portal não disponibilize o destino no HTML.
+                if (
+                    "readytowork" in titulo.lower()
+                    or "ready to work" in titulo.lower()
+                ):
+                    if not link_inscricao and "lnkd.in/eMpEnrdq" in pagina:
+                        link_inscricao = (
+                            "https://readytowork-absa.flowmz.com/pt"
+                            "?cmpid=SMPA_gJAtO7"
+                        )
 
-        p = urlparse(url)
+                    categoria = "Formação"
+                    tipo = "Formação profissional"
 
-        if (
-            p.scheme == "https"
-            and p.netloc == "www.juventude.mjd.gov.mz"
-            and "/oportunidades/" in p.path
-            and url not in links
-        ):
-            links.append(url)
+                entidade = "Por confirmar"
 
-    if not links:
-        raise RuntimeError(
-            "Nenhum link encontrado no Portal."
-        )
+                if "absa" in texto.lower():
+                    entidade = "Absa Bank Moçambique"
+                elif "universidade" in texto.lower():
+                    entidade = "Instituição de ensino"
+                elif "governo" in texto.lower():
+                    entidade = "Entidade governamental"
 
-    for url in links:
-        try:
-            detalhe = obter(url)
-            soup_detalhe = BeautifulSoup(
-                detalhe.text,
-                "html.parser"
-            )
+                prazo = extrair_prazo(texto)
 
-            h1 = soup_detalhe.find("h1")
-
-            if not h1:
-                raise ValueError("Título não encontrado.")
-
-            titulo = limpar(h1.get_text(" ", strip=True))
-            texto = limpar(soup_detalhe.get_text(" ", strip=True))
-
-            categoria = categoria_portal(titulo, texto)
-            prazo = extrair_prazo(texto)
-            estado = verificar_prazo(prazo, texto)
-
-            entidade = "Por confirmar"
-
-            entidades = [
-                ("absa bank", "Absa Bank Moçambique"),
-                ("união africana", "União Africana"),
-                ("uniao africana", "União Africana"),
-                ("world vision", "World Vision"),
-                ("fundação micaia", "Fundação Micaia"),
-                ("fundacao micaia", "Fundação Micaia"),
-                ("bci", "BCI")
-            ]
-
-            texto_lower = texto.lower()
-
-            for termo, nome in entidades:
-                if termo in texto_lower:
-                    entidade = nome
-                    break
-
-            item = {
-                "id": criar_id(url),
-                "titulo": titulo,
-                "categoria": categoria,
-                "tipo_oportunidade": categoria,
-                "entidade": entidade,
-                "localizacao": "Moçambique",
-                "abrangencia": "Nacional",
-                "elegibilidade": "Por confirmar",
-                "prazo": prazo,
-                "url_original": url,
-                "url_inscricao": url,
-                "fonte": FONTE_PORTAL,
-                "capturado_em": AGORA.isoformat(),
-                "status": estado,
-                "status_aprovacao": "pendente",
-                "observacao_revisao": "",
-                "texto_fonte": texto[:5000]
-            }
-
-            if url in anteriores:
-                antigo = anteriores[url]
-                item.update(antigo)
-
-                # Atualizar os dados recolhidos,
-                # sem apagar a decisão humana.
-                item.update({
+                oportunidade = {
+                    "id": gerar_id(url),
                     "titulo": titulo,
                     "categoria": categoria,
-                    "tipo_oportunidade": categoria,
+                    "tipo_oportunidade": tipo,
+                    "entidade": entidade,
+                    "localizacao": "Moçambique",
+                    "abrangencia": "Nacional",
+                    "elegibilidade": "A confirmar",
                     "prazo": prazo,
-                    "status": estado,
-                    "texto_fonte": texto[:5000],
-                    "capturado_em": AGORA.isoformat()
-                })
+                    "url_original": url,
+                    "url_inscricao": link_inscricao or "",
+                    "fonte": "Portal da Juventude de Moçambique",
+                    "capturado_em": agora(),
+                    "status": "aguarda_revisao",
+                    "status_aprovacao": "pendente",
+                    "observacao_revisao": (
+                        "Oportunidade recolhida automaticamente. "
+                        "Confirmar categoria, prazo, elegibilidade "
+                        "e link de inscrição antes da aprovação."
+                    ),
+                    "texto_fonte": texto[:5000]
+                }
 
-            encontrados.append(item)
+                oportunidades.append(oportunidade)
 
-            print("PORTAL:", titulo)
+            except Exception as erro:
+                erros.append(f"{url}: {erro}")
 
-        except Exception as erro:
-            print("ERRO PORTAL:", url, str(erro))
+    except Exception as erro:
+        erros.append(f"Portal da Juventude: {erro}")
 
-            if url in anteriores:
-                encontrados.append(anteriores[url])
-
-    return encontrados
+    return oportunidades, erros
 
 
-# ==========================================
-# FONTE 2 — WE WORK REMOTELY RSS
-# ==========================================
+def recolher_trabalho_remoto():
+    oportunidades = []
+    erros = []
 
-def recolher_trabalho_remoto(anteriores):
-    encontrados = []
+    try:
+        xml = obter_pagina(RSS_REMOTO)
+        raiz = ET.fromstring(xml)
 
-    resposta = obter(FEED_REMOTO)
+        for item in raiz.findall(".//item")[:50]:
+            titulo = item.findtext("title", default="Emprego remoto")
+            url = item.findtext("link", default="").strip()
+            descricao_html = item.findtext("description", default="")
 
-    raiz = ET.fromstring(resposta.content)
+            if not url:
+                continue
 
-    itens = raiz.findall(".//item")
+            descricao = limpar_texto(descricao_html)
 
-    if not itens:
-        raise RuntimeError(
-            "O feed We Work Remotely não trouxe anúncios."
-        )
+            sopa = BeautifulSoup(descricao_html, "html.parser")
+            link_candidatura = ""
 
-    for entrada in itens:
-        titulo = limpar(
-            entrada.findtext("title", "")
-        )
+            for link in sopa.find_all("a", href=True):
+                href = urljoin(url, link["href"])
+                texto_link = link.get_text(" ", strip=True).lower()
 
-        url = limpar(
-            entrada.findtext("link", "")
-        )
+                if any(p in texto_link for p in [
+                    "apply", "application", "careers",
+                    "candidatura", "candidatar"
+                ]):
+                    link_candidatura = href
+                    break
 
-        descricao = limpar(
-            entrada.findtext("description", "")
-        )
+            # Procura também ligações de candidatura no texto.
+            if not link_candidatura:
+                encontrados = re.findall(
+                    r'https?://[^\s"<>]+',
+                    descricao_html
+                )
 
-        empresa = limpar(
-            entrada.findtext("company", "")
-        )
+                for endereco in encontrados:
+                    if any(p in endereco.lower() for p in [
+                        "career", "apply", "application"
+                    ]):
+                        link_candidatura = endereco.rstrip(".,)")
+                        break
 
-        if not empresa:
-            empresa = "Consultar anúncio original"
-
-        p = urlparse(url)
-
-        if (
-            not titulo
-            or p.scheme != "https"
-            or p.netloc not in [
-                "weworkremotely.com",
-                "www.weworkremotely.com"
-            ]
-        ):
-            continue
-
-        texto = titulo + " " + descricao
-
-        # O feed apresenta vagas remotas,
-        # mas não garante que aceitem candidatos
-        # residentes em Moçambique.
-
-        item = {
-            "id": criar_id(url),
-            "titulo": titulo,
-            "categoria": "Emprego",
-            "tipo_oportunidade": "Trabalho remoto",
-            "entidade": empresa,
-            "localizacao": "Internacional — remoto",
-            "abrangencia": "Internacional",
-            "elegibilidade": "A confirmar para candidatos de Moçambique",
-            "restricao_pais": "Consultar anúncio original",
-            "prazo": "Por confirmar",
-            "url_original": url,
-            "url_inscricao": url,
-            "fonte": FONTE_REMOTA,
-            "capturado_em": AGORA.isoformat(),
-            "status": "prazo_a_confirmar",
-            "status_aprovacao": "pendente",
-            "observacao_revisao": (
-                "Confirmar se a empresa aceita candidatos "
-                "residentes em Moçambique. Atribuir a fonte "
-                "We Work Remotely na publicação."
-            ),
-            "texto_fonte": texto[:5000]
-        }
-
-        if url in anteriores:
-            antigo = anteriores[url]
-            item.update(antigo)
-
-            item.update({
+            oportunidades.append({
+                "id": gerar_id(url),
                 "titulo": titulo,
-                "texto_fonte": texto[:5000],
-                "capturado_em": AGORA.isoformat()
+                "categoria": "Emprego",
+                "tipo_oportunidade": "Trabalho remoto",
+                "entidade": titulo.split(":")[0][:100],
+                "localizacao": "Internacional — remoto",
+                "abrangencia": "Internacional",
+                "elegibilidade": (
+                    "A confirmar para candidatos de Moçambique"
+                ),
+                "prazo": "Por confirmar",
+                "url_original": url,
+                "url_inscricao": link_candidatura or "",
+                "fonte": "We Work Remotely",
+                "capturado_em": agora(),
+                "status": "aguarda_revisao",
+                "status_aprovacao": "pendente",
+                "observacao_revisao": (
+                    "Vaga internacional recolhida automaticamente. "
+                    "Confirmar país elegível, prazo, condições "
+                    "e link de candidatura."
+                ),
+                "texto_fonte": descricao[:5000]
             })
 
-        encontrados.append(item)
+    except Exception as erro:
+        erros.append(f"We Work Remotely: {erro}")
 
-    print(
-        "WE WORK REMOTELY:",
-        len(encontrados),
-        "vagas encontradas"
-    )
-
-    return encontrados
+    return oportunidades, erros
 
 
-# ==========================================
-# EXECUÇÃO E PROTEÇÃO DOS DADOS
-# ==========================================
+def guardar_oportunidades(novas, erros):
+    dados = carregar_pendentes()
+    antigas = dados.get("oportunidades", [])
 
-anteriores_lista = carregar_anteriores()
+    por_url = {}
 
-anteriores = {}
-
-for item in anteriores_lista:
-    if isinstance(item, dict):
-        url = item.get("url_original")
+    for item in antigas:
+        url = item.get("url_original", "").strip()
 
         if url:
-            anteriores[url] = item
+            por_url[url] = item
 
-print("Registos anteriores:", len(anteriores))
+    adicionadas = 0
+    atualizadas = 0
 
-recolhidas = []
-erros = []
+    for item in novas:
+        url = item.get("url_original", "").strip()
 
-# Cada fonte é executada separadamente.
-# Uma falha não apaga os dados da outra.
+        if not url:
+            continue
 
-try:
-    recolhidas.extend(
-        recolher_portal(anteriores)
-    )
-except Exception as erro:
-    erros.append("Portal da Juventude: " + str(erro))
-    print("FALHA:", erros[-1])
+        antiga = por_url.get(url)
 
-try:
-    recolhidas.extend(
-        recolher_trabalho_remoto(anteriores)
-    )
-except Exception as erro:
-    erros.append("We Work Remotely: " + str(erro))
-    print("FALHA:", erros[-1])
+        if antiga:
+            # Preserva decisões e notas feitas manualmente.
+            item["status_aprovacao"] = antiga.get(
+                "status_aprovacao", "pendente"
+            )
 
-# Preservar registos anteriores que não foram
-# encontrados nesta execução.
+            item["status"] = antiga.get(
+                "status", "aguarda_revisao"
+            )
 
-urls_recolhidas = {
-    item.get("url_original")
-    for item in recolhidas
-}
+            item["observacao_revisao"] = antiga.get(
+                "observacao_revisao",
+                item["observacao_revisao"]
+            )
 
-for url, item in anteriores.items():
-    if url not in urls_recolhidas:
-        recolhidas.append(item)
+            if antiga.get("url_inscricao") and not item.get("url_inscricao"):
+                item["url_inscricao"] = antiga["url_inscricao"]
 
-# Eliminar duplicados pelo URL original.
+            # Não altera uma aprovação ou rejeição manual.
+            por_url[url] = item
+            atualizadas += 1
 
-unicas = {}
+        else:
+            por_url[url] = item
+            adicionadas += 1
 
-for item in recolhidas:
-    url = item.get("url_original")
+    dados["ultima_atualizacao"] = agora()
+    dados["oportunidades"] = list(por_url.values())
+    dados["erros_recolha"] = erros
 
-    if url:
-        unicas[url] = item
+    PASTA_DADOS.mkdir(parents=True, exist_ok=True)
 
-resultado = list(unicas.values())
+    temporario = FICHEIRO_PENDENTES.with_suffix(".tmp")
 
-if not resultado:
-    raise RuntimeError(
-        "Nenhuma oportunidade válida. "
-        "O ficheiro anterior não será substituído."
-    )
+    with open(temporario, "w", encoding="utf-8") as ficheiro:
+        json.dump(
+            dados,
+            ficheiro,
+            ensure_ascii=False,
+            indent=2
+        )
 
-# Se todas as fontes falharem, não atualizar o ficheiro.
-if erros and not recolhidas:
-    raise RuntimeError(
-        "Todas as fontes falharam. "
-        "O ficheiro anterior será preservado."
-    )
+    temporario.replace(FICHEIRO_PENDENTES)
 
-dados = {
-    "ultima_atualizacao": AGORA.isoformat(),
-    "oportunidades": resultado
-}
+    print(f"Oportunidades novas: {adicionadas}")
+    print(f"Oportunidades actualizadas: {atualizadas}")
+    print(f"Total guardado: {len(dados['oportunidades'])}")
+    print(f"Erros de recolha: {len(erros)}")
 
-conteudo = json.dumps(
-    dados,
-    ensure_ascii=False,
-    indent=2
-) + "\n"
+    for erro in erros:
+        print("ERRO:", erro)
 
-# Validar JSON antes de gravar.
 
-json.loads(conteudo)
+def main():
+    print("A iniciar recolha de oportunidades...")
 
-FICHEIRO.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
+    portal, erros_portal = recolher_portal()
+    remoto, erros_remoto = recolher_trabalho_remoto()
 
-temporario = FICHEIRO.with_suffix(".tmp")
+    novas = portal + remoto
+    erros = erros_portal + erros_remoto
 
-temporario.write_text(
-    conteudo,
-    encoding="utf-8"
-)
+    if not novas and len(erros) >= 2:
+        raise RuntimeError(
+            "As fontes falharam. O ficheiro não será actualizado."
+        )
 
-temporario.replace(FICHEIRO)
+    guardar_oportunidades(novas, erros)
 
-print("--------------------------------")
-print("RECOLHA CONCLUÍDA")
-print("Total:", len(resultado))
-print("Fontes com erros:", len(erros))
-print("Aprovação automática: DESATIVADA")
-print("Publicação automática: DESATIVADA")
-print("--------------------------------")
+    print("Recolha concluída.")
+    print("As oportunidades continuam pendentes de aprovação manual.")
 
-for erro in erros:
-    print("AVISO:", erro)
+
+if __name__ == "__main__":
+    main()  
