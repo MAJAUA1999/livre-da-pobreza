@@ -9,10 +9,8 @@
 <title>Como Começar um Pequeno Negócio em Moçambique com Pouco Dinheiro | Livre da Pobreza</title>
 
 <meta name="description" content="Descubra como começar um pequeno negócio em Moçambique com pouco dinheiro. Conheça ideias de negócios, como organizar o capital, conquistar clientes e evitar prejuízos.">
-
 <meta name="keywords" content="pequenos negócios em Moçambique, negócio com pouco dinheiro, ideias de negócio, empreendedorismo, ganhar dinheiro em Moçambique">
-
-<meta name="author" content="Livre da Pobreza">
+<meta name="author" content="Equipa Livre da Pobreza">
 <meta name="robots" content="index, follow">
 
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-pequeno-negocio.html">
@@ -68,14 +66,21 @@ a:hover {
   text-decoration: underline;
 }
 
+img {
+  max-width: 100%;
+}
+
 .site-header {
   background: #030303;
   border-bottom: 1px solid var(--borda);
-  padding: 15px 18px;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .header-conteudo {
-  max-width: 1050px;
+  max-width: 1100px;
   margin: auto;
   display: flex;
   justify-content: space-between;
@@ -96,75 +101,75 @@ a:hover {
 
 .menu {
   display: flex;
-  gap: 17px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .menu a {
   color: #eeeeee;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
-.container {
-  width: 92%;
-  max-width: 850px;
-  margin: 28px auto;
+.menu a:hover {
+  color: var(--verde);
 }
 
-.artigo {
-  background: var(--cartao);
-  border: 1px solid var(--borda);
-  border-radius: 12px;
-  padding: 28px;
+.hero {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 50px 18px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.91), rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--borda);
+}
+
+.hero-conteudo {
+  max-width: 900px;
+  margin: auto;
 }
 
 .categoria {
   display: inline-block;
   background: #123b25;
   color: var(--verde);
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: bold;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
-h1 {
-  font-size: 34px;
+.hero h1 {
+  font-size: clamp(27px, 5vw, 42px);
   line-height: 1.3;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
-.subtitulo {
-  color: var(--suave);
-  font-size: 17px;
-  margin-bottom: 20px;
+.hero p {
+  color: #dddddd;
+  font-size: 15px;
+  max-width: 700px;
+  margin: auto;
 }
 
-.meta {
-  color: var(--suave);
-  font-size: 13px;
-  margin-bottom: 22px;
+.container {
+  width: 92%;
+  max-width: 950px;
+  margin: 30px auto;
 }
 
-.imagem-artigo {
-  margin: 22px 0;
-}
-
-.imagem-artigo img {
-  display: block;
-  width: 100%;
-  max-height: 420px;
-  object-fit: cover;
-  border-radius: 10px;
+.artigo {
+  background: var(--cartao);
   border: 1px solid var(--borda);
-}
-
-.imagem-artigo figcaption {
-  color: var(--suave);
-  font-size: 12px;
-  text-align: center;
-  margin-top: 7px;
+  border-radius: 12px;
+  padding: 30px;
+  overflow: hidden;
 }
 
 .artigo p {
@@ -176,13 +181,15 @@ h1 {
   color: var(--verde);
   font-size: 24px;
   line-height: 1.4;
-  margin: 30px 0 12px;
+  margin: 32px 0 12px;
+  border-left: 3px solid var(--verde);
+  padding-left: 12px;
 }
 
 .artigo h3 {
   color: #ffffff;
   font-size: 19px;
-  margin: 22px 0 8px;
+  margin: 23px 0 9px;
 }
 
 .artigo ul,
@@ -196,12 +203,45 @@ h1 {
   color: #e6e6e6;
 }
 
+.subtitulo {
+  color: var(--suave) !important;
+  font-size: 17px;
+  margin-bottom: 15px !important;
+}
+
+.meta {
+  color: var(--suave);
+  font-size: 13px;
+  margin: 12px 0 22px;
+}
+
+.imagem-artigo {
+  margin: 23px 0;
+}
+
+.imagem-artigo img {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+}
+
+.imagem-artigo figcaption {
+  color: var(--suave);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
 .caixa-destaque {
   background: #10291b;
   border-left: 4px solid var(--verde);
   border-radius: 7px;
   padding: 17px;
-  margin: 22px 0;
+  margin: 23px 0;
+  color: #e5f5eb;
 }
 
 .caixa-aviso {
@@ -209,7 +249,45 @@ h1 {
   border-left: 4px solid #d99a45;
   border-radius: 7px;
   padding: 17px;
+  margin: 23px 0;
+  color: #f6e7d2;
+}
+
+.negocios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
   margin: 22px 0;
+}
+
+.negocio-card {
+  background: var(--cartao2);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.negocio-card img {
+  display: block;
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+}
+
+.negocio-card-conteudo {
+  padding: 15px;
+}
+
+.negocio-card h3 {
+  color: var(--verde);
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.negocio-card p {
+  color: var(--suave);
+  font-size: 14px;
+  margin: 0;
 }
 
 .leia-tambem {
@@ -233,7 +311,7 @@ h1 {
   display: inline-block;
   background: var(--verde-escuro);
   color: white;
-  padding: 11px 18px;
+  padding: 10px 16px;
   border-radius: 7px;
   margin: 8px 5px 8px 0;
   font-weight: bold;
@@ -245,6 +323,14 @@ h1 {
   text-decoration: none;
 }
 
+.autor {
+  border-top: 1px solid var(--borda);
+  margin-top: 30px;
+  padding-top: 18px;
+  color: var(--suave);
+  font-size: 13px;
+}
+
 .voltar {
   display: inline-block;
   margin: 22px 0 5px;
@@ -253,10 +339,15 @@ h1 {
 .site-footer {
   background: #030303;
   border-top: 1px solid var(--borda);
-  padding: 25px 18px;
+  padding: 28px 18px;
   text-align: center;
   color: var(--suave);
   font-size: 13px;
+}
+
+.site-footer strong {
+  color: var(--verde);
+  font-size: 17px;
 }
 
 .footer-links {
@@ -264,20 +355,25 @@ h1 {
   justify-content: center;
   flex-wrap: wrap;
   gap: 16px;
-  margin: 12px 0;
+  margin: 13px 0;
 }
 
 .footer-links a {
   color: var(--verde);
 }
 
-@media (max-width: 600px) {
+a:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 4px;
+}
+
+@media(max-width: 650px) {
   body {
     font-size: 15px;
   }
 
   .site-header {
-    padding: 13px;
+    padding: 12px;
   }
 
   .header-conteudo {
@@ -291,36 +387,45 @@ h1 {
   }
 
   .menu {
-    gap: 12px;
+    gap: 11px;
   }
 
   .menu a {
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding: 40px 15px;
   }
 
   .container {
     width: 94%;
-    margin: 17px auto;
+    margin: 18px auto;
   }
 
   .artigo {
-    padding: 17px;
-  }
-
-  h1 {
-    font-size: 26px;
-  }
-
-  .subtitulo {
-    font-size: 15px;
+    padding: 18px;
   }
 
   .artigo h2 {
     font-size: 21px;
   }
 
+  .subtitulo {
+    font-size: 15px;
+  }
+
   .imagem-artigo img {
-    max-height: 280px;
+    max-height: 270px;
+  }
+
+  .negocios-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .negocio-card img {
+    height: 190px;
   }
 }
 </style>
@@ -344,8 +449,8 @@ h1 {
     "@type": "Organization",
     "name": "Livre da Pobreza"
   },
-  "datePublished": "2026-12-16",
-  "dateModified": "2026-12-16",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
   "mainEntityOfPage": "https://majaua1999.github.io/livre-da-pobreza/artigo-pequeno-negocio.html"
 }
 </script>
@@ -367,20 +472,26 @@ h1 {
   </div>
 </header>
 
+<section class="hero">
+  <div class="hero-conteudo">
+    <span class="categoria">PEQUENOS NEGÓCIOS</span>
+
+    <h1>Como Começar um Pequeno Negócio em Moçambique com Pouco Dinheiro</h1>
+
+    <p>
+      Descubra ideias práticas, aprenda a organizar o seu pequeno capital
+      e conheça os primeiros passos para construir um negócio sustentável
+      em Moçambique.
+    </p>
+  </div>
+</section>
+
 <div class="container">
 <main>
 <article class="artigo">
 
-<span class="categoria">PEQUENOS NEGÓCIOS</span>
-
-<h1>Como Começar um Pequeno Negócio em Moçambique com Pouco Dinheiro</h1>
-
-<p class="subtitulo">
-Descubra ideias práticas, aprenda a organizar o seu pequeno capital e conheça os primeiros passos para construir um negócio sustentável em Moçambique.
-</p>
-
 <div class="meta">
-  Por Equipa Livre da Pobreza | 16 de Dezembro de 2026
+  Por Equipa Livre da Pobreza | 18 de Dezembro de 2026
 </div>
 
 <figure class="imagem-artigo">
@@ -388,48 +499,68 @@ Descubra ideias práticas, aprenda a organizar o seu pequeno capital e conheça 
     src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85"
     alt="Produtos frescos organizados num mercado, representando uma oportunidade de pequeno negócio"
     loading="eager">
-  <figcaption>Um pequeno negócio pode começar com produtos simples e investimento controlado.</figcaption>
+  <figcaption>
+    Um pequeno negócio pode começar com produtos simples e investimento controlado.
+  </figcaption>
 </figure>
 
 <p>
-Começar um pequeno negócio em Moçambique é uma possibilidade para quem deseja criar uma fonte de rendimento, trabalhar por conta própria ou melhorar a situação financeira da família.
+Começar um pequeno negócio em Moçambique é uma possibilidade para quem
+deseja criar uma fonte de rendimento, trabalhar por conta própria ou
+melhorar a situação financeira da família.
 </p>
 
 <p>
-Muitas pessoas acreditam que é necessário ter muito dinheiro para abrir uma empresa. Na realidade, alguns negócios podem começar em pequena escala, utilizando recursos disponíveis, conhecimentos pessoais e uma boa compreensão das necessidades dos clientes.
+Muitas pessoas acreditam que é necessário ter muito dinheiro para abrir
+uma empresa. Na realidade, alguns negócios podem começar em pequena escala,
+utilizando recursos disponíveis, conhecimentos pessoais e uma boa
+compreensão das necessidades dos clientes.
 </p>
 
 <p>
-No entanto, ter uma ideia não é suficiente. É importante estudar o mercado, calcular os custos, escolher produtos ou serviços adequados e controlar o dinheiro desde o primeiro dia.
+No entanto, ter uma ideia não é suficiente. É importante estudar o mercado,
+calcular os custos, escolher produtos ou serviços adequados e controlar
+o dinheiro desde o primeiro dia.
 </p>
 
 <div class="caixa-destaque">
   <strong>Ideia principal:</strong>
-  Não comece por investir todo o dinheiro que tem. Comece pequeno, teste se existem clientes e aumente o negócio gradualmente quando houver procura.
+  Não comece por investir todo o dinheiro que tem. Comece pequeno,
+  teste se existem clientes e aumente o negócio gradualmente quando
+  houver procura.
 </div>
 
 <h2>1. É possível começar um negócio com pouco dinheiro?</h2>
 
 <p>
-Sim. Existem atividades que podem começar com um investimento reduzido, especialmente quando não exigem instalações comerciais, equipamentos caros ou muitos trabalhadores.
+Sim. Existem atividades que podem começar com um investimento reduzido,
+especialmente quando não exigem instalações comerciais, equipamentos
+caros ou muitos trabalhadores.
 </p>
 
 <p>
-Por exemplo, uma pessoa pode começar a vender produtos alimentares, roupas, acessórios, produtos de higiene ou prestar pequenos serviços na sua comunidade.
+Por exemplo, uma pessoa pode começar a vender produtos alimentares,
+roupas, acessórios, produtos de higiene ou prestar pequenos serviços
+na sua comunidade.
 </p>
 
 <p>
-O valor necessário depende do tipo de negócio, da localização, dos fornecedores e da dimensão inicial. Por isso, não existe um montante único que sirva para todos.
+O valor necessário depende do tipo de negócio, da localização,
+dos fornecedores e da dimensão inicial. Por isso, não existe um
+montante único que sirva para todos.
 </p>
 
 <h2>2. Antes de começar, observe as necessidades da sua comunidade</h2>
 
 <p>
-Um dos primeiros passos é descobrir o que as pessoas da sua zona precisam e estão dispostas a comprar.
+Um dos primeiros passos é descobrir o que as pessoas da sua zona
+precisam e estão dispostas a comprar.
 </p>
 
 <p>
-Observe os mercados, bairros, escolas, paragens, zonas comerciais e locais com movimento. Procure identificar produtos ou serviços que sejam procurados regularmente.
+Observe os mercados, bairros, escolas, paragens, zonas comerciais
+e locais com movimento. Procure identificar produtos ou serviços
+que sejam procurados regularmente.
 </p>
 
 <h3>Perguntas que deve fazer</h3>
@@ -443,30 +574,94 @@ Observe os mercados, bairros, escolas, paragens, zonas comerciais e locais com m
 </ul>
 
 <p>
-Converse também com potenciais clientes. Uma pequena pesquisa pode ajudar a evitar gastos desnecessários e a escolher uma atividade com melhores possibilidades de venda.
+Converse também com potenciais clientes. Uma pequena pesquisa pode
+ajudar a evitar gastos desnecessários e a escolher uma atividade
+com melhores possibilidades de venda.
 </p>
-</article>
-</main>
-</div>
 
 <h2>3. Ideias de pequenos negócios para começar em Moçambique</h2>
 
 <p>
-Existem várias atividades que podem ser iniciadas em pequena escala. A melhor escolha depende da procura na sua comunidade, dos seus conhecimentos e do dinheiro disponível.
+Existem várias atividades que podem ser iniciadas em pequena escala.
+A melhor escolha depende da procura na sua comunidade, dos seus
+conhecimentos e do dinheiro disponível.
 </p>
+
+<div class="negocios-grid">
+
+  <div class="negocio-card">
+    <img
+      src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85"
+      alt="Produtos alimentares num mercado"
+      loading="lazy">
+    <div class="negocio-card-conteudo">
+      <h3>Produtos alimentares</h3>
+      <p>
+        Venda de alimentos de consumo frequente, de acordo com
+        a procura da comunidade.
+      </p>
+    </div>
+  </div>
+
+  <div class="negocio-card">
+    <img
+      src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=85"
+      alt="Roupas numa loja"
+      loading="lazy">
+    <div class="negocio-card-conteudo">
+      <h3>Roupa e acessórios</h3>
+      <p>
+        Comercialização de vestuário, calçado, bolsas e pequenos acessórios.
+      </p>
+    </div>
+  </div>
+
+  <div class="negocio-card">
+    <img
+      src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85"
+      alt="Produtos de padaria e lanches"
+      loading="lazy">
+    <div class="negocio-card-conteudo">
+      <h3>Bebidas e lanches</h3>
+      <p>
+        Venda de água, sumos, sandes e outros produtos alimentares.
+      </p>
+    </div>
+  </div>
+
+  <div class="negocio-card">
+    <img
+      src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=85"
+      alt="Espaço de serviços de beleza"
+      loading="lazy">
+    <div class="negocio-card-conteudo">
+      <h3>Serviços de beleza</h3>
+      <p>
+        Serviços de cabeleireiro, tranças, manicure e cuidados pessoais.
+      </p>
+    </div>
+  </div>
+
+</div>
 
 <h3>3.1. Venda de produtos alimentares</h3>
 
 <p>
-A venda de produtos alimentares pode ser uma opção para quem vive perto de zonas residenciais, mercados ou locais com circulação de pessoas.
+A venda de produtos alimentares pode ser uma opção para quem vive
+perto de zonas residenciais, mercados ou locais com circulação
+de pessoas.
 </p>
 
 <p>
-Pode começar com produtos de consumo frequente, como tomate, cebola, batata, arroz, farinha, ovos ou outros alimentos procurados na sua zona.
+Pode começar com produtos de consumo frequente, como tomate,
+cebola, batata, arroz, farinha, ovos ou outros alimentos procurados
+na sua zona.
 </p>
 
 <p>
-Antes de comprar mercadoria, verifique os preços dos fornecedores e escolha produtos que tenham possibilidade de venda rápida. Tenha cuidado com produtos perecíveis para evitar perdas.
+Antes de comprar mercadoria, verifique os preços dos fornecedores
+e escolha produtos que tenham possibilidade de venda rápida.
+Tenha cuidado com produtos perecíveis para evitar perdas.
 </p>
 
 <figure class="imagem-artigo">
@@ -474,33 +669,42 @@ Antes de comprar mercadoria, verifique os preços dos fornecedores e escolha pro
     src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85"
     alt="Pessoa a realizar uma compra num pequeno estabelecimento comercial"
     loading="lazy">
-  <figcaption>Conhecer os clientes e controlar as vendas ajuda a organizar o negócio.</figcaption>
+  <figcaption>
+    Conhecer os clientes e controlar as vendas ajuda a organizar o negócio.
+  </figcaption>
 </figure>
 
 <h3>3.2. Venda de roupa e acessórios</h3>
 
 <p>
-Roupas, calçado, bolsas e acessórios podem ser vendidos através de uma pequena banca, em casa ou pelas redes sociais.
+Roupas, calçado, bolsas e acessórios podem ser vendidos através de
+uma pequena banca, em casa ou pelas redes sociais.
 </p>
 
 <p>
-Uma estratégia é começar com poucos artigos e observar quais despertam maior interesse. Evite comprar grandes quantidades sem conhecer a procura.
+Uma estratégia é começar com poucos artigos e observar quais
+despertam maior interesse. Evite comprar grandes quantidades
+sem conhecer a procura.
 </p>
 
 <h3>3.3. Venda de bebidas e lanches</h3>
 
 <p>
-Em locais com movimento, a venda de água, sumos, bolachas, sandes e outros lanches pode representar uma oportunidade.
+Em locais com movimento, a venda de água, sumos, bolachas,
+sandes e outros lanches pode representar uma oportunidade.
 </p>
 
 <p>
-É importante manter a higiene, conservar corretamente os alimentos e respeitar as regras aplicáveis à atividade.
+É importante manter a higiene, conservar corretamente os alimentos
+e respeitar as regras aplicáveis à atividade.
 </p>
 
 <h3>3.4. Serviços de beleza e cuidados pessoais</h3>
 
 <p>
-Quem possui conhecimentos de cabeleireiro, tranças, manicure ou outros cuidados pessoais pode começar por atender clientes em casa ou mediante marcação.
+Quem possui conhecimentos de cabeleireiro, tranças, manicure
+ou outros cuidados pessoais pode começar por atender clientes
+em casa ou mediante marcação.
 </p>
 
 <p>
@@ -510,8 +714,10 @@ Neste tipo de atividade, a qualidade do serviço, a higiene e o bom atendimento 
 <h3>3.5. Serviços digitais</h3>
 
 <p>
-Também existem oportunidades relacionadas com o uso do telemóvel e do computador. Dependendo das suas competências, pode prestar serviços como:
+Se possui um telemóvel ou computador e sabe utilizar algumas ferramentas digitais, pode prestar serviços a pessoas, estudantes e pequenos negócios.
 </p>
+
+<p>Alguns exemplos são:</p>
 
 <ul>
   <li>Criação de cartazes e convites digitais.</li>
@@ -522,297 +728,329 @@ Também existem oportunidades relacionadas com o uso do telemóvel e do computad
 </ul>
 
 <p>
-Antes de oferecer um serviço, pratique, prepare exemplos do seu trabalho e explique claramente ao cliente o que está incluído no preço.
+Comece por oferecer serviços que sabe executar com qualidade. Apresente exemplos do seu trabalho e combine claramente os preços e prazos com os clientes.
 </p>
 
 <h3>3.6. Criação de aves ou outros pequenos animais</h3>
 
 <p>
-Em determinadas zonas, a criação de galinhas e outras atividades de pequena produção podem ser consideradas. Porém, exigem alimentação, espaço, cuidados sanitários e conhecimento sobre os custos.
+A criação de galinhas, patos ou outros pequenos animais pode ser uma atividade interessante em locais onde existe procura por ovos, carne ou animais para criação.
 </p>
 
 <p>
-Faça primeiro uma pesquisa sobre a procura e os requisitos locais antes de investir.
+Antes de começar, informe-se sobre alimentação, espaço, cuidados sanitários, custos e possíveis doenças. Também deve pesquisar a procura e as exigências locais para esta atividade.
 </p>
 
-<h2>4. Como escolher o negócio certo</h2>
+<div class="caixa-aviso">
+  <strong>Atenção:</strong>
+  A criação de animais exige acompanhamento e despesas contínuas. Não comece sem conhecer os custos de alimentação, cuidados veterinários e manutenção.
+</div>
+
+<h2>4. Como escolher o negócio certo?</h2>
 
 <p>
-Não escolha uma atividade apenas porque outra pessoa está a ganhar dinheiro com ela. Um negócio que funciona numa determinada cidade ou bairro pode não ter a mesma procura noutro lugar.
+Nem todas as ideias são adequadas para todas as pessoas. Antes de decidir, compare as possibilidades e escolha uma atividade que consiga gerir com os recursos disponíveis.
 </p>
 
-<p>
-Compare as ideias tendo em conta os seguintes fatores:
-</p>
+<p>Considere os seguintes fatores:</p>
 
 <ul>
   <li><strong>Procura:</strong> existem pessoas interessadas no produto ou serviço?</li>
   <li><strong>Capital:</strong> consegue começar sem comprometer todo o seu dinheiro?</li>
-  <li><strong>Concorrência:</strong> como pode oferecer um atendimento ou produto melhor?</li>
-  <li><strong>Fornecedores:</strong> consegue comprar com regularidade e a preços adequados?</li>
-  <li><strong>Localização:</strong> os clientes conseguem encontrar facilmente o seu negócio?</li>
-  <li><strong>Experiência:</strong> possui conhecimentos ou consegue aprender o necessário?</li>
+  <li><strong>Concorrência:</strong> quantas pessoas já oferecem a mesma coisa?</li>
+  <li><strong>Fornecedores:</strong> consegue comprar materiais ou produtos a preços razoáveis?</li>
+  <li><strong>Localização:</strong> existe movimento de potenciais clientes?</li>
+  <li><strong>Experiência:</strong> possui conhecimentos necessários para realizar a atividade?</li>
 </ul>
 
 <div class="caixa-destaque">
-  <strong>Conselho:</strong>
-  Escolha uma ideia que consiga testar em pequena escala. A primeira meta deve ser descobrir se existem clientes reais, não montar imediatamente um negócio grande.
+  **Dica:** escolha um negócio que resolva uma necessidade real. É melhor começar com uma atividade simples que compreende do que investir numa ideia que ainda não conhece.
 </div>
 
 <h2>5. Como organizar o pouco dinheiro disponível</h2>
 
 <p>
-A gestão do capital é uma das partes mais importantes de qualquer pequeno negócio. Mesmo uma atividade com boas vendas pode ter dificuldades quando o dinheiro é utilizado sem planeamento.
+A organização do capital é uma das partes mais importantes de um pequeno negócio. Mesmo que comece com pouco dinheiro, deve planear como vai utilizá-lo.
 </p>
 
-<p>
-Antes de começar, faça uma lista dos gastos necessários:
-</p>
+<p>Antes de iniciar, faça uma lista das despesas necessárias:</p>
 
 <ul>
-  <li>Compra inicial de mercadoria ou materiais.</li>
-  <li>Transporte e deslocações.</li>
-  <li>Embalagens e outros materiais.</li>
-  <li>Equipamentos indispensáveis.</li>
+  <li>Compra do primeiro stock ou dos materiais.</li>
+  <li>Transporte para adquirir os produtos.</li>
+  <li>Embalagens e outros materiais de apoio.</li>
+  <li>Equipamentos necessários para trabalhar.</li>
   <li>Despesas de funcionamento.</li>
   <li>Uma pequena reserva para imprevistos, se possível.</li>
 </ul>
 
 <p>
-Não utilize todo o capital na compra de mercadoria. Reserve dinheiro para despesas necessárias e para repor os produtos que forem vendidos.
+Não utilize todo o capital na compra de mercadoria. Reserve uma parte para despesas que podem surgir durante o funcionamento do negócio.
 </p>
+
+<figure class="imagem-artigo">
+  <img
+    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85"
+    alt="Planeamento de despesas e organização financeira"
+    loading="lazy">
+  <figcaption>
+    Anotar despesas e planear o capital ajuda a evitar dificuldades financeiras.
+  </figcaption>
+</figure>
 
 <h2>6. Como calcular o preço de venda</h2>
 
 <p>
-Para definir o preço de um produto, precisa de conhecer o custo total envolvido na sua compra e venda.
+Um erro comum é definir o preço de venda sem considerar todas as despesas. Para evitar prejuízos, deve conhecer o custo total de cada produto ou serviço.
 </p>
 
-<p>
-Imagine que compra um produto por 100 meticais e gasta mais 10 meticais em transporte e outros custos diretamente relacionados. O custo total é de 110 meticais.
-</p>
-
-<p>
-Se vender esse produto por 140 meticais, a diferença de 30 meticais representa a margem antes de outras despesas ainda não incluídas.
-</p>
+<p>Veja um exemplo simples:</p>
 
 <div class="caixa-destaque">
-  <strong>Exemplo:</strong>
-  <p>Preço de compra: 100 MT</p>
-  <p>Outros custos: 10 MT</p>
-  <p>Custo total: 110 MT</p>
+  <p><strong>Exemplo de cálculo:</strong></p>
+  <p>Preço de compra de um produto: 100 MT</p>
+  <p>Transporte e outros custos atribuídos ao produto: 10 MT</p>
+  <p><strong>Custo total: 110 MT</strong></p>
   <p>Preço de venda: 140 MT</p>
   <p><strong>Diferença: 30 MT</strong></p>
 </div>
 
 <p>
-Este exemplo é apenas ilustrativo. Para calcular o lucro real, desconte todas as despesas do negócio, incluindo custos que não estejam diretamente ligados a cada produto.
+Neste exemplo, os 30 MT representam a diferença entre o preço de venda e os custos considerados. Ainda será necessário descontar outras despesas que não tenham sido incluídas no cálculo.
+</p>
+
+<p>
+Por isso, não confunda dinheiro recebido com lucro. O lucro real só pode ser calculado depois de considerar todos os custos do negócio.
 </p>
 
 <h2>7. Separe o dinheiro pessoal do dinheiro do negócio</h2>
 
 <p>
-Um erro frequente é utilizar o dinheiro das vendas para despesas pessoais sem registar os movimentos.
+Quando começa a vender, pode ser tentador utilizar o dinheiro das vendas para despesas pessoais. Contudo, misturar os dois valores dificulta perceber se o negócio está realmente a dar resultados.
 </p>
 
-<p>
-Desde o primeiro dia, procure manter um registo simples de:
-</p>
+<p>Procure registar:</p>
 
 <ul>
-  <li>Quanto dinheiro investiu.</li>
-  <li>Quanto gastou em mercadoria.</li>
-  <li>Quanto vendeu por dia.</li>
-  <li>Quanto gastou em transporte e outras despesas.</li>
-  <li>Quanto ficou disponível depois de pagar os custos.</li>
+  <li>Quanto dinheiro investiu inicialmente.</li>
+  <li>Quanto gastou na compra de mercadorias.</li>
+  <li>Quanto vendeu em cada dia.</li>
+  <li>Quais foram as despesas.</li>
+  <li>Quanto dinheiro continua disponível.</li>
 </ul>
 
 <p>
-Pode utilizar um caderno ou uma folha de cálculo no telemóvel. O importante é registar as entradas e saídas de dinheiro com regularidade.
+Pode utilizar um caderno, uma folha de cálculo ou uma aplicação simples no telemóvel. O importante é manter os registos atualizados.
 </p>
-  
 
 <h2>8. Como conseguir os primeiros clientes</h2>
 
 <p>
-Depois de organizar o negócio, precisa de apresentar os seus produtos ou serviços às pessoas que podem comprá-los.
+Um negócio precisa de clientes para funcionar. No início, pode começar por divulgar os seus produtos ou serviços junto das pessoas que já conhece.
 </p>
 
-<p>
-Não é necessário gastar muito dinheiro em publicidade no início. Pode começar com estratégias simples:
-</p>
+<p>Algumas estratégias úteis são:</p>
 
 <ul>
-  <li>Informar familiares, amigos e vizinhos sobre o negócio.</li>
-  <li>Utilizar o WhatsApp para apresentar produtos e preços.</li>
-  <li>Publicar fotografias reais dos produtos nas redes sociais.</li>
-  <li>Atender os clientes com respeito e pontualidade.</li>
-  <li>Pedir recomendações a clientes satisfeitos.</li>
-  <li>Manter os preços e as condições de venda claros.</li>
+  <li>Informar familiares, amigos e vizinhos sobre a atividade.</li>
+  <li>Divulgar os produtos nos estados do WhatsApp.</li>
+  <li>Criar uma página comercial no Facebook, se for necessário.</li>
+  <li>Utilizar fotografias reais dos produtos.</li>
+  <li>Atender os clientes com respeito e responsabilidade.</li>
+  <li>Indicar preços e condições de venda de forma clara.</li>
+  <li>Pedir aos clientes satisfeitos que recomendem o negócio.</li>
 </ul>
-
-<p>
-A confiança é muito importante. Cumpra aquilo que promete, evite apresentar informações falsas e procure resolver os problemas dos clientes de forma responsável.
-</p>
 
 <figure class="imagem-artigo">
   <img
     src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85"
-    alt="Empreendedores reunidos a planear e organizar um pequeno negócio"
+    alt="Pessoas a trabalhar e organizar atividades comerciais"
     loading="lazy">
-  <figcaption>Planeamento, organização e colaboração ajudam a desenvolver uma atividade comercial.</figcaption>
+  <figcaption>
+    Um bom atendimento pode ajudar a conquistar confiança e recomendações.
+  </figcaption>
 </figure>
+
+<p>
+A confiança é muito importante. Cumpra os acordos, seja transparente e procure resolver os problemas dos clientes de forma responsável.
+</p>
 
 <h2>9. Utilize as ferramentas digitais para divulgar o negócio</h2>
 
 <p>
-O telemóvel pode ser uma ferramenta útil para promover uma pequena atividade comercial. Com acesso à internet, é possível comunicar com clientes, divulgar produtos e acompanhar pedidos.
-</p>
-
-<p>
-Algumas ferramentas que pode explorar são:
+As ferramentas digitais podem ajudar a apresentar produtos, comunicar com clientes e organizar as atividades comerciais.
 </p>
 
 <ul>
-  <li><strong>WhatsApp:</strong> comunicação com clientes e apresentação de produtos.</li>
-  <li><strong>Facebook:</strong> divulgação de produtos e contacto com comunidades locais.</li>
-  <li><strong>Instagram:</strong> publicação de fotografias e vídeos dos produtos.</li>
-  <li><strong>Canva:</strong> criação de cartazes e materiais publicitários.</li>
-  <li><strong>Folhas de cálculo:</strong> registo de vendas, despesas e mercadorias.</li>
+  <li><strong>WhatsApp:</strong> comunicar com clientes e apresentar produtos.</li>
+  <li><strong>Facebook:</strong> divulgar produtos e alcançar pessoas da comunidade.</li>
+  <li><strong>Instagram:</strong> publicar fotografias e vídeos dos produtos ou serviços.</li>
+  <li><strong>Canva:</strong> preparar cartazes e materiais publicitários.</li>
+  <li><strong>Folhas de cálculo:</strong> registar vendas, despesas e stock.</li>
 </ul>
 
 <p>
-Escolha apenas as ferramentas de que realmente precisa. Não é obrigatório utilizar todas para começar.
+Não precisa de utilizar todas estas ferramentas ao mesmo tempo. Escolha apenas aquelas que realmente ajudam o seu negócio.
 </p>
 
 <h2>10. Formalização e cumprimento das regras</h2>
 
 <p>
-À medida que o negócio cresce, informe-se sobre as obrigações legais, fiscais e administrativas aplicáveis à atividade que pretende exercer.
+Dependendo do tipo e da dimensão da atividade, poderá ser necessário cumprir procedimentos de registo, licenciamento, obrigações fiscais ou outras exigências administrativas.
 </p>
 
 <p>
-Dependendo do tipo e da dimensão do negócio, poderá ser necessário tratar de registos, licenças, autorizações ou outros procedimentos junto das entidades competentes em Moçambique.
+Informe-se junto das autoridades competentes e dos serviços locais antes de iniciar uma atividade que esteja sujeita a autorização.
 </p>
 
 <p>
-Também é importante respeitar as regras de higiene, segurança, proteção dos consumidores e utilização de espaços comerciais, quando aplicáveis.
+Se trabalhar com alimentos, animais ou serviços que envolvam segurança e saúde, tenha atenção especial às condições de higiene, conservação e proteção dos consumidores.
 </p>
 
 <div class="caixa-aviso">
-  <strong>Atenção:</strong>
-  Não assuma que todas as atividades podem funcionar sem autorização. Confirme os requisitos junto das autoridades locais antes de iniciar uma atividade que esteja sujeita a licenciamento.
+  <strong>Importante:</strong>
+  As exigências podem variar conforme a atividade e a localização. Não presuma que todas as atividades podem funcionar sem licença ou autorização.
 </div>
 
 <h2>11. Erros que deve evitar ao começar</h2>
 
 <p>
-Muitos pequenos negócios enfrentam dificuldades por causa de decisões que poderiam ter sido evitadas. Tenha atenção aos seguintes erros:
+Alguns erros podem comprometer um negócio mesmo quando existe procura pelos produtos ou serviços.
 </p>
 
 <ul>
-  <li>Investir todo o dinheiro sem testar a procura.</li>
-  <li>Comprar mercadoria em grandes quantidades sem conhecer os clientes.</li>
+  <li>Investir todo o dinheiro disponível sem deixar uma reserva.</li>
+  <li>Comprar grandes quantidades de produtos sem testar a procura.</li>
   <li>Misturar o dinheiro pessoal com o dinheiro do negócio.</li>
-  <li>Vender sem calcular os custos e as margens.</li>
+  <li>Definir preços sem calcular os custos.</li>
   <li>Fazer dívidas sem um plano realista de pagamento.</li>
-  <li>Ignorar a concorrência e as necessidades dos consumidores.</li>
-  <li>Desistir sem analisar os resultados e identificar os problemas.</li>
+  <li>Ignorar a concorrência e as necessidades dos clientes.</li>
+  <li>Desistir sem analisar os problemas e procurar melhorias.</li>
 </ul>
+
+<p>
+Quando as vendas não correm como esperado, procure identificar as causas. Pode ser necessário ajustar os preços, melhorar a divulgação, mudar os produtos ou procurar outro público.
+</p>
 
 <h2>12. Um plano simples para os primeiros 30 dias</h2>
 
 <p>
-Pode utilizar o primeiro mês para testar a sua ideia e perceber se existe procura suficiente.
+Um plano inicial pode ajudar a transformar uma ideia numa atividade organizada. O exemplo seguinte pode ser adaptado à sua realidade.
 </p>
 
-<h3>Primeira semana: pesquisa</h3>
-<p>
-Observe o mercado, converse com potenciais clientes, compare fornecedores e escolha uma ideia que corresponda aos seus recursos.
-</p>
+<div class="caixa-destaque">
+  <h3>Primeira semana — Pesquisa</h3>
+  <ul>
+    <li>Observar o mercado e os concorrentes.</li>
+    <li>Conversar com potenciais clientes.</li>
+    <li>Escolher uma ideia de negócio.</li>
+    <li>Pesquisar fornecedores e preços.</li>
+  </ul>
+</div>
 
-<h3>Segunda semana: preparação</h3>
-<p>
-Faça as contas, defina os produtos ou serviços, organize os materiais necessários e informe-se sobre eventuais requisitos legais.
-</p>
+<div class="caixa-destaque">
+  <h3>Segunda semana — Preparação</h3>
+  <ul>
+    <li>Calcular os custos iniciais.</li>
+    <li>Definir os produtos ou serviços.</li>
+    <li>Preparar os materiais necessários.</li>
+    <li>Verificar eventuais exigências legais.</li>
+  </ul>
+</div>
 
-<h3>Terceira semana: início das vendas</h3>
-<p>
-Comece em pequena escala, divulgue o negócio e registe todas as vendas e despesas.
-</p>
+<div class="caixa-destaque">
+  <h3>Terceira semana — Início das vendas</h3>
+  <ul>
+    <li>Começar em pequena escala.</li>
+    <li>Divulgar os produtos ou serviços.</li>
+    <li>Atender os primeiros clientes.</li>
+    <li>Registar vendas e despesas.</li>
+  </ul>
+</div>
 
-<h3>Quarta semana: avaliação</h3>
-<p>
-Analise o que vendeu, quais foram os custos, que produtos tiveram maior procura e o que precisa de melhorar.
-</p>
+<div class="caixa-destaque">
+  <h3>Quarta semana — Avaliação</h3>
+  <ul>
+    <li>Verificar quanto conseguiu vender.</li>
+    <li>Comparar receitas e despesas.</li>
+    <li>Identificar os produtos mais procurados.</li>
+    <li>Decidir o que precisa de melhorar.</li>
+  </ul>
+</div>
 
 <p>
-Este plano é uma orientação. O tempo necessário pode variar conforme a atividade e as condições locais.
+Este calendário é apenas uma orientação. Algumas atividades podem exigir mais tempo de preparação, autorizações ou investimento.
 </p>
 
 <h2>13. Conclusão: comece pequeno e cresça com organização</h2>
 
 <p>
-Começar um pequeno negócio em Moçambique com pouco dinheiro é possível em determinadas atividades, mas exige pesquisa, disciplina e capacidade de adaptação.
+Começar um pequeno negócio em Moçambique com pouco dinheiro pode ser possível em determinadas atividades, mas exige pesquisa, disciplina, paciência e capacidade de adaptação.
 </p>
 
 <p>
-Não precisa de começar com uma loja grande ou muitos produtos. Pode começar por testar uma ideia simples, conquistar os primeiros clientes e reinvestir uma parte dos resultados no desenvolvimento do negócio.
+Não precisa de começar com uma loja grande ou muitos produtos. Pode iniciar com uma atividade simples, conhecer os seus clientes e aumentar gradualmente quando tiver melhores condições.
 </p>
 
 <p>
-O mais importante é conhecer os seus custos, controlar o dinheiro, oferecer qualidade e tomar decisões com base na realidade do mercado.
+O mais importante é conhecer os custos, controlar o dinheiro, oferecer produtos ou serviços de qualidade e tomar decisões com base na procura real do mercado.
 </p>
 
 <div class="caixa-destaque">
-  <strong>Uma última recomendação:</strong>
-  Não procure apenas uma ideia que promete muito dinheiro. Procure uma necessidade real que consiga resolver com os recursos e conhecimentos que possui.
+  <strong>Mensagem do Livre da Pobreza:</strong>
+  Procure resolver uma necessidade real da sua comunidade com os recursos e conhecimentos que possui. Um começo pequeno, quando bem organizado, pode representar o primeiro passo para construir uma atividade sustentável.
+</div>
+
+<div class="autor">
+  <strong>Publicado por:</strong> Equipa Livre da Pobreza<br>
+  <strong>Área:</strong> Empreendedorismo e desenvolvimento económico<br>
+  <strong>Última atualização:</strong> 18 de Dezembro de 2026
 </div>
 
 <div class="leia-tambem">
-  <h3>Leia também no Livre da Pobreza</h3>
+  <h3>Leia também</h3>
   <ul>
-    <li><a href="artigo-ganhar-dinheiro.html">Como ganhar dinheiro pela internet em Moçambique</a></li>
-    <li><a href="artigo-inteligencia-artificial.html">Como a inteligência artificial pode criar oportunidades</a></li>
-    <li><a href="artigo-ferramentas-digitais.html">Ferramentas digitais úteis para o seu dia a dia</a></li>
-    <li><a href="artigo-educacao-financeira.html">Como melhorar a sua educação financeira</a></li>
-    <li><a href="artigo-trabalho-remoto.html">Como encontrar trabalho remoto em Moçambique</a></li>
-    <li><a href="oportunidades.html">Consultar oportunidades</a></li>
+    <li><a href="artigo-ganhar-dinheiro.html">Como começar a ganhar dinheiro pela internet em Moçambique</a></li>
+    <li><a href="artigo-inteligencia-artificial.html">Como utilizar a Inteligência Artificial para criar oportunidades de rendimento</a></li>
+    <li><a href="artigo-ferramentas-digitais.html">Ferramentas digitais que pode utilizar para trabalhar e aprender</a></li>
+    <li><a href="artigo-educacao-financeira.html">Educação financeira: como organizar melhor o seu dinheiro</a></li>
+    <li><a href="artigo-trabalho-remoto.html">Como encontrar oportunidades de trabalho remoto</a></li>
+    <li><a href="oportunidades.html">Consultar oportunidades de emprego, bolsas e formação</a></li>
   </ul>
 </div>
 
-<div class="leia-tambem">
-  <h3>Explore o nosso site</h3>
-  <p>
-    O Livre da Pobreza partilha conteúdos educativos sobre pequenos negócios, emprego, tecnologia e oportunidades.
-  </p>
-  <a class="botao" href="index.html">Visitar página inicial</a>
-  <a class="botao" href="oportunidades.html">Ver oportunidades</a>
-  <a class="botao" href="contacto.html">Contactar</a>
-</div>
+<h2>Explore o Livre da Pobreza</h2>
 
-<a class="voltar" href="index.html">← Voltar à página inicial</a>
+<p>
+Continue a descobrir conteúdos e oportunidades que podem ajudar no seu desenvolvimento pessoal e profissional.
+</p>
+
+<a href="index.html" class="botao">Página inicial</a>
+<a href="oportunidades.html" class="botao">Ver oportunidades</a>
+<a href="contacto.html" class="botao">Contactar-nos</a>
+
+<a href="index.html" class="voltar">← Voltar à página inicial</a>
 
 </article>
 </main>
 </div>
 
 <footer class="site-footer">
-  <p><strong>Livre da Pobreza</strong></p>
-  <p>A informação que ajuda a transformar ideias em oportunidades.</p>
+  <strong>LIVRE DA POBREZA</strong>
 
-  <nav class="footer-links" aria-label="Links do rodapé">
+  <p>Emprego, educação e desenvolvimento.</p>
+
+  <div class="footer-links">
     <a href="sobre.html">Sobre nós</a>
     <a href="contacto.html">Contacto</a>
     <a href="privacidade.html">Privacidade</a>
     <a href="afiliados.html">Afiliados</a>
     <a href="servicos.html">Serviços</a>
     <a href="anuncie.html">Anuncie</a>
-  </nav>
+  </div>
 
   <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
 </footer>
 
 </body>
-  </html>
-
+</html>
