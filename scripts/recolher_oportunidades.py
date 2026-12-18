@@ -524,23 +524,82 @@ def extrair_prazo(texto):
     return "Por confirmar"
 
 
-def verificar_prazo(prazo):
-    if prazo == "Por confirmar":
-        return "prazo_a_confirmar"
 
-    try:
-        data = datetime.strptime(
-            prazo,
-            "%d/%m/%Y"
-        ).date()
+def verificar_prazo(prazo, texto=""):
+    data_principal = None
 
-        if data < HOJE:
+    if prazo != "Por confirmar":
+        try:
+            data_principal = datetime.strptime(
+                prazo,
+                "%d/%m/%Y"
+            ).date()
+        except ValueError:
+            data_principal = None
+
+    conteudo = texto or ""
+
+    # Procurar datas associadas ao encerramento
+    # de candidaturas, inscrições ou financiamentos.
+    padroes_encerramento = [
+        r"(?:termina|terminou|encerra|encerrou|"
+        r"terminará|encerrará|prazo final|"
+        r"candidaturas até|inscrições até)"
+        r"[^.!?\n]{0,120}?"
+        r"(\d{1,2})\s+de\s+([a-zçã]+)\s+de\s+(\d{4})",
+
+        r"(?:termina|terminou|encerra|encerrou|"
+        r"terminará|encerrará|prazo final)"
+        r"[^.!?\n]{0,120}?"
+        r"(\d{1,2})/(\d{1,2})/(\d{4})"
+    ]
+
+    datas_encerramento = []
+
+    for indice, padrao in enumerate(padroes_encerramento):
+        for resultado in re.finditer(
+            padrao,
+            conteudo,
+            re.I
+        ):
+            try:
+                grupos = resultado.groups()
+
+                if indice == 0:
+                    dia = int(grupos[0])
+                    mes = MESES.get(grupos[1].lower())
+                    ano = int(grupos[2])
+                else:
+                    dia, mes, ano = map(int, grupos)
+
+                if mes:
+                    data = date(ano, mes, dia)
+                    datas_encerramento.append(data)
+
+            except (ValueError, TypeError):
+                continue
+
+    # Uma data de encerramento antiga contradiz
+    # um prazo futuro apresentado no cabeçalho.
+    for data_encerramento in datas_encerramento:
+        if data_encerramento < HOJE:
+
+            if (
+                data_principal
+                and data_principal != data_encerramento
+            ):
+                return "suspensa_verificacao"
+
             return "suspeita_expirada"
 
-        return "aguarda_revisao"
-
-    except ValueError:
+    if data_principal is None:
         return "prazo_a_confirmar"
+
+    if data_principal < HOJE:
+        return "suspeita_expirada"
+
+    return "aguarda_revisao"
+        
 
 
 # =========================================================
