@@ -1,5 +1,22 @@
 
 {
-  "ultima_atualizacao": null,
-  "oportunidades": []
+  "ultima_atualizacao": "2026-12-18T06:28:35.745265+00:00",
+  "oportunidades": [
+    {
+      "id": "b90a35296253",
+      "titulo": "Curso ReadyToWork — 10.ª edição",
+      "categoria": "Formação",
+      "entidade": "Absa Bank Moçambique",
+      "localizacao": "Moçambique",
+      "prazo": "31 de dezembro de 2026",
+      "url_original": "https://www.juventude.mjd.gov.mz/oportunidades/cmwuioxpa0asm3nk3krlrhxwv",
+      "url_inscricao": "https://readytowork-absa.flowmz.com/pt?cmpid=SMPA_gJAtO7",
+      "fonte": "Portal da Juventude de Moçambique",
+      "capturado_em": "2026-12-18T06:28:35.745265+00:00",
+      "status": "aberta",
+      "status_aprovacao": "aprovada",
+      "observacao_revisao": "Oportunidade verificada no Portal da Juventude e na página de inscrição Ready to Work. O prazo de 31 de dezembro de 2026 é o anunciado pelo Portal da Juventude e não foi confirmado independentemente na página de inscrição.",
+      "texto_fonte": "O Absa Bank Moçambique apresenta a 10.ª edição do programa Ready to Work, com três cursos de aprendizagem: Grow Your Opportunities, orientado para emprego e carreira; Grow Your Idea, orientado para empreendedorismo; e Grow Your Image, orientado para desenvolvimento pessoal. O programa pretende desenvolver competências profissionais, financeiras, interpessoais e empresariais. A página do programa indica abrangência nacional e aprendizagem online. Público-alvo e condições devem ser confirmados na página de inscrição."
+    }
+  ]
 }
