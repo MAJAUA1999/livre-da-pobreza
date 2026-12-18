@@ -33,7 +33,7 @@ HOJE = date.today()
 CABECALHOS = {
     "User-Agent": (
         "Mozilla/5.0 "
-        "(compatible; LivreDaPobrezaBot/3.0)"
+        "(compatible; LivreDaPobrezaBot/4.0)"
     )
 }
 
@@ -77,7 +77,19 @@ MESES = {
     "setembro": 9,
     "outubro": 10,
     "novembro": 11,
-    "dezembro": 12
+    "dezembro": 12,
+    "january": 1,
+    "february": 2,
+    "march": 3,
+    "april": 4,
+    "may": 5,
+    "june": 6,
+    "july": 7,
+    "august": 8,
+    "september": 9,
+    "october": 10,
+    "november": 11,
+    "december": 12
 }
 
 PAISES = {
@@ -315,15 +327,13 @@ def classificar_oportunidade(titulo, texto):
         "marketing",
         "sales",
         "counsel",
-        "emprego",
         "assistente",
         "técnico",
         "tecnico"
     ]):
         return "Emprego", "Emprego"
 
-    # Alguns portais apresentam a categoria no texto.
-    cabecalho = c[:350].lower()
+    cabecalho = c[:350]
 
     if re.search(r"\bemprego\b", cabecalho):
         return "Emprego", "Emprego"
@@ -338,39 +348,31 @@ def classificar_oportunidade(titulo, texto):
 def identificar_localizacao(texto):
     conteudo = (texto or "").lower()
 
-    # Usar apenas o cabeçalho antes do prazo.
-    # Evita confundir países citados no corpo do anúncio.
     cabecalho = re.split(
         r"\bprazo\s*:",
         conteudo,
         maxsplit=1
     )[0]
 
-    if (
-        "moçambique" in cabecalho
-        or "mozambique" in cabecalho
-        or "maputo" in cabecalho
-        or "nacional" in cabecalho
-    ):
+    if any(p in cabecalho for p in [
+        "moçambique",
+        "mozambique",
+        "maputo",
+        "nacional"
+    ]):
         return "Moçambique"
 
-    if (
-        "etiópia" in cabecalho
-        or "ethiopia" in cabecalho
-    ):
+    if any(p in cabecalho for p in [
+        "etiópia",
+        "ethiopia"
+    ]):
         return "Etiópia"
 
-    if (
-        "áfrica do sul" in cabecalho
-        or "south africa" in cabecalho
-    ):
+    if any(p in cabecalho for p in [
+        "áfrica do sul",
+        "south africa"
+    ]):
         return "África do Sul"
-
-    if (
-        "africa" in cabecalho
-        or "áfrica" in cabecalho
-    ):
-        return "África"
 
     if any(p in cabecalho for p in [
         "worldwide",
@@ -380,12 +382,13 @@ def identificar_localizacao(texto):
     ]):
         return "Internacional"
 
-    # Procurar países apenas no cabeçalho.
+    if "africa" in cabecalho or "áfrica" in cabecalho:
+        return "África"
+
     for chave, pais in PAISES.items():
         if chave in cabecalho:
             return pais
 
-    # União Africana: elegibilidade regional.
     if any(p in conteudo for p in [
         "african union member states",
         "estados-membros da união africana",
@@ -458,11 +461,16 @@ def identificar_elegibilidade(texto):
 
     if any(p in conteudo for p in [
         "citizens of african union member states",
+        "citizens of member states of the african union",
+        "nationals of au member states",
+        "african union member countries",
         "cidadãos dos estados-membros da união africana"
     ]):
         return (
-            "Cidadãos dos Estados-Membros da "
-            "União Africana; confirmar os restantes requisitos"
+            "O critério de nacionalidade inclui cidadãos "
+            "dos Estados-Membros da União Africana. "
+            "Candidatos moçambicanos poderão cumprir este "
+            "critério, sujeitos aos restantes requisitos."
         )
 
     if (
@@ -480,11 +488,29 @@ def identificar_elegibilidade(texto):
 # =========================================================
 # 8. EXTRAÇÃO E VERIFICAÇÃO DE PRAZOS
 # =========================================================
+def converter_data(dia, mes, ano):
+    try:
+        if isinstance(mes, str):
+            if mes.isdigit():
+                mes = int(mes)
+            else:
+                mes = MESES.get(mes.lower())
+
+        if not mes:
+            return None
+
+        return date(
+            int(ano),
+            int(mes),
+            int(dia)
+        )
+
+    except (ValueError, TypeError):
+        return None
 
 def extrair_prazo(texto):
     conteudo = texto or ""
 
-    # Dar prioridade a datas associadas a expressões de prazo.
     padroes_prioritarios = [
         r"(?:prazo|deadline|candidaturas até|inscrições até)"
         r"\s*:?\s*(\d{1,2})\s+de\s+([a-zçã]+)"
@@ -494,35 +520,35 @@ def extrair_prazo(texto):
         r"\s*:?\s*(\d{1,2})/(\d{1,2})/(\d{4})"
     ]
 
-    for padrao in padroes_prioritarios:
+    for indice, padrao in enumerate(padroes_prioritarios):
         resultado = re.search(
             padrao,
             conteudo,
             re.I
         )
 
-        if resultado:
-            grupos = resultado.groups()
+        if not resultado:
+            continue
 
-            try:
-                if len(grupos) == 3 and grupos[1].isdigit():
-                    dia, mes, ano = map(int, grupos)
-                else:
-                    dia = int(grupos[0])
-                    mes = MESES.get(grupos[1].lower())
-                    ano = int(grupos[2])
+        grupos = resultado.groups()
 
-                if mes:
-                    data = date(ano, mes, dia)
-                    return data.strftime("%d/%m/%Y")
+        if indice == 0:
+            data_encontrada = converter_data(
+                grupos[0],
+                grupos[1],
+                grupos[2]
+            )
+        else:
+            data_encontrada = converter_data(
+                grupos[0],
+                grupos[1],
+                grupos[2]
+            )
 
-            except (ValueError, TypeError):
-                pass
+        if data_encontrada:
+            return data_encontrada.strftime("%d/%m/%Y")
 
-    # Se não existir prazo explícito, não escolher
-    # uma data aleatória do texto.
     return "Por confirmar"
-
 
 
 def verificar_prazo(prazo, texto=""):
@@ -537,19 +563,18 @@ def verificar_prazo(prazo, texto=""):
         except ValueError:
             data_principal = None
 
-    conteudo = texto or ""
+    conteudo = (texto or "").lower()
 
-    # Procurar datas associadas ao encerramento
-    # de candidaturas, inscrições ou financiamentos.
     padroes_encerramento = [
         r"(?:termina|terminou|encerra|encerrou|"
-        r"terminará|encerrará|prazo final|"
-        r"candidaturas até|inscrições até)"
+        r"terminará|encerrará|ended|closed|"
+        r"applications close|deadline was)"
         r"[^.!?\n]{0,120}?"
         r"(\d{1,2})\s+de\s+([a-zçã]+)\s+de\s+(\d{4})",
 
         r"(?:termina|terminou|encerra|encerrou|"
-        r"terminará|encerrará|prazo final)"
+        r"terminará|encerrará|ended|closed|"
+        r"applications close|deadline was)"
         r"[^.!?\n]{0,120}?"
         r"(\d{1,2})/(\d{1,2})/(\d{4})"
     ]
@@ -562,34 +587,46 @@ def verificar_prazo(prazo, texto=""):
             conteudo,
             re.I
         ):
-            try:
-                grupos = resultado.groups()
+            grupos = resultado.groups()
 
-                if indice == 0:
-                    dia = int(grupos[0])
-                    mes = MESES.get(grupos[1].lower())
-                    ano = int(grupos[2])
-                else:
-                    dia, mes, ano = map(int, grupos)
+            if indice == 0:
+                data_encontrada = converter_data(
+                    grupos[0],
+                    grupos[1],
+                    grupos[2]
+                )
+            else:
+                data_encontrada = converter_data(
+                    grupos[0],
+                    grupos[1],
+                    grupos[2]
+                )
 
-                if mes:
-                    data = date(ano, mes, dia)
-                    datas_encerramento.append(data)
+            if data_encontrada:
+                datas_encerramento.append(data_encontrada)
 
-            except (ValueError, TypeError):
-                continue
+    # Detectar anúncios que indicam candidaturas contínuas.
+    candidaturas_continuas = any(p in conteudo for p in [
+        "applications accepted continuously",
+        "applications are accepted continuously",
+        "rolling applications",
+        "rolling basis",
+        "open year-round",
+        "candidaturas contínuas",
+        "inscrições contínuas"
+    ])
 
-    # Uma data de encerramento antiga contradiz
-    # um prazo futuro apresentado no cabeçalho.
+    if candidaturas_continuas and data_principal:
+        return "suspensa_verificacao"
+
     for data_encerramento in datas_encerramento:
+        if (
+            data_principal
+            and data_principal != data_encerramento
+        ):
+            return "suspensa_verificacao"
+
         if data_encerramento < HOJE:
-
-            if (
-                data_principal
-                and data_principal != data_encerramento
-            ):
-                return "suspensa_verificacao"
-
             return "suspeita_expirada"
 
     if data_principal is None:
@@ -599,204 +636,209 @@ def verificar_prazo(prazo, texto=""):
         return "suspeita_expirada"
 
     return "aguarda_revisao"
-        
-
-
-# =========================================================
-# 9. RESOLVER LINKS DE CANDIDATURA
-# =========================================================
-
-def resolver_link(url):
-    if not url:
-        return ""
+def verificar_prazo(prazo, texto=""):
+    if prazo == "Por confirmar":
+        return "prazo_a_confirmar"
 
     try:
-        resposta = sessao.get(
+        data_prazo = datetime.strptime(
+            prazo,
+            "%d/%m/%Y"
+        ).date()
+
+        if data_prazo < HOJE:
+            return "suspeita_expirada"
+
+        texto_normalizado = texto.lower()
+
+        indicacoes_encerramento = [
+            "candidaturas encerradas",
+            "inscrições encerradas",
+            "processo encerrado",
+            "não são aceites candidaturas",
+            "nao sao aceites candidaturas",
+            "applications are closed",
+            "application closed",
+            "no longer accepting applications"
+        ]
+
+        if any(
+            indicacao in texto_normalizado
+            for indicacao in indicacoes_encerramento
+        ):
+            return "suspensa_verificacao"
+
+        return "aguarda_revisao"
+
+    except (ValueError, TypeError):
+        return "prazo_a_confirmar"
+
+
+def resolver_link(url):
+    try:
+        resposta = SESSAO.get(
             url,
-            timeout=(15, 30),
-            allow_redirects=True,
-            stream=True
+            headers=CABECALHOS,
+            timeout=(20, 40),
+            allow_redirects=True
         )
 
-        destino = resposta.url
-        resposta.close()
+        if resposta.status_code >= 400:
+            return url
 
-        if destino and destino.startswith("https://"):
-            return destino
+        return resposta.url
 
-        if destino and destino.startswith("http://"):
-            return destino
-
-    except requests.RequestException as erro:
-        print(f"Não foi possível resolver o link: {erro}")
-
-    return url
-
+    except requests.RequestException:
+        return url
 
 
 def extrair_link_inscricao(sopa, url_pagina):
-    area = area_principal(sopa)
-
-    palavras_inscricao = [
-        "inscreve",
+    palavras_chave = [
+        "inscrever",
         "inscrição",
-        "inscricao",
-        "candidatura",
         "candidatar",
+        "candidatura",
         "apply",
+        "application",
         "register",
         "registration",
         "careers",
         "portal oficial",
-        "site oficial",
-        "candidatar-se",
-        "candidate-se"
+        "site oficial"
     ]
 
-    for link in area.find_all("a", href=True):
-        texto_link = limpar_texto(
-            link.get_text(" ", strip=True)
-        ).lower()
+    links = []
 
-        destino = urljoin(
+    for ancora in sopa.find_all("a", href=True):
+        texto_link = (
+            ancora.get_text(" ", strip=True)
+            .lower()
+        )
+
+        href = ancora.get("href", "").strip()
+
+        if not href:
+            continue
+
+        if href.startswith("#"):
+            continue
+
+        if href.lower().startswith("javascript:"):
+            continue
+
+        link_completo = urljoin(
             url_pagina,
-            link["href"].strip()
+            href
         )
 
-        if not destino.startswith(("http://", "https://")):
+        if not link_completo.startswith(("http://", "https://")):
             continue
 
-        if destino.rstrip("/") == url_pagina.rstrip("/"):
-            continue
+        if any(
+            palavra in texto_link
+            for palavra in palavras_chave
+        ):
+            links.append(link_completo)
 
-        url_baixa = destino.lower()
+    for link in links:
+        link_final = resolver_link(link)
 
-        corresponde = (
-            any(palavra in texto_link for palavra in palavras_inscricao)
-            or "lnkd.in/" in url_baixa
-            or "careers.au.int" in url_baixa
-        )
-
-        if corresponde:
-            resolvido = resolver_link(destino)
-
-            if resolvido and resolvido != url_pagina:
-                return resolvido
+        if link_final:
+            return link_final
 
     return ""
-    
 
-
-# =========================================================
-# 10. IDENTIFICAR ENTIDADE RESPONSÁVEL
-# =========================================================
 
 def identificar_entidade(texto):
-    conteudo = (texto or "").lower()
+    texto = texto.lower()
 
     entidades = [
         ("absa", "Absa Bank Moçambique"),
-        ("união africana", "União Africana"),
         ("african union", "União Africana"),
-        (
-            "african leadership academy",
-            "African Leadership Academy"
-        ),
-        (
-            "programa das nações unidas para o desenvolvimento",
-            "Programa das Nações Unidas para o Desenvolvimento"
-        ),
-        (
-            "united nations development programme",
-            "Programa das Nações Unidas para o Desenvolvimento"
-        ),
+        ("união africana", "União Africana"),
+        ("uniao africana", "União Africana"),
+        ("african leadership academy", "African Leadership Academy"),
+        ("undp", "Programa das Nações Unidas para o Desenvolvimento"),
         ("pnud", "Programa das Nações Unidas para o Desenvolvimento"),
-        ("bci", "BCI"),
-        ("friedrich-ebert", "Fundação Friedrich Ebert"),
-        ("friedrich ebert", "Fundação Friedrich Ebert")
+        ("bci", "Banco Comercial e de Investimentos"),
+        ("friedrich ebert", "Fundação Friedrich Ebert"),
+        ("we work remotely", "We Work Remotely")
     ]
 
-    for palavra, nome in entidades:
-        if palavra in conteudo:
-            return nome
+    for palavra, entidade in entidades:
+        if palavra in texto:
+            return entidade
 
-    return "Por confirmar"
+    return "Entidade não identificada"
 
-
-# =========================================================
-# 11. RECOLHER OPORTUNIDADES DO PORTAL DA JUVENTUDE
-# =========================================================
 
 def recolher_portal():
     oportunidades = []
-    erros = []
 
     print("A consultar Portal da Juventude...")
 
     try:
-        html = obter_pagina(PORTAL_LISTA)
-        sopa = BeautifulSoup(html, "html.parser")
+        pagina = obter_pagina(PORTAL_LISTA)
 
-        urls = []
-
-        for link in sopa.find_all("a", href=True):
-            endereco = urljoin(
-                PORTAL_LISTA,
-                link["href"]
-            )
-
-            caminho = urlparse(endereco).path
-
-            if "/oportunidades/" in caminho:
-                if endereco not in urls:
-                    urls.append(endereco)
-
-        print(
-            "Páginas de oportunidades encontradas:",
-            len(urls)
+        sopa = BeautifulSoup(
+            pagina.text,
+            "html.parser"
         )
 
-        for numero, url in enumerate(urls[:150], start=1):
-            try:
-                print(
-                    f"A analisar oportunidade {numero}/{min(len(urls), 150)}"
-                )
+        links = []
 
-                pagina = obter_pagina(url)
+        for ancora in sopa.find_all("a", href=True):
+            href = ancora.get("href", "").strip()
+
+            if "/oportunidades/" in href:
+                link = urljoin(PORTAL, href)
+
+                if link not in links:
+                    links.append(link)
+
+        print(
+            f"Oportunidades encontradas no portal: {len(links)}"
+        )
+
+        for url in links:
+            try:
+                pagina_detalhe = obter_pagina(url)
 
                 detalhe = BeautifulSoup(
-                    pagina,
+                    pagina_detalhe.text,
                     "html.parser"
                 )
 
-                principal = area_principal(detalhe)
+                titulo_tag = detalhe.find("h1")
 
-                titulo_tag = (
-                    principal.find("h1")
-                    or principal.find("h2")
-                    or detalhe.find("title")
-                )
+                if not titulo_tag:
+                    titulo_tag = detalhe.find("h2")
 
-                titulo = (
-                    titulo_tag.get_text(" ", strip=True)
-                    if titulo_tag
-                    else "Oportunidade sem título"
+                if not titulo_tag:
+                    print("Título não encontrado:", url)
+                    continue
+
+                titulo = titulo_tag.get_text(
+                    " ",
+                    strip=True
                 )
 
                 texto = limpar_texto(
-                    str(principal)
+                    area_principal(detalhe)
                 )
 
                 if len(texto) < 40:
-                    print("Página ignorada: conteúdo insuficiente.")
+                    print("Conteúdo insuficiente:", url)
                     continue
 
-                               categoria, tipo = classificar_oportunidade(
+                categoria, tipo = classificar_oportunidade(
                     titulo,
                     texto
                 )
 
-                localizacao = identificar_localizacao(texto)
+                localizacao = identificar_localizacao(
+                    texto
+                )
 
                 abrangencia = identificar_abrangencia(
                     localizacao,
@@ -809,38 +851,31 @@ def recolher_portal():
 
                 prazo = extrair_prazo(texto)
 
-                estado_prazo = verificar_prazo(prazo, texto)
+                estado_prazo = verificar_prazo(
+                    prazo,
+                    texto
+                )
+
+                entidade = identificar_entidade(
+                    titulo + " " + texto
+                )
 
                 link_inscricao = extrair_link_inscricao(
                     detalhe,
                     url
                 )
 
-                # Excepção conhecida do ReadyToWork.
                 if (
                     "readytowork" in titulo.lower()
                     or "ready to work" in titulo.lower()
-                ): 
-                    categoria = "Formação"
-                    tipo = "Formação profissional"
+                ):
+                    entidade = "Absa Bank Moçambique"
 
-                    if (
-                        not link_inscricao
-                        and "lnkd.in/eMpEnrdq" in pagina
-                    ):
-                        link_inscricao = (
-                            "https://readytowork-absa.flowmz.com/pt"
-                            "?cmpid=SMPA_gJAtO7"
-                        )
-
-                entidade = identificar_entidade(texto)
-
-                # Nunca aprovar automaticamente.
                 oportunidade = {
                     "id": gerar_id(url),
                     "titulo": titulo,
                     "categoria": categoria,
-                    "tipo_oportunidade": tipo,
+                    "tipo": tipo,
                     "entidade": entidade,
                     "localizacao": localizacao,
                     "abrangencia": abrangencia,
@@ -852,248 +887,192 @@ def recolher_portal():
                     "capturado_em": agora(),
                     "status": estado_prazo,
                     "status_aprovacao": "pendente",
-                    "observacao_revisao": (
-                        "Recolhida automaticamente. "
-                        "Confirmar entidade, localização, "
-                        "elegibilidade, prazo e link de candidatura "
-                        "antes de aprovar."
-                    ),
-                    "texto_fonte": texto[:6000]
+                    "observacao_revisao": "",
+                    "texto_fonte": texto[:5000]
                 }
 
                 oportunidades.append(oportunidade)
 
+                print("Recolhida:", titulo)
+
+                time.sleep(1)
+
             except Exception as erro:
-                mensagem = f"{url}: {erro}"
-                erros.append(mensagem)
-                print("ERRO:", mensagem)
+                print(
+                    "Erro ao consultar oportunidade:",
+                    url,
+                    erro
+                )
+
+        return oportunidades
 
     except Exception as erro:
-        mensagem = f"Portal da Juventude: {erro}"
-        erros.append(mensagem)
-        print("ERRO:", mensagem)
+        print("Erro no Portal da Juventude:", erro)
+        raise
 
-    print(
-        "Oportunidades recolhidas no Portal:",
-        len(oportunidades)
-    )
-
-    return oportunidades, erros
-
-
-# =========================================================
-# 12. RECOLHER TRABALHO REMOTO
-# =========================================================
 
 def recolher_trabalho_remoto():
     oportunidades = []
-    erros = []
 
-    print("A consultar We Work Remotely...")
+    print("A consultar ofertas de trabalho remoto...")
 
     try:
-        xml = obter_pagina(RSS_REMOTO)
+        resposta = obter_pagina(RSS_REMOTO)
 
-        raiz = ET.fromstring(xml)
+        raiz = ET.fromstring(resposta.content)
 
-        itens = raiz.findall(".//item")
+        for item in raiz.findall(".//item"):
+            titulo = item.findtext("title", default="").strip()
 
-        print(
-            "Anúncios remotos encontrados:",
-            len(itens)
-        )
+            link = item.findtext("link", default="").strip()
 
-        for item in itens[:60]:
-            try:
-                titulo = item.findtext(
-                    "title",
-                    default="Emprego remoto"
-                ).strip()
+            descricao_html = item.findtext(
+                "description",
+                default=""
+            )
 
-                url = item.findtext(
-                    "link",
-                    default=""
-                ).strip()
+            if not titulo or not link:
+                continue
 
-                descricao_html = item.findtext(
-                    "description",
-                    default=""
-                )
+            descricao = limpar_texto(
+                descricao_html
+            )
 
-                if not url:
-                    continue
+            texto_completo = titulo + " " + descricao
 
-                sopa = BeautifulSoup(
-                    descricao_html,
-                    "html.parser"
-                )
+            categoria, tipo = classificar_oportunidade(
+                titulo,
+                texto_completo
+            )
 
-                descricao = limpar_texto(
-                    descricao_html
-                )
+            if categoria != "Emprego":
+                categoria = "Emprego"
 
-                link_inscricao = ""
+            link_inscricao = ""
 
-                for link in sopa.find_all("a", href=True):
-                    endereco = urljoin(
-                        url,
-                        link["href"]
-                    )
+            sopa_descricao = BeautifulSoup(
+                descricao_html,
+                "html.parser"
+            )
 
-                    texto_link = link.get_text(
-                        " ",
-                        strip=True
-                    ).lower()
+            for ancora in sopa_descricao.find_all(
+                "a",
+                href=True
+            ):
+                href = ancora.get("href", "").strip()
 
-                    if any(p in texto_link for p in [
-                        "apply",
-                        "application",
-                        "careers",
-                        "apply now"
-                    ]):
-                        link_inscricao = endereco
-                        break
+                if href.startswith(("http://", "https://")):
+                    link_inscricao = href
+                    break
 
-                # Procurar links de candidatura na descrição.
-                if not link_inscricao:
-                    encontrados = re.findall(
-                        r'https?://[^\s"<>]+',
-                        descricao_html
-                    )
+            oportunidade = {
+                "id": gerar_id(link),
+                "titulo": titulo,
+                "categoria": categoria,
+                "tipo": "Trabalho remoto",
+                "entidade": "We Work Remotely",
+                "localizacao": "Internacional",
+                "abrangencia": "Internacional",
+                "elegibilidade": "A confirmar",
+                "prazo": "Por confirmar",
+                "url_original": link,
+                "url_inscricao": link_inscricao or link,
+                "fonte": "We Work Remotely",
+                "capturado_em": agora(),
+                "status": "prazo_a_confirmar",
+                "status_aprovacao": "pendente",
+                "observacao_revisao": (
+                    "Confirmar se aceita candidaturas "
+                    "de residentes em Moçambique."
+                ),
+                "texto_fonte": descricao[:5000]
+            }
 
-                    for endereco in encontrados:
-                        endereco = endereco.rstrip(".,)")
+            oportunidades.append(oportunidade)
 
-                        if any(p in endereco.lower() for p in [
-                            "career",
-                            "apply",
-                            "application"
-                        ]):
-                            link_inscricao = endereco
-                            break
+            print("Oferta remota recolhida:", titulo)
 
-                oportunidade = {
-                    "id": gerar_id(url),
-                    "titulo": titulo,
-                    "categoria": "Emprego",
-                    "tipo_oportunidade": "Trabalho remoto",
-                    "entidade": titulo.split(":")[0][:100],
-                    "localizacao": "Internacional — remoto",
-                    "abrangencia": "Internacional",
-                    "elegibilidade": (
-                        "A confirmar para candidatos de Moçambique. "
-                        "Verificar os países aceites pelo empregador."
-                    ),
-                    "prazo": "Por confirmar",
-                    "url_original": url,
-                    "url_inscricao": link_inscricao,
-                    "fonte": "We Work Remotely",
-                    "capturado_em": agora(),
-                    "status": "prazo_a_confirmar",
-                    "status_aprovacao": "pendente",
-                    "observacao_revisao": (
-                        "Anúncio remoto recolhido automaticamente. "
-                        "Confirmar legitimidade do empregador, "
-                        "países elegíveis, prazo e candidatura."
-                    ),
-                    "texto_fonte": descricao[:6000]
-                }
-
-                oportunidades.append(oportunidade)
-
-            except Exception as erro:
-                mensagem = f"Anúncio remoto: {erro}"
-                erros.append(mensagem)
-                print("ERRO:", mensagem)
+        return oportunidades
 
     except Exception as erro:
-        mensagem = f"We Work Remotely: {erro}"
-        erros.append(mensagem)
-        print("ERRO:", mensagem)
+        print("Erro no RSS de trabalho remoto:", erro)
+        raise
+ def guardar_oportunidades(novas, erros=None):
+    existentes = carregar_pendentes()
 
-    print(
-        "Empregos remotos recolhidos:",
-        len(oportunidades)
-    )
+    if erros is None:
+        erros = []
 
-    return oportunidades, erros
+    mapa = {}
 
-# =========================================================
-# 13. GUARDAR OPORTUNIDADES SEM PERDER DADOS
-# =========================================================
+    for oportunidade in existentes:
+        identificador = oportunidade.get("id")
 
-def guardar_oportunidades(novas, erros):
-    dados = carregar_pendentes()
-
-    antigas = dados.get("oportunidades", [])
-
-    por_url = {}
-
-    for item in antigas:
-        if not isinstance(item, dict):
-            continue
-
-        url = item.get("url_original", "").strip()
-
-        if url:
-            por_url[url] = item
+        if identificador:
+            mapa[identificador] = oportunidade
 
     adicionadas = 0
     atualizadas = 0
 
-    for item in novas:
-        url = item.get("url_original", "").strip()
+    for nova in novas:
+        identificador = nova.get("id")
 
-        if not url:
+        if not identificador:
             continue
 
-        antiga = por_url.get(url)
+        if identificador in mapa:
+            antiga = mapa[identificador]
 
-        if antiga:
-            combinado = {
-                **antiga,
-                **item
-            }
-
-            # Preservar sempre a aprovação humana.
-            combinado["status_aprovacao"] = antiga.get(
+            nova["status_aprovacao"] = antiga.get(
                 "status_aprovacao",
                 "pendente"
             )
 
-            # Preservar o estado decidido manualmente.
-            combinado["status"] = antiga.get(
+            nova["status"] = antiga.get(
                 "status",
-                item.get("status", "prazo_a_confirmar")
+                nova.get("status", "aguarda_revisao")
             )
 
-            # Preservar observações da revisão humana.
-            combinado["observacao_revisao"] = antiga.get(
+            nova["observacao_revisao"] = antiga.get(
                 "observacao_revisao",
-                item.get("observacao_revisao", "")
+                ""
             )
 
-            # Preservar link de inscrição confirmado manualmente.
-            if antiga.get("url_inscricao"):
-                combinado["url_inscricao"] = antiga["url_inscricao"]
+            if antiga.get("url_inscricao_confirmada"):
+                nova["url_inscricao"] = antiga[
+                    "url_inscricao_confirmada"
+                ]
 
-            por_url[url] = combinado
+            if antiga.get("elegibilidade_confirmada"):
+                nova["elegibilidade"] = antiga[
+                    "elegibilidade_confirmada"
+                ]
+
+            mapa[identificador] = {
+                **antiga,
+                **nova
+            }
+
             atualizadas += 1
 
         else:
-            por_url[url] = item
+            mapa[identificador] = nova
             adicionadas += 1
 
-    dados["ultima_atualizacao"] = agora()
-    dados["oportunidades"] = list(por_url.values())
-    dados["erros_recolha"] = erros
+    resultado = {
+        "ultima_atualizacao": agora(),
+        "total": len(mapa),
+        "oportunidades": list(mapa.values())
+    }
 
     PASTA_DADOS.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    temporario = FICHEIRO_PENDENTES.with_suffix(".tmp")
+    temporario = FICHEIRO_PENDENTES.with_suffix(
+        ".tmp"
+    )
 
     with open(
         temporario,
@@ -1101,70 +1080,82 @@ def guardar_oportunidades(novas, erros):
         encoding="utf-8"
     ) as ficheiro:
         json.dump(
-            dados,
+            resultado,
             ficheiro,
             ensure_ascii=False,
             indent=2
         )
 
-    # Substituição segura do ficheiro.
     temporario.replace(FICHEIRO_PENDENTES)
 
-    print("\n========== RESULTADO ==========")
+    print("")
+    print("===== RESULTADO DA RECOLHA =====")
     print("Novas oportunidades:", adicionadas)
-    print("Oportunidades actualizadas:", atualizadas)
-    print("Total guardado:", len(dados["oportunidades"]))
+    print("Oportunidades atualizadas:", atualizadas)
+    print("Total de oportunidades:", len(mapa))
     print("Erros encontrados:", len(erros))
+    print("Ficheiro:", FICHEIRO_PENDENTES)
+    print("")
+    print(
+        "ATENÇÃO: todas as oportunidades continuam "
+        "dependentes de aprovação manual."
+    )
 
-    for erro in erros:
-        print("ERRO:", erro)
-
-    print("================================")
-
-
-# =========================================================
-# 14. EXECUÇÃO PRINCIPAL
-# =========================================================
 
 def main():
-    print("\n================================")
-    print("LIVRE DA POBREZA")
-    print("MONITORIZAÇÃO DE OPORTUNIDADES")
-    print("================================\n")
+    print("")
+    print("======================================")
+    print(" LIVRE DA POBREZA - RECOLHA AUTOMÁTICA")
+    print("======================================")
+    print("Data:", agora())
+    print("")
 
-    print("Data da pesquisa:", agora())
+    todas = []
+    erros = []
 
-    portal, erros_portal = recolher_portal()
+    fontes = [
+        ("Portal da Juventude", recolher_portal),
+        ("We Work Remotely", recolher_trabalho_remoto)
+    ]
 
-    remoto, erros_remoto = recolher_trabalho_remoto()
+    for nome, funcao in fontes:
+        try:
+            resultados = funcao()
 
-    novas = portal + remoto
+            if resultados:
+                todas.extend(resultados)
 
-    erros = erros_portal + erros_remoto
+            print(
+                nome,
+                "- oportunidades recolhidas:",
+                len(resultados)
+            )
 
-    # Não substituir os dados anteriores se todas
-    # as fontes falharem.
-    if not novas and len(erros) >= 2:
+        except Exception as erro:
+            mensagem = f"{nome}: {str(erro)}"
+
+            erros.append(mensagem)
+
+            print("ERRO:", mensagem)
+
+    if not todas and len(erros) == len(fontes):
         raise RuntimeError(
             "Todas as fontes falharam. "
-            "Os dados anteriores foram preservados."
+            "O ficheiro de oportunidades pendentes "
+            "não será alterado."
         )
 
     guardar_oportunidades(
-        novas,
+        todas,
         erros
     )
 
-    print("\nPesquisa concluída.")
-    print("As oportunidades continuam pendentes de revisão.")
-    print("Nenhuma oportunidade foi publicada automaticamente.")
+    print("")
+    print("Recolha concluída.")
+    print(
+        "Nenhuma oportunidade foi publicada automaticamente."
+    )
 
-
-# =========================================================
-# 15. INICIAR PROGRAMA
-# =========================================================
 
 if __name__ == "__main__":
     main()
-    
-    
