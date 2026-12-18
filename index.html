@@ -6,9 +6,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+
 <meta name="description" content="Livre da Pobreza: aprenda sobre ganhar dinheiro online, inteligência artificial, pequenos negócios, ferramentas digitais, educação financeira e trabalho remoto em Moçambique. Descubra oportunidades de emprego, bolsas, estágios e serviços digitais.">
+
 <meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Livre da Pobreza — Aprenda, Empreenda e Evolua">
+<meta property="og:description" content="Conhecimento, emprego, empreendedorismo, educação financeira e oportunidades para construir um futuro melhor.">
+<meta property="og:url" content="https://majaua1999.github.io/livre-da-pobreza/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85">
+
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/">
+
 <title>Livre da Pobreza — Aprenda, Empreenda e Evolua</title>
 
 <style>
@@ -21,17 +31,43 @@
  --texto:#f5f5f5;
  --cinza:#b5b5b5;
  --borda:#292929;
+ --largura:1200px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
 body{
  font-family:Arial,Helvetica,sans-serif;
  background:var(--fundo);
  color:var(--texto);
  line-height:1.7;
+ overflow-x:hidden;
 }
-a{text-decoration:none;color:inherit}
-img{display:block;width:100%;object-fit:cover}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+img{
+ display:block;
+ width:100%;
+ object-fit:cover;
+}
+
+button,a{
+ -webkit-tap-highlight-color:transparent;
+}
+
 header{
  background:rgba(5,5,5,.97);
  position:sticky;
@@ -40,8 +76,9 @@ header{
  border-bottom:1px solid var(--borda);
  backdrop-filter:blur(12px);
 }
+
 .topo{
- max-width:1200px;
+ max-width:var(--largura);
  margin:auto;
  padding:13px 20px;
  display:flex;
@@ -49,6 +86,7 @@ header{
  align-items:center;
  gap:20px;
 }
+
 .logo{
  color:var(--verde);
  font-size:23px;
@@ -56,38 +94,50 @@ header{
  letter-spacing:.5px;
  white-space:nowrap;
 }
+
 nav{
  display:flex;
  gap:15px;
  flex-wrap:wrap;
  align-items:center;
 }
+
 nav a{
  font-size:13px;
  font-weight:700;
  color:#ddd;
  transition:.2s;
 }
-nav a:hover{color:var(--verde)}
+
+nav a:hover,
+nav a.ativo{
+ color:var(--verde);
+}
+
 .hero{
  position:relative;
- min-height:470px;
+ min-height:440px;
  display:flex;
  align-items:center;
  overflow:hidden;
  background:
- linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.72),rgba(0,0,0,.35)),
+ linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.76),rgba(0,0,0,.40)),
  url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85")
  center/cover no-repeat;
  border-bottom:1px solid var(--borda);
 }
+
 .hero-conteudo{
- max-width:1200px;
+ max-width:var(--largura);
  width:100%;
  margin:auto;
- padding:75px 25px;
+ padding:70px 25px;
 }
-.hero-texto{max-width:680px}
+
+.hero-texto{
+ max-width:690px;
+}
+
 .hero-etiqueta{
  display:inline-block;
  color:var(--verde);
@@ -99,18 +149,21 @@ nav a:hover{color:var(--verde)}
  font-weight:800;
  margin-bottom:18px;
 }
+
 .hero h1{
  font-size:clamp(34px,5vw,58px);
  line-height:1.13;
  margin-bottom:20px;
  font-weight:900;
 }
+
 .hero p{
  font-size:17px;
  max-width:620px;
  margin-bottom:28px;
  color:#ddd;
 }
+
 .botao{
  display:inline-block;
  background:var(--verde);
@@ -120,28 +173,52 @@ nav a:hover{color:var(--verde)}
  font-weight:900;
  transition:.2s;
 }
+
 .botao:hover{
  background:#58df91;
  transform:translateY(-2px);
 }
-.container{
- max-width:1200px;
- margin:auto;
- padding:55px 20px;
+
+.botao-secundario{
+ display:inline-block;
+ border:1px solid var(--verde);
+ color:var(--verde);
+ padding:12px 22px;
+ border-radius:7px;
+ font-weight:800;
+ transition:.2s;
 }
+
+.botao-secundario:hover{
+ background:var(--verde);
+ color:#06150c;
+}
+
+.container{
+ max-width:var(--largura);
+ margin:auto;
+ padding:52px 20px;
+}
+
 .titulo{
  margin-bottom:28px;
 }
+
 .titulo h2{
  font-size:29px;
  color:white;
  line-height:1.3;
 }
+
 .titulo p{
  color:var(--cinza);
  margin-top:7px;
 }
-.titulo-centro{text-align:center}
+
+.titulo-centro{
+ text-align:center;
+}
+
 .linha-titulo{
  width:55px;
  height:4px;
@@ -149,12 +226,19 @@ nav a:hover{color:var(--verde)}
  border-radius:5px;
  margin-top:12px;
 }
-.titulo-centro .linha-titulo{margin:12px auto 0}
+
+.titulo-centro .linha-titulo{
+ margin:12px auto 0;
+}
+
+/* CATEGORIAS */
+
 .categorias{
  display:grid;
- grid-template-columns:repeat(4,1fr);
+ grid-template-columns:repeat(3,1fr);
  gap:18px;
 }
+
 .categoria{
  position:relative;
  min-height:190px;
@@ -166,23 +250,30 @@ nav a:hover{color:var(--verde)}
  align-items:flex-end;
  transition:.25s;
 }
+
 .categoria img{
  position:absolute;
  inset:0;
  height:100%;
  transition:transform .4s;
 }
+
 .categoria:after{
  content:"";
  position:absolute;
  inset:0;
- background:linear-gradient(0deg,rgba(0,0,0,.95),rgba(0,0,0,.05));
+ background:linear-gradient(0deg,rgba(0,0,0,.96),rgba(0,0,0,.05));
 }
+
 .categoria:hover{
  border-color:var(--verde);
  transform:translateY(-4px);
 }
-.categoria:hover img{transform:scale(1.07)}
+
+.categoria:hover img{
+ transform:scale(1.07);
+}
+
 .categoria h3{
  position:relative;
  z-index:1;
@@ -190,11 +281,15 @@ nav a:hover{color:var(--verde)}
  font-size:17px;
  color:white;
 }
+
+/* CARTÕES DE ARTIGOS */
+
 .artigos{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:22px;
 }
+
 .artigo{
  background:var(--cartao);
  border:1px solid var(--borda);
@@ -204,28 +299,34 @@ nav a:hover{color:var(--verde)}
  flex-direction:column;
  transition:.25s;
 }
+
 .artigo:hover{
  border-color:var(--verde2);
  transform:translateY(-4px);
 }
+
 .artigo-imagem{
  height:210px;
  overflow:hidden;
  background:#202020;
 }
+
 .artigo-imagem img{
  height:100%;
  transition:transform .4s;
 }
+
 .artigo:hover .artigo-imagem img{
  transform:scale(1.06);
 }
+
 .conteudo{
  padding:19px;
  flex:1;
  display:flex;
  flex-direction:column;
 }
+
 .etiqueta{
  color:var(--verde);
  font-size:11px;
@@ -233,23 +334,29 @@ nav a:hover{color:var(--verde)}
  text-transform:uppercase;
  letter-spacing:.5px;
 }
+
 .artigo h3{
  font-size:18px;
  line-height:1.4;
  margin:9px 0;
  color:white;
 }
+
 .artigo p{
  font-size:14px;
  color:var(--cinza);
  margin-bottom:16px;
 }
+
 .ler{
  color:var(--verde);
  font-weight:800;
  margin-top:auto;
 }
-.ler:hover{text-decoration:underline}
+
+.ler:hover{
+ text-decoration:underline;
+}
 </style>
 </head>
 
@@ -257,14 +364,15 @@ nav a:hover{color:var(--verde)}
 
 <header>
  <div class="topo">
-  <a class="logo" href="index.html">LIVRE DA POBREZA</a>
+  <a href="index.html" class="logo">LIVRE DA POBREZA</a>
+
   <nav aria-label="Navegação principal">
-   <a href="index.html">Início</a>
+   <a href="index.html" class="ativo">Início</a>
    <a href="#categorias">Categorias</a>
    <a href="#artigos">Artigos</a>
-   <a href="oportunidades.html">Oportunidades</a>
+   <a href="#oportunidades">Oportunidades</a>
    <a href="#empresas">Para empresas</a>
-   <a href="servicos.html">Serviços</a>
+   <a href="#servicos">Serviços</a>
    <a href="afiliados.html">Afiliados</a>
    <a href="sobre.html">Sobre Nós</a>
    <a href="contacto.html">Contacto</a>
@@ -272,94 +380,138 @@ nav a:hover{color:var(--verde)}
  </div>
 </header>
 
+<main>
+
 <section class="hero">
  <div class="hero-conteudo">
   <div class="hero-texto">
-   <span class="hero-etiqueta">CONHECIMENTO • OPORTUNIDADES • FUTURO</span>
+
+   <span class="hero-etiqueta">
+    EMPREGO · EDUCAÇÃO · EMPREENDEDORISMO
+   </span>
+
    <h1>Aprenda hoje. Construa o seu futuro amanhã.</h1>
-   <p>Descubra conhecimentos, ferramentas e oportunidades para melhorar a sua vida financeira, desenvolver ideias e construir o seu próprio caminho.</p>
-   <a class="botao" href="#artigos">Explorar artigos</a>
+
+   <p>
+    Descubra conhecimentos, ferramentas digitais, oportunidades de emprego,
+    formação e ideias de negócio para desenvolver o seu potencial em
+    Moçambique e no mundo.
+   </p>
+
+   <a href="#oportunidades" class="botao">
+    Explorar oportunidades
+   </a>
+
+   <a href="#artigos" class="botao-secundario">
+    Ler artigos
+   </a>
+
   </div>
  </div>
 </section>
 
-<main>
+<!-- CATEGORIAS -->
 
 <section class="container" id="categorias">
+
  <div class="titulo">
   <h2>Explore as nossas categorias</h2>
-  <p>Conhecimento prático para transformar ideias em oportunidades.</p>
+  <p>Encontre conteúdos úteis para aprender, desenvolver competências e criar oportunidades.</p>
   <div class="linha-titulo"></div>
  </div>
 
  <div class="categorias">
 
   <a class="categoria" href="artigo-ganhar-dinheiro.html">
-   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Trabalho online com computador" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Trabalho e rendimento pela internet" loading="lazy">
    <h3>Ganhar dinheiro online</h3>
   </a>
 
   <a class="categoria" href="artigo-inteligencia-artificial.html">
-   <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80" alt="Tecnologia e inteligência artificial" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" alt="Inteligência artificial" loading="lazy">
    <h3>Inteligência Artificial</h3>
   </a>
 
   <a class="categoria" href="artigo-pequeno-negocio.html">
-   <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=80" alt="Empreendedores numa reunião" loading="lazy">
-   <h3>Empreendedorismo</h3>
+   <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Empreendedorismo e pequenos negócios" loading="lazy">
+   <h3>Pequenos negócios</h3>
+  </a>
+
+  <a class="categoria" href="artigo-ferramentas-digitais.html">
+   <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Ferramentas digitais" loading="lazy">
+   <h3>Ferramentas digitais</h3>
   </a>
 
   <a class="categoria" href="artigo-educacao-financeira.html">
-   <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" alt="Planeamento financeiro" loading="lazy">
+   <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85" alt="Educação financeira" loading="lazy">
    <h3>Educação financeira</h3>
+  </a>
+
+  <a class="categoria" href="artigo-trabalho-remoto.html">
+   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Trabalho remoto" loading="lazy">
+   <h3>Trabalho remoto</h3>
   </a>
 
  </div>
 </section>
 
+<!-- OPORTUNIDADES -->
+
 <section class="container" id="oportunidades">
- <div class="titulo titulo-centro">
-  <h2>Descubra novas oportunidades</h2>
-  <p>Procure oportunidades que podem ajudar a construir o seu futuro.</p>
+
+ <div class="titulo">
+  <h2>Oportunidades</h2>
+  <p>Descubra oportunidades que podem ajudar a desenvolver a sua carreira e o seu futuro.</p>
   <div class="linha-titulo"></div>
  </div>
 
  <style>
  .oportunidades-destaque{
-  background:linear-gradient(135deg,#10291b,#151515);
+  background:linear-gradient(135deg,#102b1c,#151515);
   border:1px solid #245438;
   border-radius:14px;
-  padding:30px;
+  padding:24px;
  }
+
  .oportunidades-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:17px;
  }
+
  .oportunidade-card{
+  display:block;
   background:#151515;
-  border:1px solid var(--borda);
+  border:1px solid #292929;
   border-radius:11px;
   overflow:hidden;
   transition:.25s;
  }
+
  .oportunidade-card:hover{
   border-color:var(--verde);
   transform:translateY(-4px);
  }
+
  .oportunidade-card img{
-  height:145px;
+  height:155px;
  }
- .oportunidade-info{padding:15px}
+
+ .oportunidade-info{
+  padding:16px;
+ }
+
  .oportunidade-card h3{
+  color:white;
   font-size:17px;
-  color:var(--verde);
+  margin-bottom:5px;
  }
+
  .oportunidade-card p{
   color:var(--cinza);
   font-size:13px;
-  margin-top:4px;
  }
+
  .oportunidades-botao{
   text-align:center;
   margin-top:25px;
@@ -367,45 +519,46 @@ nav a:hover{color:var(--verde)}
  </style>
 
  <div class="oportunidades-destaque">
+
   <div class="oportunidades-grid">
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80" alt="Pessoas a trabalhar numa empresa" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80" alt="Pessoas numa entrevista de emprego" loading="lazy">
     <div class="oportunidade-info">
      <h3>Empregos</h3>
-     <p>Descubra oportunidades de trabalho.</p>
+     <p>Encontre oportunidades de trabalho em diferentes áreas.</p>
     </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Estudantes numa instituição de ensino" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80" alt="Estudantes numa instituição de ensino" loading="lazy">
     <div class="oportunidade-info">
      <h3>Bolsas de estudo</h3>
-     <p>Explore oportunidades de educação.</p>
+     <p>Descubra oportunidades para continuar os seus estudos.</p>
     </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=600&q=80" alt="Estudantes em formação" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Jovens estudantes" loading="lazy">
     <div class="oportunidade-info">
      <h3>Estágios</h3>
-     <p>Conheça oportunidades de experiência.</p>
+     <p>Conheça oportunidades para adquirir experiência profissional.</p>
     </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Pessoa a desenvolver competências digitais" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Pessoa a pesquisar oportunidades" loading="lazy">
     <div class="oportunidade-info">
      <h3>Concursos</h3>
-     <p>Descubra programas e seleções.</p>
+     <p>Acompanhe concursos e processos de candidatura.</p>
     </div>
    </a>
 
    <a class="oportunidade-card" href="oportunidades.html">
-    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=600&q=80" alt="Formação e aprendizagem" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Formação através de computador" loading="lazy">
     <div class="oportunidade-info">
      <h3>Formação</h3>
-     <p>Desenvolva novas competências.</p>
+     <p>Descubra cursos e programas para desenvolver competências.</p>
     </div>
    </a>
 
@@ -422,12 +575,15 @@ nav a:hover{color:var(--verde)}
   <div class="oportunidades-botao">
    <a class="botao" href="oportunidades.html">Ver todas as oportunidades</a>
   </div>
+
  </div>
 </section>
+</main>
 
+<!-- ARTIGOS RECENTES -->
 
-<main>
 <section class="container" id="artigos">
+
  <div class="titulo">
   <h2>Artigos recentes</h2>
   <p>Leia, aprenda e coloque os conhecimentos em prática.</p>
@@ -511,7 +667,10 @@ nav a:hover{color:var(--verde)}
  </div>
 </section>
 
+<!-- SOLUÇÕES PARA EMPRESAS -->
+
 <section class="container" id="empresas">
+
  <div class="titulo">
   <h2>Soluções para empresas</h2>
   <p>Divulgue a sua empresa, os seus serviços ou as suas oportunidades no Livre da Pobreza.</p>
@@ -524,6 +683,7 @@ nav a:hover{color:var(--verde)}
   grid-template-columns:repeat(2,1fr);
   gap:22px;
  }
+
  .empresa-card{
   background:var(--cartao);
   border:1px solid var(--borda);
@@ -531,23 +691,31 @@ nav a:hover{color:var(--verde)}
   overflow:hidden;
   transition:.25s;
  }
+
  .empresa-card:hover{
   border-color:var(--verde);
   transform:translateY(-4px);
  }
+
  .empresa-card img{
   height:200px;
  }
- .empresa-info{padding:22px}
+
+ .empresa-info{
+  padding:22px;
+ }
+
  .empresa-info h3{
   font-size:21px;
   margin-bottom:8px;
  }
+
  .empresa-info p{
   color:var(--cinza);
   font-size:14px;
   margin-bottom:18px;
  }
+
  .empresa-botao{
   display:inline-block;
   background:var(--verde);
@@ -556,6 +724,7 @@ nav a:hover{color:var(--verde)}
   border-radius:7px;
   font-weight:900;
  }
+
  .empresas-nota{
   color:var(--cinza);
   font-size:13px;
@@ -585,10 +754,15 @@ nav a:hover{color:var(--verde)}
   </div>
 
  </div>
+
  <p class="empresas-nota">Todos os pedidos estão sujeitos a análise e aprovação. O envio de um formulário não garante publicação.</p>
+
 </section>
 
+<!-- SERVIÇOS DIGITAIS -->
+
 <section class="container" id="servicos">
+
  <div class="titulo">
   <h2>Serviços Digitais</h2>
   <p>Conheça as soluções digitais que estamos a preparar para pessoas e pequenos negócios.</p>
@@ -616,10 +790,15 @@ nav a:hover{color:var(--verde)}
   </div>
 
  </div>
+
  <p class="empresas-nota">Os serviços estão em preparação. A disponibilidade e as condições serão confirmadas antes de qualquer contratação.</p>
+
 </section>
 
+<!-- APRESENTAÇÃO DO PROJETO -->
+
 <section class="container" id="sobre">
+
  <style>
  .destaque{
   position:relative;
@@ -632,27 +811,34 @@ nav a:hover{color:var(--verde)}
    linear-gradient(rgba(0,0,0,.83),rgba(0,0,0,.88)),
    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85") center/cover;
  }
+
  .destaque h2{
   color:var(--verde);
   font-size:30px;
   margin-bottom:10px;
  }
+
  .destaque p{
   color:#ddd;
   max-width:700px;
   margin:0 auto 22px;
  }
  </style>
+
  <div class="destaque">
   <h2>O conhecimento abre portas.</h2>
   <p>O nosso objetivo é partilhar informação útil e acessível para ajudar pessoas a aprender, empreender e descobrir novas oportunidades.</p>
   <a class="botao" href="sobre.html">Conheça o nosso projeto</a>
  </div>
+
 </section>
 
 </main>
 
+<!-- RODAPÉ -->
+
 <footer>
+
  <style>
  footer{
   background:#030303;
@@ -660,12 +846,17 @@ nav a:hover{color:var(--verde)}
   padding:35px 20px;
   text-align:center;
  }
- footer h2{color:var(--verde)}
+
+ footer h2{
+  color:var(--verde);
+ }
+
  footer p{
   font-size:13px;
   color:#aaa;
   margin:8px 0;
  }
+
  .rodape-links{
   display:flex;
   justify-content:center;
@@ -673,53 +864,165 @@ nav a:hover{color:var(--verde)}
   flex-wrap:wrap;
   margin:18px 0;
  }
+
  .rodape-links a{
   font-size:13px;
   color:#ddd;
  }
- .rodape-links a:hover{color:var(--verde)}
- @media(max-width:850px){
-  .topo{flex-direction:column}
-  nav{justify-content:center}
-  .categorias{grid-template-columns:repeat(2,1fr)}
-  .artigos{grid-template-columns:repeat(2,1fr)}
-  .oportunidades-grid{grid-template-columns:repeat(2,1fr)}
+
+ .rodape-links a:hover{
+  color:var(--verde);
  }
+
+ /* RESPONSIVIDADE */
+
+ @media(max-width:950px){
+
+  .topo{
+   flex-direction:column;
+   gap:12px;
+  }
+
+  nav{
+   justify-content:center;
+  }
+
+  .categorias{
+   grid-template-columns:repeat(2,1fr);
+  }
+
+  .artigos{
+   grid-template-columns:repeat(2,1fr);
+  }
+
+  .oportunidades-grid{
+   grid-template-columns:repeat(2,1fr);
+  }
+
+ }
+
  @media(max-width:560px){
-  .topo{padding:12px 8px}
-  .logo{font-size:22px}
-  nav{gap:9px 12px}
-  nav a{font-size:12px}
-  .hero{min-height:430px}
-  .hero-conteudo{padding:55px 20px}
-  .hero h1{font-size:35px}
-  .hero p{font-size:15px}
-  .container{padding:38px 15px}
-  .titulo h2{font-size:24px}
-  .categorias{gap:11px}
-  .categoria{min-height:155px}
-  .categoria h3{font-size:14px;padding:12px}
-  .artigos{grid-template-columns:1fr}
-  .artigo-imagem{height:210px}
-  .oportunidades-destaque{padding:15px 10px}
-  .oportunidades-grid{gap:10px}
-  .oportunidade-card img{height:110px}
-  .oportunidade-info{padding:11px}
-  .oportunidade-card h3{font-size:15px}
-  .oportunidade-card p{font-size:12px}
-  .empresas-grid{grid-template-columns:1fr}
-  .empresa-card img{height:180px}
-  .empresa-info{padding:17px}
-  .destaque{padding:38px 18px}
-  .destaque h2{font-size:25px}
+
+  html{
+   scroll-padding-top:150px;
+  }
+
+  .topo{
+   padding:12px 8px;
+  }
+
+  .logo{
+   font-size:22px;
+  }
+
+  nav{
+   gap:9px 12px;
+  }
+
+  nav a{
+   font-size:12px;
+  }
+
+  .hero{
+   min-height:430px;
+  }
+
+  .hero-conteudo{
+   padding:55px 20px;
+  }
+
+  .hero h1{
+   font-size:35px;
+  }
+
+  .hero p{
+   font-size:15px;
+  }
+
+  .container{
+   padding:38px 15px;
+  }
+
+  .titulo h2{
+   font-size:24px;
+  }
+
+  .categorias{
+   gap:11px;
+  }
+
+  .categoria{
+   min-height:155px;
+  }
+
+  .categoria h3{
+   font-size:14px;
+   padding:12px;
+  }
+
+  .artigos{
+   grid-template-columns:1fr;
+  }
+
+  .artigo-imagem{
+   height:210px;
+  }
+
+  .oportunidades-destaque{
+   padding:15px 10px;
+  }
+
+  .oportunidades-grid{
+   gap:10px;
+  }
+
+  .oportunidade-card img{
+   height:110px;
+  }
+
+  .oportunidade-info{
+   padding:11px;
+  }
+
+  .oportunidade-card h3{
+   font-size:15px;
+  }
+
+  .oportunidade-card p{
+   font-size:12px;
+  }
+
+  .empresas-grid{
+   grid-template-columns:1fr;
+  }
+
+  .empresa-card img{
+   height:180px;
+  }
+
+  .empresa-info{
+   padding:17px;
+  }
+
+  .destaque{
+   padding:38px 18px;
+  }
+
+  .destaque h2{
+   font-size:25px;
+  }
+
  }
+
  a:focus-visible{
   outline:2px solid var(--verde);
   outline-offset:4px;
  }
+
  </style>
 
  <h2>LIVRE DA POBREZA</h2>
+
  <p>Aprenda, empreenda e construa novas oportunidades.</p>
 
  <div class="rodape-links">
@@ -735,7 +1038,9 @@ nav a:hover{color:var(--verde)}
  </div>
 
  <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
+
  <p>Conteúdo informativo e educativo. Os resultados financeiros dependem de vários fatores e não são garantidos.</p>
+
 </footer>
 
 </body>
