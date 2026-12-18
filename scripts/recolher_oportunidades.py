@@ -791,7 +791,7 @@ def recolher_portal():
                     print("Página ignorada: conteúdo insuficiente.")
                     continue
 
-                categoria, tipo = classificar_oportunidade(
+                               categoria, tipo = classificar_oportunidade(
                     titulo,
                     texto
                 )
@@ -807,7 +807,7 @@ def recolher_portal():
                     texto
                 )
 
-                                prazo = extrair_prazo(texto)
+                prazo = extrair_prazo(texto)
 
                 estado_prazo = verificar_prazo(prazo, texto)
 
@@ -820,7 +820,7 @@ def recolher_portal():
                 if (
                     "readytowork" in titulo.lower()
                     or "ready to work" in titulo.lower()
-                ):
+                ): 
                     categoria = "Formação"
                     tipo = "Formação profissional"
 
