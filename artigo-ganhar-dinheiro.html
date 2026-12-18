@@ -5,125 +5,305 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Aprenda como começar a ganhar dinheiro pela internet em Moçambique, mesmo sem experiência, usando o telemóvel e ferramentas digitais.">
+
+<meta name="description" content="Aprenda como começar a ganhar dinheiro pela internet em Moçambique, mesmo sem experiência, utilizando o telemóvel e ferramentas digitais.">
+
 <meta name="robots" content="index, follow">
 <meta name="keywords" content="ganhar dinheiro online em Moçambique, trabalho online, freelancing, inteligência artificial, negócios digitais">
+
 <link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-ganhar-dinheiro.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como começar a ganhar dinheiro pela internet em Moçambique">
+<meta property="og:description" content="Guia para iniciantes que querem explorar oportunidades de rendimento online em Moçambique.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85">
+
 <title>Como ganhar dinheiro pela internet em Moçambique | Livre da Pobreza</title>
 
 <style>
 :root{
---fundo:#080808;
---cartao:#151515;
---verde:#39c875;
---texto:#f5f5f5;
---cinza:#b0b0b0;
---borda:#292929;
+ --fundo:#080808;
+ --cartao:#151515;
+ --cartao2:#202020;
+ --verde:#39c875;
+ --texto:#f5f5f5;
+ --cinza:#b0b0b0;
+ --borda:#292929;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-font-family:Arial,Helvetica,sans-serif;
-background:var(--fundo);
-color:var(--texto);
-line-height:1.8;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--fundo);
+ color:var(--texto);
+ line-height:1.8;
 }
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+
 header{
-background:#030303;
-padding:17px 20px;
-border-bottom:1px solid var(--borda);
+ background:rgba(3,3,3,.97);
+ position:sticky;
+ top:0;
+ z-index:20;
+ padding:15px 20px;
+ border-bottom:1px solid var(--borda);
 }
-header a{
-color:var(--verde);
-text-decoration:none;
-font-weight:bold;
-font-size:20px;
+.topo{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
 }
-main{
-max-width:850px;
-margin:30px auto;
-padding:30px;
-background:var(--cartao);
-border:1px solid var(--borda);
-border-radius:12px;
+.logo{
+ color:var(--verde);
+ font-size:21px;
+ font-weight:900;
+}
+.menu{
+ display:flex;
+ gap:18px;
+ flex-wrap:wrap;
+}
+.menu a{
+ color:#ddd;
+ font-size:13px;
+ font-weight:bold;
+}
+.menu a:hover{color:var(--verde)}
+
+.hero-artigo{
+ min-height:420px;
+ position:relative;
+ display:flex;
+ align-items:flex-end;
+ background:
+ linear-gradient(0deg,rgba(0,0,0,.96),rgba(0,0,0,.12)),
+ url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85")
+ center/cover no-repeat;
+}
+.hero-conteudo{
+ max-width:1000px;
+ width:100%;
+ margin:auto;
+ padding:55px 25px;
 }
 .categoria{
-color:var(--verde);
-font-weight:bold;
-font-size:13px;
-text-transform:uppercase;
+ display:inline-block;
+ color:var(--verde);
+ font-size:12px;
+ font-weight:900;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ margin-bottom:12px;
 }
-h1{
-font-size:32px;
-line-height:1.3;
-margin:12px 0;
-color:white;
+.hero-artigo h1{
+ font-size:clamp(30px,5vw,46px);
+ line-height:1.2;
+ max-width:850px;
+ margin-bottom:15px;
 }
 .meta{
-color:#999;
-font-size:13px;
-margin-bottom:25px;
+ color:#ccc;
+ font-size:13px;
+}
+
+.container{
+ max-width:1100px;
+ margin:35px auto;
+ padding:0 20px;
+ display:grid;
+ grid-template-columns:minmax(0,760px) 260px;
+ gap:25px;
+ align-items:start;
+}
+.artigo{
+ background:var(--cartao);
+ border:1px solid var(--borda);
+ border-radius:13px;
+ padding:35px;
+ min-width:0;
 }
 .intro{
-font-size:18px;
-color:#ccc;
-margin-bottom:25px;
+ font-size:19px;
+ color:#ddd;
+ line-height:1.8;
+ border-left:4px solid var(--verde);
+ padding-left:18px;
+ margin-bottom:28px;
 }
-h2{
-font-size:23px;
-color:var(--verde);
-margin:30px 0 10px;
+.artigo h2{
+ font-size:24px;
+ color:var(--verde);
+ line-height:1.4;
+ margin:35px 0 12px;
 }
-p{margin-bottom:15px}
-ul,ol{
-padding-left:25px;
-margin-bottom:18px;
+.artigo p{
+ color:#d0d0d0;
+ margin-bottom:17px;
 }
-li{margin-bottom:9px}
+.artigo ul,.artigo ol{
+ padding-left:25px;
+ margin:15px 0 22px;
+ color:#d0d0d0;
+}
+.artigo li{margin-bottom:9px}
+
+.imagem-artigo{
+ margin:25px 0;
+ overflow:hidden;
+ border-radius:11px;
+ border:1px solid var(--borda);
+ background:var(--cartao2);
+}
+.imagem-artigo img{
+ height:310px;
+}
+.imagem-artigo figcaption{
+ padding:9px 13px;
+ font-size:12px;
+ color:var(--cinza);
+}
 .dica{
-background:#10251a;
-color:#e2f5e9;
-padding:18px;
-border-left:4px solid var(--verde);
-margin:22px 0;
-border-radius:5px;
+ background:#10251a;
+ color:#e2f5e9;
+ padding:19px;
+ border-left:4px solid var(--verde);
+ margin:25px 0;
+ border-radius:7px;
 }
+.dica strong{color:var(--verde)}
 .aviso{
-background:#2b2112;
-color:#f7e6c6;
-padding:18px;
-border-left:4px solid #e5a43b;
-margin:22px 0;
-border-radius:5px;
+ background:#2b2112;
+ color:#f7e6c6;
+ padding:19px;
+ border-left:4px solid #e5a43b;
+ margin:25px 0;
+ border-radius:7px;
 }
+.aviso strong{color:#ffc76b}
+.aviso ul{margin-bottom:0}
+
+.sidebar{
+ display:flex;
+ flex-direction:column;
+ gap:18px;
+}
+.sidebar-card{
+ background:var(--cartao);
+ border:1px solid var(--borda);
+ border-radius:12px;
+ padding:20px;
+}
+.sidebar-card h3{
+ color:var(--verde);
+ font-size:17px;
+ margin-bottom:12px;
+}
+.sidebar-card p{
+ color:var(--cinza);
+ font-size:13px;
+}
+.sidebar-card a{
+ display:block;
+ color:#ddd;
+ font-size:14px;
+ padding:9px 0;
+ border-bottom:1px solid var(--borda);
+}
+.sidebar-card a:hover{color:var(--verde)}
+
+.artigos-relacionados{
+ max-width:1100px;
+ margin:20px auto 55px;
+ padding:0 20px;
+}
+.artigos-relacionados h2{
+ color:var(--verde);
+ font-size:24px;
+ margin-bottom:18px;
+}
+.relacionados-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+.relacionado{
+ background:var(--cartao);
+ border:1px solid var(--borda);
+ border-radius:11px;
+ overflow:hidden;
+ transition:.2s;
+}
+.relacionado:hover{
+ border-color:var(--verde);
+ transform:translateY(-3px);
+}
+.relacionado img{height:145px}
+.relacionado div{padding:15px}
+.relacionado h3{
+ font-size:15px;
+ line-height:1.4;
+}
+.relacionado span{
+ color:var(--verde);
+ font-size:12px;
+ font-weight:bold;
+}
+
 .voltar{
-display:inline-block;
-margin-top:25px;
-color:var(--verde);
-font-weight:bold;
-text-decoration:none;
+ display:inline-block;
+ margin-top:25px;
+ color:var(--verde);
+ font-weight:bold;
 }
 .voltar:hover{text-decoration:underline}
+
 footer{
-text-align:center;
-padding:25px;
-color:#999;
-font-size:13px;
-border-top:1px solid var(--borda);
+ text-align:center;
+ padding:30px 20px;
+ color:#999;
+ font-size:13px;
+ border-top:1px solid var(--borda);
+ background:#030303;
 }
+footer strong{color:var(--verde)}
+footer a{color:#ddd}
+footer a:hover{color:var(--verde)}
+
 a:focus-visible{
-outline:2px solid var(--verde);
-outline-offset:4px;
+ outline:2px solid var(--verde);
+ outline-offset:4px;
+}
+
+@media(max-width:850px){
+ .container{
+  grid-template-columns:1fr;
+ }
+ .sidebar{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+ }
 }
 @media(max-width:600px){
-header{padding:15px}
-main{
-margin:12px;
-padding:19px;
-}
-h1{font-size:26px}
-h2{font-size:21px}
-.intro{font-size:16px}
+ header{padding:13px}
+ .topo{flex-direction:column;gap:10px}
+ .menu{justify-content:center;gap:9px 13px}
+ .menu a{font-size:12px}
+ .hero-artigo{min-height:370px}
+ .hero-conteudo{padding:35px 18px}
+ .hero-artigo h1{font-size:30px}
+ .container{margin:18px auto;padding:0 12px}
+ .artigo{padding:21px 17px}
+ .artigo h2{font-size:21px}
+ .intro{font-size:16px}
+ .imagem-artigo img{height:220px}
+ .sidebar{grid-template-columns:1fr}
+ .artigos-relacionados{padding:0 12px}
+ .relacionados-grid{grid-template-columns:1fr}
+ .relacionado img{height:190px}
 }
 </style>
 </head>
@@ -131,18 +311,30 @@ h2{font-size:21px}
 <body>
 
 <header>
-<a href="index.html">LIVRE DA POBREZA</a>
+ <div class="topo">
+  <a class="logo" href="index.html">LIVRE DA POBREZA</a>
+  <nav class="menu" aria-label="Navegação">
+   <a href="index.html">Início</a>
+   <a href="oportunidades.html">Oportunidades</a>
+   <a href="servicos.html">Serviços</a>
+   <a href="sobre.html">Sobre Nós</a>
+  </nav>
+ </div>
 </header>
 
-<main>
+<section class="hero-artigo">
+ <div class="hero-conteudo">
+  <span class="categoria">Ganhar dinheiro online</span>
+  <h1>Como começar a ganhar dinheiro pela internet em Moçambique: guia para iniciantes</h1>
+  <div class="meta">
+   Por Livre da Pobreza | 16 de Dezembro de 2026 | Leitura: aproximadamente 7 minutos
+  </div>
+ </div>
+</section>
 
-<span class="categoria">GANHAR DINHEIRO ONLINE</span>
+<div class="container">
 
-<h1>Como começar a ganhar dinheiro pela internet em Moçambique: guia para iniciantes</h1>
-
-<div class="meta">
-Por Livre da Pobreza | 16 de Dezembro de 2026 | Leitura: aproximadamente 7 minutos
-</div>
+<article class="artigo">
 
 <p class="intro">
 A internet abriu novas possibilidades para quem deseja trabalhar, desenvolver competências e construir uma fonte de rendimento. Em Moçambique, também é possível explorar oportunidades digitais utilizando um telemóvel, uma ligação à internet e dedicação.
@@ -157,6 +349,11 @@ Sim. Existem pessoas e empresas que contratam serviços, compram produtos e proc
 <p>
 Não precisas necessariamente de começar com muito dinheiro. Algumas atividades exigem apenas um telemóvel, acesso à internet e tempo para desenvolver as tuas capacidades.
 </p>
+
+<figure class="imagem-artigo">
+ <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" alt="Pessoa a trabalhar num computador" loading="lazy">
+ <figcaption>As ferramentas digitais podem ajudar a desenvolver novas competências profissionais.</figcaption>
+</figure>
 
 <h2>2. Trabalhar como freelancer</h2>
 
@@ -179,11 +376,20 @@ Freelancing significa prestar serviços a clientes sem necessariamente ter um em
 Antes de procurar clientes, prepara exemplos do teu trabalho. Um pequeno portefólio ajuda a demonstrar as tuas capacidades.
 </p>
 
+<div class="dica">
+<strong>Conselho:</strong> começa por escolher um serviço que consigas aprender e praticar. A qualidade do teu trabalho é mais importante do que prometer resultados que ainda não consegues entregar.
+</div>
+
 <h2>3. Utilizar inteligência artificial</h2>
 
 <p>
 As ferramentas de inteligência artificial podem ajudar a realizar determinadas tarefas com mais rapidez. Podem apoiar a escrita, a criação de ideias, a organização de informações e o planeamento de conteúdos.
 </p>
+
+<figure class="imagem-artigo">
+ <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1100&q=85" alt="Representação de tecnologia e inteligência artificial" loading="lazy">
+ <figcaption>A inteligência artificial pode apoiar a aprendizagem e a produtividade.</figcaption>
+</figure>
 
 <p>Podes utilizar estas ferramentas para:</p>
 
@@ -204,6 +410,11 @@ As ferramentas de inteligência artificial podem ajudar a realizar determinadas 
 <p>
 Outra possibilidade é criar um blogue, um canal de vídeo ou uma página especializada num determinado assunto.
 </p>
+
+<figure class="imagem-artigo">
+ <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1100&q=85" alt="Criação e planeamento de conteúdos" loading="lazy">
+ <figcaption>Criar conteúdos úteis pode ajudar a construir uma comunidade de leitores.</figcaption>
+</figure>
 
 <p>
 Podes produzir conteúdos sobre tecnologia, educação, agricultura, negócios, cultura, turismo ou oportunidades de trabalho.
@@ -226,6 +437,11 @@ A internet também pode ajudar a divulgar pequenos negócios.
 <p>
 Por exemplo, podes utilizar redes sociais e aplicações de mensagens para apresentar produtos, receber encomendas e comunicar com clientes.
 </p>
+
+<figure class="imagem-artigo">
+ <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85" alt="Pequenos empresários a trabalhar em conjunto" loading="lazy">
+ <figcaption>Um pequeno negócio pode utilizar ferramentas digitais para chegar aos clientes.</figcaption>
+</figure>
 
 <p>
 Algumas possibilidades incluem roupa, acessórios, artesanato, serviços de design, fotografia e outros produtos ou serviços que possas fornecer legalmente.
@@ -279,11 +495,73 @@ Não precisas de saber tudo hoje. O importante é começar a aprender e melhorar
 
 <a class="voltar" href="index.html">← Voltar à página inicial</a>
 
-</main>
+</article>
+
+<aside class="sidebar">
+
+ <div class="sidebar-card">
+  <h3>Sobre este artigo</h3>
+  <p>Um guia introdutório para conhecer formas de desenvolver competências e explorar oportunidades digitais em Moçambique.</p>
+ </div>
+
+ <div class="sidebar-card">
+  <h3>Explorar também</h3>
+  <a href="artigo-inteligencia-artificial.html">Inteligência Artificial</a>
+  <a href="artigo-pequeno-negocio.html">Pequenos negócios</a>
+  <a href="artigo-ferramentas-digitais.html">Ferramentas digitais</a>
+  <a href="artigo-educacao-financeira.html">Educação financeira</a>
+  <a href="artigo-trabalho-remoto.html">Trabalho remoto</a>
+ </div>
+
+ <div class="sidebar-card">
+  <h3>Descubra oportunidades</h3>
+  <p>Explore vagas, bolsas, estágios e formação.</p>
+  <br>
+  <a href="oportunidades.html">Ver oportunidades →</a>
+ </div>
+
+</aside>
+</div>
+
+<section class="artigos-relacionados">
+ <h2>Continue a aprender</h2>
+
+ <div class="relacionados-grid">
+
+  <a class="relacionado" href="artigo-inteligencia-artificial.html">
+   <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="Inteligência artificial" loading="lazy">
+   <div>
+    <span>TECNOLOGIA</span>
+    <h3>Como utilizar a Inteligência Artificial para criar oportunidades</h3>
+   </div>
+  </a>
+
+  <a class="relacionado" href="artigo-pequeno-negocio.html">
+   <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=600&q=80" alt="Pequenos negócios" loading="lazy">
+   <div>
+    <span>EMPREENDEDORISMO</span>
+    <h3>Como começar um pequeno negócio em Moçambique</h3>
+   </div>
+  </a>
+
+  <a class="relacionado" href="artigo-trabalho-remoto.html">
+   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Trabalho remoto" loading="lazy">
+   <div>
+    <span>TRABALHO REMOTO</span>
+    <h3>Como encontrar oportunidades de trabalho remoto</h3>
+   </div>
+  </a>
+
+ </div>
+</section>
 
 <footer>
-© 2026 Livre da Pobreza. Todos os direitos reservados.
+ <strong>LIVRE DA POBREZA</strong>
+ <p>Aprenda, empreenda e construa novas oportunidades.</p>
+ <p><a href="index.html">Página inicial</a> · <a href="contacto.html">Contacto</a> · <a href="sobre.html">Sobre Nós</a></p>
+ <p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
 </footer>
 
 </body>
-</html>
+  </html>
+  
