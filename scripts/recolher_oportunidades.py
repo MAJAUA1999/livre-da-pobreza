@@ -997,7 +997,7 @@ def recolher_trabalho_remoto():
     except Exception as erro:
         print("Erro no RSS de trabalho remoto:", erro)
         raise
- def guardar_oportunidades(novas, erros=None):
+def guardar_oportunidades(novas, erros=None):
     existentes = carregar_pendentes()
 
     if erros is None:
