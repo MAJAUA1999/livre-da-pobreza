@@ -5,428 +5,945 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Aprenda como utilizar ferramentas de inteligência artificial para criar serviços, trabalhar online e desenvolver oportunidades de rendimento em Moçambique.">
-<meta name="keywords" content="inteligência artificial, ganhar dinheiro em Moçambique, IA, ChatGPT, trabalho online, negócios digitais">
-<meta name="author" content="Livre da Pobreza">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-inteligencia-artificial.html">
+
 <title>Como utilizar a Inteligência Artificial para ganhar dinheiro em Moçambique | Livre da Pobreza</title>
 
+<meta name="description" content="Aprenda como utilizar ferramentas de inteligência artificial para criar serviços, trabalhar online e desenvolver oportunidades de rendimento em Moçambique.">
+<meta name="keywords" content="inteligência artificial, ganhar dinheiro em Moçambique, IA, ChatGPT, trabalho online, negócios digitais">
+<meta name="author" content="Equipa Livre da Pobreza">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://majaua1999.github.io/livre-da-pobreza/artigo-inteligencia-artificial.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como utilizar a Inteligência Artificial para criar oportunidades de rendimento em Moçambique">
+<meta property="og:description" content="Descubra como utilizar ferramentas de IA para aprender, trabalhar e desenvolver pequenos negócios.">
+<meta property="og:url" content="https://majaua1999.github.io/livre-da-pobreza/artigo-inteligencia-artificial.html">
+<meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85">
+
 <style>
-:root{
---fundo:#080808;
---cartao:#151515;
---verde:#39c875;
---texto:#f5f5f5;
---cinza:#b0b0b0;
---borda:#292929;
+:root {
+  --fundo: #080808;
+  --cartao: #151515;
+  --cartao-secundario: #101010;
+  --verde: #39c875;
+  --verde-escuro: #168a45;
+  --texto: #f5f5f5;
+  --cinza: #b0b0b0;
+  --borda: #292929;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:Arial,Helvetica,sans-serif;
-background:var(--fundo);
-color:var(--texto);
-line-height:1.8;
+
+* {
+  box-sizing: border-box;
 }
-a{color:var(--verde)}
-header{
-background:#030303;
-border-bottom:1px solid var(--borda);
-position:sticky;
-top:0;
-z-index:100;
+
+html {
+  scroll-behavior: smooth;
 }
-.topo{
-max-width:1100px;
-margin:auto;
-padding:15px 20px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.75;
 }
-.logo{
-font-size:21px;
-font-weight:bold;
-color:var(--verde);
-text-decoration:none;
+
+img {
+  max-width: 100%;
+  display: block;
 }
-.logo span{color:white}
-nav{display:flex;flex-wrap:wrap;gap:15px}
-nav a{
-text-decoration:none;
-color:#ddd;
-font-size:14px;
-font-weight:bold;
+
+a {
+  color: var(--verde);
 }
-nav a:hover{color:var(--verde)}
-.cabecalho-artigo{
-background:linear-gradient(120deg,#000,#151515,#092b1b);
-color:white;
-padding:65px 20px;
-text-align:center;
-border-bottom:1px solid var(--borda);
+
+header {
+  background: #030303;
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
-.cabecalho-artigo .categoria{
-display:inline-block;
-background:#ffffff15;
-border:1px solid #ffffff25;
-padding:5px 14px;
-border-radius:20px;
-font-size:13px;
-margin-bottom:15px;
-color:var(--verde);
+
+.topo {
+  max-width: 1100px;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 }
-.cabecalho-artigo h1{
-max-width:850px;
-margin:auto;
-font-size:clamp(28px,5vw,42px);
-line-height:1.25;
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--verde);
+  text-decoration: none;
 }
-.cabecalho-artigo p{
-margin-top:15px;
-color:#c5c5c5;
-font-size:15px;
+
+.logo span {
+  color: white;
 }
-.container{
-max-width:850px;
-margin:35px auto;
-padding:0 20px;
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
 }
-.artigo{
-background:var(--cartao);
-padding:35px;
-border:1px solid var(--borda);
-border-radius:12px;
+
+nav a {
+  text-decoration: none;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: bold;
 }
-.artigo h2{
-color:var(--verde);
-font-size:24px;
-line-height:1.35;
-margin:30px 0 12px;
+
+nav a:hover {
+  color: var(--verde);
 }
-.artigo h3{
-font-size:19px;
-margin:20px 0 8px;
-color:#e9f8ef;
+
+.cabecalho-artigo {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding: 55px 20px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=85");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--borda);
 }
-.artigo p{margin-bottom:15px}
-.artigo ul,.artigo ol{
-padding-left:25px;
-margin-bottom:18px;
+
+.cabecalho-conteudo {
+  max-width: 900px;
+  width: 100%;
+  margin: auto;
 }
-.artigo li{margin-bottom:8px}
-.artigo a{
-color:var(--verde);
-font-weight:bold;
-text-decoration:none;
+
+.categoria {
+  display: inline-block;
+  background: #10251a;
+  border: 1px solid #246c43;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 16px;
+  color: var(--verde);
+  font-weight: bold;
+  letter-spacing: .5px;
 }
-.artigo a:hover{text-decoration:underline}
-.nota{
-background:#10251a;
-color:#e2f5e9;
-border-left:4px solid var(--verde);
-padding:18px;
-margin:22px 0;
-border-radius:5px;
+
+.cabecalho-artigo h1 {
+  max-width: 850px;
+  margin: auto;
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.25;
+  color: white;
 }
-.aviso{
-background:#2b2112;
-color:#f7e6c6;
-border-left:4px solid #e6a323;
-padding:18px;
-margin:22px 0;
-border-radius:5px;
+
+.cabecalho-artigo p {
+  margin-top: 16px;
+  color: #ddd;
+  font-size: 14px;
 }
-.autor{
-border-top:1px solid var(--borda);
-margin-top:35px;
-padding-top:20px;
-color:#aaa;
-font-size:14px;
+
+.container {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 18px;
 }
-.voltar{
-display:inline-block;
-margin:25px 0;
-color:var(--verde);
-text-decoration:none;
-font-weight:bold;
+
+.artigo {
+  background: var(--cartao);
+  padding: 30px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
 }
-footer{
-background:#030303;
-border-top:1px solid var(--borda);
-color:white;
-text-align:center;
-padding:35px 20px;
-margin-top:45px;
+
+.artigo h2 {
+  color: var(--verde);
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 34px 0 14px;
+  border-left: 3px solid var(--verde);
+  padding-left: 12px;
 }
-footer h2{color:var(--verde)}
-footer a{
-color:var(--verde);
-text-decoration:none;
-margin:5px 8px;
-display:inline-block;
+
+.artigo h3 {
+  font-size: 18px;
+  margin: 23px 0 9px;
+  color: #e9f8ef;
 }
-footer p{
-color:#aaa;
-font-size:13px;
-margin-top:12px;
+
+.artigo p {
+  margin-bottom: 16px;
 }
-a:focus-visible{
-outline:2px solid var(--verde);
-outline-offset:4px;
+
+.artigo ul,
+.artigo ol {
+  padding-left: 24px;
+  margin-bottom: 20px;
 }
-@media(max-width:750px){
-.topo{
-flex-direction:column;
-align-items:flex-start;
-padding:10px 15px;
+
+.artigo li {
+  margin-bottom: 9px;
 }
-.logo{font-size:19px}
-nav{gap:10px}
-nav a{font-size:12px}
-.cabecalho-artigo{padding:45px 18px}
-.container{margin:20px auto;padding:0 12px}
-.artigo{padding:22px 17px}
-.artigo h2{font-size:21px}
+
+.artigo a {
+  color: var(--verde);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.artigo a:hover {
+  text-decoration: underline;
+}
+
+.article-image {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 23px 0 8px;
+  border: 1px solid var(--borda);
+}
+
+.image-caption {
+  color: var(--cinza);
+  font-size: 12px;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.nota {
+  background: #10251a;
+  color: #e2f5e9;
+  border-left: 4px solid var(--verde);
+  padding: 17px;
+  margin: 23px 0;
+  border-radius: 6px;
+}
+
+.aviso {
+  background: #2b2112;
+  color: #f7e6c6;
+  border-left: 4px solid #e6a323;
+  padding: 17px;
+  margin: 23px 0;
+  border-radius: 6px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin: 22px 0;
+}
+
+.tool-card {
+  background: var(--cartao-secundario);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tool-card img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+}
+
+.tool-card-content {
+  padding: 16px;
+}
+
+.tool-card h3 {
+  margin: 0 0 8px;
+  color: var(--verde);
+}
+
+.tool-card p {
+  color: var(--cinza);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.tool-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.autor {
+  border-top: 1px solid var(--borda);
+  margin-top: 35px;
+  padding-top: 20px;
+  color: var(--cinza);
+  font-size: 13px;
+}
+
+.voltar {
+  display: inline-block;
+  margin: 22px 0;
+  color: var(--verde);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  background: #030303;
+  border-top: 1px solid var(--borda);
+  color: white;
+  text-align: center;
+  padding: 30px 18px;
+  margin-top: 40px;
+}
+
+footer h2 {
+  color: var(--verde);
+  margin: 0;
+}
+
+footer a {
+  color: var(--verde);
+  text-decoration: none;
+  margin: 5px 9px;
+  display: inline-block;
+  font-size: 13px;
+}
+
+footer p {
+  color: var(--cinza);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.copyright {
+  border-top: 1px solid var(--borda);
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 4px;
+}
+
+@media(max-width: 750px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 11px 15px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .cabecalho-artigo {
+    min-height: 300px;
+    padding: 40px 17px;
+  }
+
+  .container {
+    margin: 20px auto;
+    padding: 0 10px;
+  }
+
+  .artigo {
+    padding: 20px 17px;
+  }
+
+  .artigo h2 {
+    font-size: 21px;
+  }
+
+  .article-image {
+    height: 220px;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-card img {
+    height: 190px;
+  }
 }
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Como utilizar a Inteligência Artificial para criar oportunidades de rendimento em Moçambique",
+  "description": "Aprenda como utilizar ferramentas de inteligência artificial para criar serviços, trabalhar online e desenvolver oportunidades de rendimento.",
+  "author": {
+    "@type": "Organization",
+    "name": "Equipa Livre da Pobreza"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Livre da Pobreza"
+  },
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-18",
+  "mainEntityOfPage": "https://majaua1999.github.io/livre-da-pobreza/artigo-inteligencia-artificial.html"
+}
+</script>
 </head>
 
 <body>
 
 <header>
-<div class="topo">
-<a class="logo" href="index.html">LIVRE <span>DA POBREZA</span></a>
-<nav aria-label="Navegação principal">
-<a href="index.html">Início</a>
-<a href="index.html#categorias">Categorias</a>
-<a href="index.html#artigos">Artigos</a>
-<a href="sobre.html">Sobre Nós</a>
-<a href="contacto.html">Contacto</a>
-</nav>
-</div>
+  <div class="topo">
+    <a href="index.html" class="logo">LIVRE <span>DA POBREZA</span></a>
+
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="oportunidades.html">Oportunidades</a>
+      <a href="anuncie.html">Anuncie</a>
+      <a href="publicar-vaga.html">Publicar vaga</a>
+      <a href="afiliados.html">Afiliados</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-
 <section class="cabecalho-artigo">
-<span class="categoria">INTELIGÊNCIA ARTIFICIAL</span>
-<h1>Como utilizar a Inteligência Artificial para criar oportunidades de rendimento em Moçambique</h1>
-<p>Publicado em 16 de dezembro de 2026 | Tempo de leitura: 8 minutos</p>
+  <div class="cabecalho-conteudo">
+    <span class="categoria">TECNOLOGIA E RENDA DIGITAL</span>
+
+    <h1>Como utilizar a Inteligência Artificial para criar oportunidades de rendimento em Moçambique</h1>
+
+    <p>
+      Descubra como aproveitar as ferramentas de IA para aprender,
+      desenvolver competências e criar serviços digitais.
+    </p>
+  </div>
 </section>
 
-<div class="container">
+<main class="container">
 <article class="artigo">
 
-<p>
-A inteligência artificial (IA) está a transformar a maneira como as pessoas estudam, trabalham, criam conteúdos e desenvolvem negócios. Atualmente, existem ferramentas que ajudam a realizar tarefas que antes exigiam muito tempo ou conhecimentos técnicos avançados.
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85"
+  alt="Pessoa a trabalhar com tecnologia e ferramentas digitais">
+
+<p class="image-caption">
+  A tecnologia pode ajudar a desenvolver novas competências e oportunidades profissionais.
 </p>
 
 <p>
-Em Moçambique, estas tecnologias podem representar uma oportunidade para jovens, estudantes, trabalhadores independentes e pequenos empreendedores que desejam desenvolver novas competências e procurar fontes de rendimento.
+A inteligência artificial está a transformar a forma como as pessoas estudam,
+trabalham, criam conteúdos e desenvolvem pequenos negócios. Hoje, mesmo quem
+tem apenas um telemóvel pode começar a aprender a utilizar algumas destas
+ferramentas.
 </p>
 
 <p>
-Mas será que é possível utilizar a inteligência artificial para ganhar dinheiro? Sim, existem possibilidades. No entanto, é importante compreender que as ferramentas não garantem rendimento automático. O resultado depende do trabalho, da qualidade dos serviços e da procura dos clientes.
+Em Moçambique, a IA pode representar uma oportunidade para jovens,
+estudantes, trabalhadores independentes e pequenos empreendedores que
+pretendem desenvolver competências e oferecer serviços.
 </p>
+
+<div class="nota">
+<strong>Importante:</strong> a inteligência artificial não garante dinheiro
+nem substitui o trabalho humano. Os resultados dependem das competências,
+da qualidade do serviço, da procura e da capacidade de encontrar clientes.
+</div>
 
 <h2>1. O que é inteligência artificial?</h2>
 
 <p>
-A inteligência artificial é uma tecnologia que permite aos computadores executar determinadas tarefas que normalmente exigiriam capacidades humanas, como compreender textos, responder a perguntas, analisar informações, criar imagens e ajudar na resolução de problemas.
+A inteligência artificial, conhecida como IA, é uma tecnologia que permite
+aos computadores executar tarefas que normalmente exigiriam capacidades
+humanas, como interpretar perguntas, produzir textos, analisar informações,
+reconhecer imagens e ajudar na resolução de problemas.
 </p>
 
 <p>
-Algumas ferramentas conseguem ajudar a escrever textos, traduzir documentos, organizar ideias, criar apresentações e desenvolver materiais para empresas.
+Existem ferramentas que conseguem ajudar a escrever, traduzir, criar imagens,
+organizar ideias, preparar documentos e desenvolver materiais para empresas.
+</p>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1100&q=85"
+  alt="Representação tecnológica de inteligência artificial">
+
+<p class="image-caption">
+A inteligência artificial pode apoiar tarefas de aprendizagem, criação e organização.
+</p>
+
+<p>
+Aprender a utilizar estas ferramentas pode ajudar uma pessoa a trabalhar
+com mais organização e a desenvolver serviços que outras pessoas ou
+empresas precisam.
 </p>
 
 <h2>2. Ferramentas de IA que pode começar a utilizar</h2>
 
-<h3>ChatGPT</h3>
 <p>
-O ChatGPT pode ajudar a escrever textos, organizar ideias, preparar currículos, criar conteúdos para redes sociais, estudar e desenvolver planos para pequenos negócios.
-</p>
-<p>
-Pode começar a experimentar a ferramenta através do site oficial:
-<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>.
+Existem várias ferramentas digitais que podem ser utilizadas para aprender,
+criar conteúdos e melhorar a produtividade. Algumas permitem começar
+gratuitamente, embora possam ter funcionalidades pagas.
 </p>
 
-<h3>Canva</h3>
-<p>
-O Canva permite criar cartazes, convites, publicações para redes sociais, apresentações e outros materiais gráficos. Algumas funcionalidades utilizam inteligência artificial para facilitar o processo de criação.
-</p>
-<p>
-Conheça a ferramenta:
-<a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a>.
-</p>
+<div class="tool-grid">
 
-<h3>Google Gemini</h3>
-<p>
-O Gemini é uma ferramenta de inteligência artificial da Google que pode ajudar a pesquisar ideias, resumir informações, estudar e desenvolver conteúdos.
-</p>
-<p>
-Aceda através de:
-<a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a>.
-</p>
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=85"
+      alt="Tecnologia e inteligência artificial">
+
+    <div class="tool-card-content">
+      <h3>ChatGPT</h3>
+
+      <p>
+      Pode ajudar a escrever textos, preparar ideias, explicar assuntos,
+      organizar informações, criar planos e apoiar a aprendizagem.
+      </p>
+
+      <a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener">
+        Conhecer o ChatGPT →
+      </a>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=85"
+      alt="Criação de materiais gráficos">
+
+    <div class="tool-card-content">
+      <h3>Canva</h3>
+
+      <p>
+      Ajuda a criar cartazes, apresentações, publicações para redes sociais,
+      currículos e materiais publicitários.
+      </p>
+
+      <a class="tool-link" href="https://www.canva.com/" target="_blank" rel="noopener">
+        Conhecer o Canva →
+      </a>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <img
+      src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=85"
+      alt="Tecnologia digital e inovação">
+
+    <div class="tool-card-content">
+      <h3>Google Gemini</h3>
+
+      <p>
+      Pode ajudar a pesquisar ideias, compreender conteúdos, resumir
+      informações e apoiar diferentes tarefas.
+      </p>
+
+      <a class="tool-link" href="https://gemini.google.com/" target="_blank" rel="noopener">
+        Conhecer o Gemini →
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<div class="nota">
+<strong>Dica:</strong> não precisa de aprender todas as ferramentas ao mesmo
+tempo. Comece por uma, pratique e descubra como pode utilizá-la para
+resolver problemas reais.
+</div>
 
 <h2>3. Cinco formas de procurar rendimento utilizando IA</h2>
 
-<h3>1. Criar conteúdos para empresas</h3>
 <p>
-Muitas pequenas empresas precisam de publicações para Facebook, Instagram e WhatsApp. Pode utilizar ferramentas de IA para ajudar a preparar textos publicitários, ideias de campanhas e calendários de publicações.
+A inteligência artificial pode ajudar a desenvolver serviços digitais.
+O mais importante é escolher uma atividade, aprender a executá-la bem
+e apresentar exemplos do seu trabalho.
 </p>
+
+<h3>1. Criar conteúdos para empresas</h3>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85"
+  alt="Pessoa a trabalhar num computador">
+
 <p>
-Depois, pode oferecer esse serviço a lojas, restaurantes, salões de beleza e outros negócios da sua região.
+Pequenas empresas, lojas, restaurantes e prestadores de serviços precisam
+de conteúdos para divulgar os seus produtos e atividades.
+</p>
+
+<p>Com apoio da IA, pode preparar:</p>
+
+<ul>
+  <li>Textos para páginas comerciais.</li>
+  <li>Descrições de produtos e serviços.</li>
+  <li>Publicações para Facebook e Instagram.</li>
+  <li>Ideias para campanhas publicitárias.</li>
+  <li>Pequenos textos informativos para clientes.</li>
+</ul>
+
+<p>
+O serviço deve ser revisto antes de ser entregue. É importante confirmar
+os factos, corrigir erros e adaptar os textos à realidade de cada empresa.
 </p>
 
 <h3>2. Criar cartazes e materiais publicitários</h3>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1100&q=85"
+  alt="Design gráfico e materiais criativos">
+
 <p>
-Com ferramentas como o Canva, pode aprender a produzir cartazes para eventos, promoções, pequenos negócios e campanhas.
+Com ferramentas como o Canva, pode criar materiais visuais para negócios
+locais, eventos, campanhas e pequenos empreendedores.
 </p>
+
+<p>Alguns exemplos são:</p>
+
+<ul>
+  <li>Cartazes para lojas e restaurantes.</li>
+  <li>Flyers para eventos e atividades.</li>
+  <li>Imagens para divulgação de produtos.</li>
+  <li>Convites e cartões digitais.</li>
+  <li>Apresentações comerciais.</li>
+</ul>
+
 <p>
-O importante é desenvolver capacidade de design, compreender o que o cliente pretende e entregar materiais de boa qualidade.
+Antes de oferecer o serviço, pratique e prepare alguns exemplos para
+demonstrar a qualidade do seu trabalho.
 </p>
 
 <h3>3. Trabalhar com escrita e revisão de textos</h3>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1100&q=85"
+  alt="Pessoa a escrever e rever documentos">
+
 <p>
-A inteligência artificial pode ajudar na preparação de rascunhos, correção de erros e organização de textos.
+A IA pode apoiar a preparação e revisão de diferentes tipos de textos.
+Quem desenvolver boas competências de escrita pode procurar serviços como:
 </p>
+
+<ul>
+  <li>Revisão de textos e documentos.</li>
+  <li>Preparação de descrições comerciais.</li>
+  <li>Organização de currículos.</li>
+  <li>Tradução e adaptação de conteúdos, com revisão humana.</li>
+  <li>Formatação de documentos e relatórios.</li>
+</ul>
+
 <p>
-Pode procurar clientes que necessitem de descrições de produtos, textos publicitários, apresentações ou revisão de documentos. Deve sempre verificar a informação e respeitar as instruções do cliente.
+Não entregue textos sem os verificar. A IA pode cometer erros,
+inventar informações ou interpretar mal uma instrução.
 </p>
 
 <h3>4. Criar conteúdos para páginas e canais digitais</h3>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1100&q=85"
+  alt="Criação de conteúdos para plataformas digitais">
+
 <p>
-Pode desenvolver ideias para vídeos, roteiros, artigos e publicações educativas. A IA pode ajudar no planeamento, mas a originalidade e a qualidade do conteúdo continuam a ser importantes.
+Criadores de conteúdos e pequenos negócios precisam de ideias para
+publicações, vídeos e comunicação com o público.
+</p>
+
+<p>Com apoio de ferramentas digitais, pode preparar:</p>
+
+<ul>
+  <li>Ideias para vídeos curtos.</li>
+  <li>Guiões para conteúdos educativos.</li>
+  <li>Legendas e descrições para publicações.</li>
+  <li>Calendários de conteúdos.</li>
+  <li>Materiais informativos para redes sociais.</li>
+</ul>
+
+<p>
+A originalidade, a qualidade e a regularidade são importantes para
+construir uma audiência. Não copie conteúdos de outras pessoas
+sem autorização.
 </p>
 
 <h3>5. Apoiar pequenos negócios na organização</h3>
+
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85"
+  alt="Pequena equipa a organizar atividades de trabalho">
+
 <p>
-Pode utilizar ferramentas digitais para ajudar empreendedores a preparar listas de produtos, organizar informações, criar mensagens para clientes e elaborar documentos simples.
+Muitos pequenos negócios precisam de ajuda para organizar informações,
+comunicar com clientes e apresentar melhor os seus produtos.
 </p>
+
+<p>Pode desenvolver serviços como:</p>
+
+<ul>
+  <li>Preparar listas de produtos e respetivas descrições.</li>
+  <li>Organizar informações de clientes, com autorização.</li>
+  <li>Criar modelos de respostas a perguntas frequentes.</li>
+  <li>Preparar tabelas simples de controlo.</li>
+  <li>Organizar ideias para melhorar a divulgação do negócio.</li>
+</ul>
+
 <p>
-Este tipo de serviço exige atenção aos detalhes e responsabilidade no tratamento das informações dos clientes.
+A IA pode ajudar na preparação destes materiais, mas os dados dos clientes
+devem ser tratados com cuidado e nunca partilhados sem autorização.
 </p>
 
 <h2>4. Como começar apenas com um telemóvel</h2>
 
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=1100&q=85"
+  alt="Utilização de um telemóvel para atividades digitais">
+
 <p>
-Não é obrigatório possuir um computador caro para começar a aprender. Um telemóvel com acesso à internet pode ser suficiente para experimentar várias ferramentas e desenvolver algumas competências.
+Não é obrigatório ter um computador para começar a aprender. Um telemóvel
+com acesso à internet pode ser suficiente para experimentar ferramentas,
+criar materiais e organizar pequenos serviços.
 </p>
 
+<p>Veja alguns passos para começar:</p>
+
 <ol>
-<li>Escolha uma ferramenta de IA e aprenda as suas funções básicas.</li>
-<li>Escolha um serviço que consiga prestar, como criação de cartazes ou textos.</li>
-<li>Pratique e produza alguns exemplos do seu trabalho.</li>
-<li>Crie um pequeno portefólio com os seus melhores exemplos.</li>
-<li>Apresente os seus serviços a potenciais clientes.</li>
-<li>Melhore a qualidade do trabalho com base nas opiniões recebidas.</li>
+  <li>Escolha uma atividade que gostaria de aprender.</li>
+  <li>Instale ou aceda a uma ferramenta adequada.</li>
+  <li>Aprenda as funções básicas através de exercícios.</li>
+  <li>Crie exemplos de trabalhos para apresentar.</li>
+  <li>Peça opiniões e melhore a qualidade dos seus serviços.</li>
+  <li>Procure pequenos negócios ou pessoas que possam precisar do serviço.</li>
 </ol>
 
 <div class="nota">
-<strong>Dica:</strong> Comece com uma única competência. É melhor dominar um serviço e prestar um bom trabalho do que tentar oferecer muitos serviços sem experiência.
+<strong>Conselho:</strong> comece com uma atividade simples e melhore
+gradualmente. Não precisa de gastar dinheiro em vários cursos ou
+aplicações antes de compreender aquilo que realmente necessita.
 </div>
+
+</article>
+</main>
 
 <h2>5. Onde procurar clientes?</h2>
 
 <p>
-Depois de desenvolver algumas competências, pode procurar pessoas e empresas que necessitem dos seus serviços.
+Depois de aprender a desenvolver um serviço, o próximo passo é procurar
+pessoas ou empresas que possam precisar dele. Não é necessário começar
+com grandes empresas. Pequenos negócios também podem precisar de apoio.
 </p>
 
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
+  alt="Pessoas a trabalhar em conjunto num ambiente profissional">
+
+<p>Pode começar por procurar oportunidades nos seguintes locais:</p>
+
 <ul>
-<li>Pequenas lojas e comerciantes locais.</li>
-<li>Restaurantes e estabelecimentos comerciais.</li>
-<li>Empreendedores que vendem produtos nas redes sociais.</li>
-<li>Plataformas de trabalho independente.</li>
-<li>Grupos profissionais e comunidades online.</li>
+  <li><strong>Facebook:</strong> grupos de negócios, empreendedorismo e oportunidades de trabalho.</li>
+  <li><strong>WhatsApp:</strong> contactos pessoais, grupos profissionais e pequenos comerciantes.</li>
+  <li><strong>Instagram:</strong> páginas de lojas, restaurantes e outros negócios.</li>
+  <li><strong>LinkedIn:</strong> empresas, profissionais e oportunidades de colaboração.</li>
+  <li><strong>Negócios locais:</strong> lojas, salões de beleza, restaurantes e prestadores de serviços.</li>
 </ul>
 
 <p>
-Também pode conhecer plataformas de trabalho independente, verificando sempre as condições de utilização, os métodos de pagamento e as taxas aplicáveis ao seu país.
+Prepare uma apresentação simples, mostre exemplos do que consegue fazer
+e explique como o seu serviço pode ajudar o negócio.
 </p>
+
+<div class="nota">
+<strong>Exemplo:</strong> pode apresentar a uma pequena loja três exemplos
+de publicações para redes sociais e perguntar se gostaria de contratar
+um serviço de criação de conteúdos.
+</div>
 
 <h2>6. É possível ganhar dinheiro rapidamente com IA?</h2>
 
 <p>
-É importante ter expectativas realistas. A inteligência artificial não é uma máquina de produzir dinheiro. Ter acesso a uma ferramenta não significa que existam clientes ou que os serviços serão vendidos automaticamente.
+A inteligência artificial pode facilitar algumas tarefas, mas não existe
+garantia de rendimento imediato. Aprender uma ferramenta não significa
+que os clientes vão aparecer automaticamente.
 </p>
 
 <p>
-Para desenvolver uma atividade sustentável, é necessário aprender, praticar, conquistar a confiança dos clientes e entregar trabalho de qualidade.
+Para desenvolver uma atividade sustentável, é necessário praticar,
+melhorar a qualidade do trabalho, compreender as necessidades dos clientes
+e cumprir os compromissos assumidos.
 </p>
 
 <div class="aviso">
-<strong>Atenção às burlas:</strong> Desconfie de pessoas que prometem ganhos garantidos, exigem pagamentos para libertar supostos rendimentos ou pedem os seus dados bancários e palavras-passe. Pesquise antes de pagar por qualquer curso ou oportunidade.
+<strong>Atenção às falsas oportunidades!</strong>
+
+<p>
+Desconfie de pessoas ou páginas que prometem ganhos elevados e garantidos
+em poucos dias, especialmente quando exigem pagamentos antecipados para
+libertar supostos rendimentos.
+</p>
+
+<ul>
+  <li>Não pague por promessas de emprego garantido.</li>
+  <li>Não partilhe palavras-passe ou códigos de confirmação.</li>
+  <li>Verifique a identidade das empresas e dos responsáveis.</li>
+  <li>Leia as condições antes de pagar por cursos ou serviços.</li>
+  <li>Não confie em capturas de ecrã como prova suficiente de rendimento.</li>
+</ul>
 </div>
 
 <h2>7. Plano prático para os primeiros sete dias</h2>
 
-<h3>Dia 1 — Conhecer a ferramenta</h3>
-<p>Escolha o ChatGPT ou outra ferramenta e aprenda a fazer perguntas claras.</p>
+<p>
+Se está a começar, pode utilizar este plano simples para organizar
+a sua aprendizagem. O objetivo é desenvolver uma competência e criar
+um primeiro exemplo de trabalho.
+</p>
 
-<h3>Dia 2 — Escolher uma competência</h3>
-<p>Decida se pretende trabalhar com textos, cartazes, conteúdos digitais ou apoio a pequenos negócios.</p>
+<img
+  class="article-image"
+  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85"
+  alt="Espaço de trabalho com computador e ferramentas digitais">
+
+<h3>Dia 1 — Escolher uma atividade</h3>
+<p>
+Escolha uma área que gostaria de aprender, como criação de cartazes,
+escrita de textos ou conteúdos para redes sociais.
+</p>
+
+<h3>Dia 2 — Conhecer uma ferramenta</h3>
+<p>
+Escolha uma ferramenta adequada à atividade e aprenda as suas funções
+básicas. Experimente sem pressa.
+</p>
 
 <h3>Dia 3 — Praticar</h3>
-<p>Crie exemplos fictícios para treinar e melhorar o seu trabalho.</p>
+<p>
+Faça exercícios simples. Por exemplo, crie um cartaz fictício para uma
+loja ou escreva uma publicação para um pequeno negócio.
+</p>
 
-<h3>Dia 4 — Preparar um portefólio</h3>
-<p>Organize os melhores exemplos para mostrar a potenciais clientes.</p>
+<h3>Dia 4 — Criar exemplos</h3>
+<p>
+Prepare dois ou três exemplos de trabalhos. Reveja os textos, as imagens,
+a apresentação e a qualidade do resultado.
+</p>
 
-<h3>Dia 5 — Identificar clientes</h3>
-<p>Procure pequenos negócios ou pessoas que possam precisar do serviço escolhido.</p>
+<h3>Dia 5 — Organizar um pequeno portefólio</h3>
+<p>
+Guarde os seus melhores trabalhos numa pasta ou numa apresentação
+simples para mostrar a potenciais clientes.
+</p>
 
 <h3>Dia 6 — Apresentar o serviço</h3>
-<p>Explique de forma simples o que consegue fazer e mostre os seus exemplos.</p>
+<p>
+Identifique alguns negócios ou pessoas que possam precisar do seu serviço.
+Faça uma apresentação educada, clara e sem prometer resultados impossíveis.
+</p>
 
 <h3>Dia 7 — Avaliar e melhorar</h3>
-<p>Analise o que aprendeu, corrija dificuldades e prepare os próximos passos.</p>
-
-<h2>Conclusão</h2>
-
 <p>
-A inteligência artificial pode abrir novas possibilidades para quem deseja aprender, trabalhar e desenvolver pequenos negócios em Moçambique.
-</p>
-
-<p>
-O primeiro passo não é procurar dinheiro fácil. É adquirir uma competência útil, praticar, identificar necessidades reais e oferecer soluções de qualidade.
-</p>
-
-<p>
-Comece com os recursos disponíveis, aprenda continuamente e construa as suas oportunidades com paciência e responsabilidade.
+Veja o que aprendeu, identifique as dificuldades e melhore os exemplos.
+Se ainda não encontrou clientes, continue a praticar e a procurar contactos.
 </p>
 
 <div class="nota">
-<strong>Mensagem do Livre da Pobreza:</strong>
-O conhecimento é uma ferramenta importante para construir oportunidades. Aprenda, experimente e transforme as suas ideias em ações.
+<strong>Objetivo dos sete dias:</strong> não é garantir dinheiro numa semana.
+É dar os primeiros passos, aprender uma ferramenta e preparar exemplos
+de um serviço que poderá oferecer.
+</div>
+
+<h2>Conclusão: a inteligência artificial pode abrir novas possibilidades</h2>
+
+<p>
+A inteligência artificial está a criar novas formas de aprender,
+trabalhar e desenvolver atividades digitais. Em Moçambique, estas
+ferramentas podem ajudar jovens, estudantes e empreendedores a
+desenvolver competências úteis para o mercado de trabalho.
+</p>
+
+<p>
+O mais importante é começar com uma atividade, praticar regularmente,
+utilizar a tecnologia de forma responsável e procurar resolver problemas
+reais das pessoas e das empresas.
+</p>
+
+<p>
+Não precisa de saber tudo no primeiro dia. Aprender gradualmente,
+construir exemplos e melhorar a qualidade do seu trabalho pode ser
+um bom ponto de partida.
+</p>
+
+<div class="nota">
+<strong>Mensagem do Livre da Pobreza</strong>
+
+<p>
+O conhecimento é uma ferramenta importante para construir oportunidades.
+Aprenda, pratique e utilize a tecnologia para desenvolver as suas
+capacidades e contribuir para a sua comunidade.
+</p>
 </div>
 
 <div class="autor">
-<p><strong>Publicado por:</strong> Equipa Livre da Pobreza</p>
-<p><strong>Categoria:</strong> Inteligência Artificial e Oportunidades Digitais</p>
-<p><strong>Última atualização:</strong> 16 de dezembro de 2026</p>
+<strong>Publicado por: Equipa Livre da Pobreza</strong>
+<p>
+Conteúdos sobre emprego, educação, tecnologia, empreendedorismo
+e desenvolvimento em Moçambique.
+</p>
+<p>
+Última atualização: 18 de dezembro de 2026.
+</p>
 </div>
-
-</article>
 
 <a class="voltar" href="index.html">← Voltar à página inicial</a>
-</div>
 
+</article>
 </main>
 
 <footer>
-<h2>Livre da Pobreza</h2>
-<p>A informação que inspira oportunidades.</p>
-<div>
-<a href="index.html">Início</a>
-<a href="sobre.html">Sobre Nós</a>
-<a href="contacto.html">Contacto</a>
-<a href="privacidade.html">Política de Privacidade</a>
-</div>
-<p>© 2026 Livre da Pobreza. Todos os direitos reservados.</p>
-<p>Conteúdo educativo. Os resultados dependem da experiência, dedicação e circunstâncias de cada pessoa.</p>
+  <h2>LIVRE DA POBREZA</h2>
+
+  <p>
+    Emprego, educação e desenvolvimento.
+  </p>
+
+  <div>
+    <a href="index.html">Início</a>
+    <a href="oportunidades.html">Oportunidades</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="contacto.html">Contacto</a>
+    <a href="privacidade.html">Privacidade</a>
+  </div>
+
+  <p>
+    Informação para aprender, crescer e construir oportunidades.
+  </p>
+
+  <p class="copyright">
+    © 2026 Livre da Pobreza. Todos os direitos reservados.
+  </p>
 </footer>
 
 </body>
