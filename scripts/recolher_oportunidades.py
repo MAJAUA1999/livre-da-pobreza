@@ -809,7 +809,7 @@ def recolher_portal():
 
                 prazo = extrair_prazo(texto)
 
-               estado_prazo = verificar_prazo(prazo, texto) 
+                               estado_prazo = verificar_prazo(prazo, texto) 
 
                 link_inscricao = extrair_link_inscricao(
                     detalhe,
