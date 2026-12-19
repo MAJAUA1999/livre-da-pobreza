@@ -897,12 +897,17 @@ def recolher_portal():
 
                 time.sleep(1)
 
-            except Exception as erro:
+                        except Exception as erro:
+                import traceback
+
                 print(
                     "Erro ao consultar oportunidade:",
                     url,
                     erro
                 )
+
+                traceback.print_exc()
+                break
 
         return oportunidades
 
