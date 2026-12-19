@@ -143,7 +143,6 @@ PAISES = {
 def agora():
     return datetime.now(timezone.utc).isoformat()
 
-
 def obter_pagina(url, timeout=60):
     ultimo_erro = None
 
@@ -153,8 +152,10 @@ def obter_pagina(url, timeout=60):
                 url,
                 timeout=(20, timeout)
             )
+
             resposta.raise_for_status()
-            return resposta.text
+
+            return resposta
 
         except requests.RequestException as erro:
             ultimo_erro = erro
@@ -167,7 +168,6 @@ def obter_pagina(url, timeout=60):
                 time.sleep(5 * (tentativa + 1))
 
     raise ultimo_erro
-
 
 def limpar_texto(html):
     sopa = BeautifulSoup(
