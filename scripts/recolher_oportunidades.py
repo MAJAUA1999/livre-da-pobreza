@@ -771,7 +771,6 @@ def identificar_entidade(texto):
 
     return "Entidade não identificada"
 
-
 def recolher_portal():
     oportunidades = []
 
@@ -897,7 +896,7 @@ def recolher_portal():
 
                 time.sleep(1)
 
-                        except Exception as erro:
+            except Exception as erro:
                 import traceback
 
                 print(
@@ -914,8 +913,7 @@ def recolher_portal():
     except Exception as erro:
         print("Erro no Portal da Juventude:", erro)
         raise
-
-
+        
 def recolher_trabalho_remoto():
     oportunidades = []
 
