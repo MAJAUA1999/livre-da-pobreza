@@ -1,7 +1,6 @@
 import json
 import hashlib
 import re
-import time
 import traceback
 import xml.etree.ElementTree as ET
 
@@ -25,18 +24,18 @@ PORTAL = "https://www.juventude.mjd.gov.mz"
 
 PORTAL_LISTA = PORTAL + "/oportunidades"
 
-RSS_REMOTO = (
-    "https://weworkremotely.com/remote-jobs.rss"
-)
+RSS_REMOTO = "https://weworkremotely.com/remote-jobs.rss"
 
 HOJE = date.today()
 
 SESSAO = requests.Session()
 
 SESSAO.headers.update({
-    "User-Agent": "LivreDaPobrezaBot/5.0"
+    "User-Agent": "LivreDaPobrezaBot/6.0"
 })
 
+
+# FUNCOES GERAIS
 
 def agora():
     return datetime.now(
@@ -53,7 +52,7 @@ def gerar_id(url):
 def obter_pagina(url):
     resposta = SESSAO.get(
         url,
-        timeout=45
+        timeout=30
     )
 
     resposta.raise_for_status()
@@ -79,9 +78,7 @@ def limpar_texto(html):
     ]):
         elemento.decompose()
 
-    return " ".join(
-        sopa.stripped_strings
-    )
+    return " ".join(sopa.stripped_strings)
 
 
 def carregar_pendentes():
@@ -100,18 +97,25 @@ def carregar_pendentes():
         return dados
 
     if isinstance(dados, dict):
-        return dados.get(
+        oportunidades = dados.get(
             "oportunidades",
             []
         )
+
+        if isinstance(oportunidades, list):
+            return oportunidades
 
     raise ValueError(
         "Formato invalido em pendentes.json"
     )
 
 
+# CLASSIFICACAO
+
 def classificar_oportunidade(titulo, texto):
-    conteudo = titulo.lower()
+    conteudo = (
+        str(titulo) + " " + str(texto)
+    ).lower()
 
     categorias = [
         (
@@ -144,13 +148,15 @@ def classificar_oportunidade(titulo, texto):
             return categoria
 
     return "Emprego"
-    def identificar_localizacao(texto):
-    texto = texto.lower()
+    # LOCALIZACAO
+
+def identificar_localizacao(texto):
+    texto = str(texto).lower()
 
     if "moçambique" in texto or "mozambique" in texto:
         return "Moçambique"
 
-    if "áfrica do sul" in texto:
+    if "áfrica do sul" in texto or "south africa" in texto:
         return "África do Sul"
 
     if "african union" in texto:
@@ -159,13 +165,22 @@ def classificar_oportunidade(titulo, texto):
     return "A confirmar"
 
 
+# PRAZOS
+
 def extrair_prazo(texto):
+    texto = str(texto)
+
     padrao = (
-        r"(?:prazo|deadline)\s*:?\s*"
-        r"(\d{1,2}/\d{1,2}/\d{4})"
+        r"(?:prazo|deadline|candidaturas até|"
+        r"inscrições até|termina em|encerra em)"
+        r"\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})"
     )
 
-    resultado = re.search(padrao, texto, re.I)
+    resultado = re.search(
+        padrao,
+        texto,
+        re.IGNORECASE
+    )
 
     if resultado:
         return resultado.group(1)
@@ -176,7 +191,8 @@ def extrair_prazo(texto):
 def verificar_prazo(prazo):
     try:
         data = datetime.strptime(
-            prazo, "%d/%m/%Y"
+            prazo,
+            "%d/%m/%Y"
         ).date()
 
         if data < HOJE:
@@ -188,6 +204,8 @@ def verificar_prazo(prazo):
         return "prazo_a_confirmar"
 
 
+# CRIAR OPORTUNIDADE
+
 def criar_oportunidade(titulo, texto, url, fonte):
     prazo = extrair_prazo(texto)
 
@@ -195,7 +213,8 @@ def criar_oportunidade(titulo, texto, url, fonte):
         "id": gerar_id(url),
         "titulo": titulo,
         "categoria": classificar_oportunidade(
-            titulo, texto
+            titulo,
+            texto
         ),
         "entidade": "A confirmar",
         "localizacao": identificar_localizacao(texto),
@@ -213,6 +232,8 @@ def criar_oportunidade(titulo, texto, url, fonte):
     }
 
 
+# RECOLHER PORTAL DA JUVENTUDE
+
 def recolher_portal():
     oportunidades = []
 
@@ -221,7 +242,8 @@ def recolher_portal():
     pagina = obter_pagina(PORTAL_LISTA)
 
     sopa = BeautifulSoup(
-        pagina.text, "html.parser"
+        pagina.text,
+        "html.parser"
     )
 
     links = set()
@@ -230,16 +252,22 @@ def recolher_portal():
         href = ancora["href"]
 
         if "/oportunidades/" in href:
-            links.add(urljoin(PORTAL, href))
+            links.add(
+                urljoin(PORTAL, href)
+            )
 
-    print("Oportunidades encontradas:", len(links))
+    print(
+        "Oportunidades encontradas:",
+        len(links)
+    )
 
     for url in sorted(links):
         try:
             resposta = obter_pagina(url)
 
             detalhe = BeautifulSoup(
-                resposta.text, "html.parser"
+                resposta.text,
+                "html.parser"
             )
 
             titulo_tag = detalhe.find("h1")
@@ -251,7 +279,8 @@ def recolher_portal():
                 continue
 
             titulo = titulo_tag.get_text(
-                " ", strip=True
+                " ",
+                strip=True
             )
 
             texto = limpar_texto(detalhe)
@@ -271,11 +300,16 @@ def recolher_portal():
             print("Recolhida:", titulo)
 
         except Exception as erro:
-            print("Oportunidade ignorada:", url, erro)
-            continue
+            print(
+                "Oportunidade ignorada:",
+                url,
+                erro
+            )
 
     return oportunidades
 
+
+# RECOLHER TRABALHO REMOTO
 
 def recolher_trabalho_remoto():
     oportunidades = []
@@ -284,15 +318,25 @@ def recolher_trabalho_remoto():
 
     resposta = obter_pagina(RSS_REMOTO)
 
-    raiz = ET.fromstring(resposta.content)
+    raiz = ET.fromstring(
+        resposta.content
+    )
 
     for item in raiz.findall(".//item"):
         try:
-            titulo = item.findtext("title", "").strip()
-            url = item.findtext("link", "").strip()
+            titulo = item.findtext(
+                "title",
+                ""
+            ).strip()
+
+            url = item.findtext(
+                "link",
+                ""
+            ).strip()
 
             descricao = item.findtext(
-                "description", ""
+                "description",
+                ""
             )
 
             if not titulo or not url:
@@ -322,18 +366,27 @@ def recolher_trabalho_remoto():
             print("Oferta remota:", titulo)
 
         except Exception as erro:
-            print("Oferta ignorada:", erro)
-            continue
+            print(
+                "Oferta ignorada:",
+                erro
+            )
 
     return oportunidades
-    def guardar_oportunidades(novas, erros=None):
+    # GUARDAR OPORTUNIDADES
+
+def guardar_oportunidades(novas, erros=None):
     existentes = carregar_pendentes()
 
     por_id = {}
 
     for item in existentes:
-        if isinstance(item, dict) and item.get("id"):
-            por_id[item["id"]] = item
+        if not isinstance(item, dict):
+            continue
+
+        identificador = item.get("id")
+
+        if identificador:
+            por_id[identificador] = item
 
     adicionadas = 0
 
@@ -372,10 +425,15 @@ def recolher_trabalho_remoto():
 
     temporario = FICHEIRO_PENDENTES.with_suffix(".tmp")
 
-    with open(temporario, "w", encoding="utf-8") as f:
+    with open(
+        temporario,
+        "w",
+        encoding="utf-8"
+    ) as ficheiro:
+
         json.dump(
             dados,
-            f,
+            ficheiro,
             ensure_ascii=False,
             indent=2
         )
@@ -384,8 +442,12 @@ def recolher_trabalho_remoto():
 
     print("Oportunidades novas:", adicionadas)
     print("Total para revisão:", len(lista))
-    def main():
-    print("Livre da Pobreza - Monitor 5.0")
+
+
+# EXECUTAR RECOLHA
+
+def main():
+    print("Livre da Pobreza - Monitor 6.0")
     print("Data:", agora())
 
     novas = []
@@ -411,18 +473,31 @@ def recolher_trabalho_remoto():
                 len(resultado or [])
             )
 
-        except Exception as e:
-            mensagem = f"{nome}: {str(e)}"
+        except Exception as erro:
+            mensagem = f"{nome}: {str(erro)}"
+
             erros.append(mensagem)
 
             print("Erro:", mensagem)
             traceback.print_exc()
 
     if novas:
-        guardar_oportunidades(novas, erros)
+        guardar_oportunidades(
+            novas,
+            erros
+        )
+
+    elif erros:
+        print("As fontes apresentaram erros.")
+        print("Os dados existentes foram preservados.")
+
     else:
         print("Nenhuma oportunidade nova encontrada.")
-        print("Os dados existentes foram preservados.")
+
+        guardar_oportunidades(
+            [],
+            []
+        )
 
     print("Recolha concluída.")
 
