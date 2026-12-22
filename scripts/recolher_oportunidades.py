@@ -31,7 +31,7 @@ HOJE = date.today()
 SESSAO = requests.Session()
 
 SESSAO.headers.update({
-    "User-Agent": "LivreDaPobrezaBot/6.0"
+    "User-Agent": "LivreDaPobrezaBot/7.0"
 })
 
 
@@ -78,7 +78,9 @@ def limpar_texto(html):
     ]):
         elemento.decompose()
 
-    return " ".join(sopa.stripped_strings)
+    return " ".join(
+        sopa.stripped_strings
+    )
 
 
 def carregar_pendentes():
@@ -165,19 +167,56 @@ def identificar_localizacao(texto):
     return "A confirmar"
 
 
-# PRAZOS
+# MESES EM PORTUGUES
+
+MESES = {
+    "janeiro": 1,
+    "fevereiro": 2,
+    "marco": 3,
+    "abril": 4,
+    "maio": 5,
+    "junho": 6,
+    "julho": 7,
+    "agosto": 8,
+    "setembro": 9,
+    "outubro": 10,
+    "novembro": 11,
+    "dezembro": 12
+}
+
+
+def normalizar_mes(texto):
+    texto = texto.lower()
+
+    texto = (
+        texto.replace("á", "a")
+        .replace("ã", "a")
+        .replace("â", "a")
+        .replace("é", "e")
+        .replace("ê", "e")
+        .replace("í", "i")
+        .replace("ó", "o")
+        .replace("ô", "o")
+        .replace("ú", "u")
+        .replace("ç", "c")
+    )
+
+    return texto
+
+
+# EXTRAIR PRAZO
 
 def extrair_prazo(texto):
     texto = str(texto)
 
-    padrao = (
+    padrao_numerico = (
         r"(?:prazo|deadline|candidaturas até|"
         r"inscrições até|termina em|encerra em)"
         r"\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})"
     )
 
     resultado = re.search(
-        padrao,
+        padrao_numerico,
         texto,
         re.IGNORECASE
     )
@@ -185,8 +224,49 @@ def extrair_prazo(texto):
     if resultado:
         return resultado.group(1)
 
+    padrao_extenso = (
+        r"(?:prazo|deadline|candidaturas até|"
+        r"inscrições até|termina em|encerra em)"
+        r"\s*:?\s*"
+        r"(\d{1,2})\s+de\s+"
+        r"([A-Za-zÀ-ÿ]+)\s+de\s+"
+        r"(\d{4})"
+    )
+
+    resultado = re.search(
+        padrao_extenso,
+        texto,
+        re.IGNORECASE
+    )
+
+    if resultado:
+        dia = int(resultado.group(1))
+
+        mes_nome = normalizar_mes(
+            resultado.group(2)
+        )
+
+        ano = int(resultado.group(3))
+
+        mes = MESES.get(mes_nome)
+
+        if mes:
+            try:
+                data = date(
+                    ano,
+                    mes,
+                    dia
+                )
+
+                return data.strftime("%d/%m/%Y")
+
+            except ValueError:
+                return "Por confirmar"
+
     return "Por confirmar"
 
+
+# VERIFICAR PRAZO
 
 def verificar_prazo(prazo):
     try:
@@ -307,9 +387,7 @@ def recolher_portal():
             )
 
     return oportunidades
-
-
-# RECOLHER TRABALHO REMOTO
+    # RECOLHER TRABALHO REMOTO
 
 def recolher_trabalho_remoto():
     oportunidades = []
@@ -358,7 +436,7 @@ def recolher_trabalho_remoto():
             oportunidade["status"] = "prazo_a_confirmar"
 
             oportunidade["observacao_revisao"] = (
-                "Confirmar elegibilidade para Moçambique."
+                "Confirmar se aceita candidatos residentes em Moçambique."
             )
 
             oportunidades.append(oportunidade)
@@ -366,13 +444,12 @@ def recolher_trabalho_remoto():
             print("Oferta remota:", titulo)
 
         except Exception as erro:
-            print(
-                "Oferta ignorada:",
-                erro
-            )
+            print("Oferta ignorada:", erro)
 
     return oportunidades
-    # GUARDAR OPORTUNIDADES
+
+
+# GUARDAR OPORTUNIDADES
 
 def guardar_oportunidades(novas, erros=None):
     existentes = carregar_pendentes()
@@ -447,7 +524,7 @@ def guardar_oportunidades(novas, erros=None):
 # EXECUTAR RECOLHA
 
 def main():
-    print("Livre da Pobreza - Monitor 6.0")
+    print("Livre da Pobreza - Monitor 7.0")
     print("Data:", agora())
 
     novas = []
